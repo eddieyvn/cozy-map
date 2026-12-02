@@ -671,11 +671,48 @@ function applyReview(){
 }
 
 /* ================= MEMBER HOME ================= */
+/* ---- Introductions: one at a time, 24 hours to say yes, Ari books the date ---- */
+function introCard(x, cfg){
+  const p = x.person || {}, left = new Date(x.expires_at).getTime() - Date.now();
+  const hrs = Math.max(0, Math.floor(left / 3600e3)), mins = Math.max(0, Math.floor(left % 3600e3 / 60e3));
+  const who = `<div class="stack" style="gap:6px"><h2 style="margin:0">${esc(p.first_name || '')}${p.age ? ', ' + esc(p.age) : ''}</h2>
+    <p class="muted" style="margin:0">${[p.work, p.neighborhood || p.city].filter(Boolean).map(esc).join(' · ')}</p></div>
+    ${x.reason ? `<div><p class="kicker" style="margin:0 0 6px">Why Ari thinks you'd click</p><p style="margin:0">${esc(x.reason)}</p></div>` : ''}
+    ${p.fun_fact ? `<div><p class="kicker" style="margin:0 0 6px">Fun fact</p><p style="margin:0">${esc(p.fun_fact)}</p></div>` : ''}
+    ${p.great_night ? `<div><p class="kicker" style="margin:0 0 6px">A great night out</p><p style="margin:0">${esc(p.great_night)}</p></div>` : ''}
+    ${Array.isArray(p.interests) && p.interests.length ? `<div class="row" style="flex-wrap:wrap;gap:6px">${p.interests.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>` : ''}`;
+  if (x.status === 'offered' && !x.mine) return `<div class="card em stack intro" data-intro="${esc(x.id)}"><p class="kicker" style="margin:0">Your introduction · ${hrs}h ${mins}m left</p>${who}
+    <div><p class="small muted" style="margin:0 0 8px">If you say yes, what sounds good?</p><div class="row" style="gap:8px;flex-wrap:wrap">${['Drinks','Dinner','A walk'].map(v => `<button type="button" class="btn ghost small" data-pref="${v}" aria-pressed="false">${v}</button>`).join('')}</div></div>
+    <div class="row" style="gap:8px"><button class="btn primary" data-yes="1">Yes, I'd like to meet</button><button class="btn ghost" data-yes="0">Not this time</button></div>
+    <p class="small muted" style="margin:0">Nobody knows you looked unless you both say yes. If you pass, your next introduction comes within 48 hours.</p><p class="note" role="alert"></p></div>`;
+  if (x.status === 'offered') return `<div class="card stack"><p class="kicker" style="margin:0">Your introduction</p>${who}<p style="margin:0"><b>You said ${x.mine === 'yes' ? 'yes' : 'not this time'}.</b> ${x.mine === 'yes' ? `Waiting on ${esc(p.first_name)}. You'll hear from Ari either way.` : 'Your next introduction comes within 48 hours.'}</p></div>`;
+  if (x.status === 'mutual') return `<div class="card em stack"><p class="kicker" style="margin:0">It's mutual</p><h2 style="margin:0">${esc(p.first_name)} said yes too.</h2><p class="muted" style="margin:0">Ari is booking the room and will text you both the details. The date is $49, charged when it's booked.</p></div>`;
+  if (x.status === 'booked') return `<div class="card em stack"><p class="kicker" style="margin:0">Your date is booked</p><h2 style="margin:0">${esc(p.first_name)}, ${esc(fmtDay(x.starts_at))}</h2><p class="muted" style="margin:0">${esc(new Date(x.starts_at).toLocaleTimeString('en-US',{timeZone:TZ, hour:'numeric', minute:'2-digit'}))}</p>
+    <p style="margin:0">${esc(x.room || '')}${x.room_area ? ' · ' + esc(x.room_area) : ''}</p><p class="small muted" style="margin:0">The table is under Cozy. Running late? Text Ari and we'll let ${esc(p.first_name)} know.</p>
+    ${!x.paid && cfg.pay_url ? `<a class="btn primary" href="${esc(safeUrl(cfg.pay_url))}" target="_blank" rel="noopener">Pay $49 to confirm</a>` : x.paid ? '<span class="chip ok">Paid</span>' : ''}</div>`;
+  if (x.status === 'done') return `<div class="card stack"><p class="kicker" style="margin:0">After the date</p><h3 style="margin:0">How was ${esc(p.first_name)}?</h3><p class="muted" style="margin:0">Ari will text you a few quick questions. Your answers stay private and make the next introduction better.</p></div>`;
+  return `<div class="card stack"><p class="kicker" style="margin:0">Not this time</p><h3 style="margin:0">That one didn't line up.</h3><p class="muted" style="margin:0">No one sees who passed. Ari is choosing your next introduction, within 48 hours.</p></div>`;
+}
+function wireIntro(token){
+  $app.querySelectorAll('.intro[data-intro]').forEach(c => {
+    let pref = null;
+    c.querySelectorAll('[data-pref]').forEach(b => b.onclick = () => { pref = b.dataset.pref; c.querySelectorAll('[data-pref]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    c.querySelectorAll('[data-yes]').forEach(b => b.onclick = async () => {
+      const yes = b.dataset.yes === '1', note = c.querySelector('.note');
+      if (yes && !pref){ note.textContent = 'Pick drinks, dinner or a walk first.'; return; }
+      c.querySelectorAll('button').forEach(x => x.disabled = true);
+      try { const r = await rpc('cozy_intro_answer', {p_token: token, p_intro: c.dataset.intro, p_yes: yes, p_pref: pref});
+        toast(r === 'mutual' ? "It's mutual. Ari is booking it." : yes ? 'Sent. Waiting on them.' : 'Got it. Next one within 48 hours.'); member(token); }
+      catch(e){ c.querySelectorAll('button').forEach(x => x.disabled = false); note.textContent = e.message === 'expired' ? 'This introduction has expired.' : e.message; }
+    });
+  });
+}
 async function member(token, fresh){
   document.getElementById('wrap').classList.remove('wide');
   $app.innerHTML = '<p class="loading">Loading your page…</p>';
   let d;
-  try { d = await rpc('cozy_me', {p_token: token}); }
+  let intros = [];
+  try { d = await rpc('cozy_me', {p_token: token}); try { intros = await rpc('cozy_my_intros', {p_token: token}) || []; } catch(e){ intros = []; } }
   catch(err){
     store.del('cozy_member');
     $app.innerHTML = `<section class="hero"><h2>We couldn't open that link.</h2><p class="lede">${esc(err.message)}</p><div class="actions"><a class="btn primary" href="#apply">Apply to Cozy</a></div></section>`;
@@ -708,7 +745,10 @@ async function member(token, fresh){
     body += `<div class="card stack"><p class="kicker" style="margin:0">Under review</p><h3>Ari has what she needs.</h3><p class="muted" style="margin:0">A person reads every application. You'll hear from us within 72 hours, by text and on this page.</p>
       ${cfg.ari_url?`<p class="small muted" style="margin:0">Want to tell Ari more? A short voice call helps her place you even better.</p><a class="btn ghost" href="${esc(safeUrl(cfg.ari_url))}" target="_blank" rel="noopener">Talk to Ari</a>`:''}</div>`;
   } else if (m.status === 'approved'){
-    if (active){
+    const cur = intros.find(x => ['offered','mutual','booked'].includes(x.status)) || intros.find(x => x.status === 'done' && Date.now() - new Date(x.starts_at || x.created_at).getTime() < 3*864e5) || intros.find(x => ['passed','expired'].includes(x.status) && Date.now() - new Date(x.created_at).getTime() < 3*864e5);
+    if (cur){
+      body += introCard(cur, cfg);
+    } else if (active){
       body += seatCard(active, m, cfg);
     } else {
       body += `<div class="card em stack"><p class="kicker" style="margin:0">You're in</p><h2>Your introduction.</h2><p class="muted" style="margin:0">Ari is choosing your first introduction. When it arrives, you'll see who they are and why Ari thinks you'd click, and you'll have 24 hours to accept. Nobody knows you looked unless you both say yes. Introductions are private, so no screenshots.</p><ol class="steps" style="margin:6px 0 0"><li><span class="n">1</span><div><b>Accept within 24 hours</b><span>Yes or pass, and tell Ari how you'd like to meet: drinks, dinner or a walk. A pass stays private.</span></div></li><li><span class="n">2</span><div><b>Ari books the date</b><span>Two times to choose from, at a room from Spaces. $49 when it's booked.</span></div></li><li><span class="n">3</span><div><b>After the date</b><span>A quick check-in so the next introduction is even better.</span></div></li></ol><p class="small muted" style="margin:0">We'll text you the moment it's ready.</p></div>`;
@@ -750,6 +790,7 @@ async function member(token, fresh){
     if (rel.dataset.armed !== '1'){ rel.dataset.armed='1'; rel.textContent = rel.dataset.credit==='1' ? 'Tap again to cancel for a credit' : 'Tap again to release your seat'; return; }
     rel.disabled = true; try { await rpc('cozy_release',{p_token:token, p_seat:rel.dataset.seat}); if (rel.dataset.credit==='1') toast('Cancelled. Your credit is saved for the next table.'); member(token); } catch(e){ rel.disabled=false; toast(e.message); }
   };
+  wireIntro(token);
   wireFeedback(token);
   wireInstall();
   wireDates(token);
@@ -888,7 +929,7 @@ function wireFeedback(token){
 }
 
 /* ================= HOST ================= */
-let H = null, htab = 'score', hfilter = 'pending';
+let H = null, htab = 'intros', hfilter = 'pending';
 function pass(){ return store.sget('cozy_host'); }
 async function hostAction(action, p){ return rpc('cozy_admin', {p_pass: pass(), p_action: action, p: p || {}}); }
 async function host(){
@@ -907,14 +948,14 @@ function hostLogin(msg){
 }
 async function reload(){ try { H = await hostAction('load'); hostRender(); } catch(e){ toast(e.message); } }
 function hostRender(){
-  const tabs = [['score','Scoreboard'],['activity','Activity'],['apps','Applicants'],['waitlist','Waitlist'],['dinners','Dinners'],['settings','Settings']];
+  const tabs = [['intros','Introductions'],['apps','Applicants'],['waitlist','Waitlist'],['activity','Activity'],['score','Scoreboard'],['dinners','Dinners'],['settings','Settings']];
   const pend = H.members.filter(m=>m.status==='pending').length;
   const unread = (H.notices||[]).filter(n=>!n.member_id && !n.read_at).length;
   $app.innerHTML = `<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${htab===k}" data-tab="${k}">${l}${k==='apps'&&pend?` <span class="chip warn" style="padding:0 7px">${pend}</span>`:''}${k==='activity'&&unread?` <span class="badge" aria-label="${unread} new">${unread}</span>`:''}</button>`).join('')}<span style="flex:1"></span><button class="link" id="out" style="padding:10px">Lock</button></div><div id="hbody"></div>`;
   $app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { htab = b.dataset.tab; hostRender(); });
   document.getElementById('out').onclick = () => { store.sdel('cozy_host'); host(); };
   const hb = document.getElementById('hbody');
-  ({score:hScore, activity:hActivity, apps:hApps, waitlist:hWaitlist, dinners:hDinners, settings:hSettings})[htab](hb);
+  ({intros:hIntros, score:hScore, activity:hActivity, apps:hApps, waitlist:hWaitlist, dinners:hDinners, settings:hSettings})[htab](hb);
 }
 const byId = (arr) => Object.fromEntries(arr.map(x=>[x.id,x]));
 let afilter = 'host';
@@ -1012,6 +1053,129 @@ async function hWaitlist(el){
   const cp = document.getElementById('wl-copy'); if (cp) cp.onclick = () => copy(open.map(w => w.email).join(', '));
   const mk = document.getElementById('wl-mark'); if (mk) mk.onclick = async () => { mk.disabled = true; try { await rpc('cozy_admin_waitlist', {p_pass: pass(), p_action: 'mark_invited', p: {ids: open.map(w => w.id)}}); toast('Marked invited'); hWaitlist(el); } catch(e){ mk.disabled = false; toast(e.message); } };
 }
+/* ---- Host: introductions. Gate first (dealbreakers, who they want, ages), then fit. ---- */
+const LL_GIVE = {'Tells you how they feel':'Telling them how you feel','Makes time just for you':'Making time just for them','Does things to make your life easier':'Doing things to make their life easier','Surprises you with something thoughtful':'Surprising them with something thoughtful','Stays close, a hand on your back':'Staying close, a hand on their back'};
+const LL_SHORT = {'Tells you how they feel':'words','Makes time just for you':'time','Does things to make your life easier':'acts','Surprises you with something thoughtful':'gifts','Stays close, a hand on your back':'touch'};
+function checkPair(a, b){
+  const warn = [], fit = [];
+  const P = m => m.profile || {};
+  const wants = (x, y) => x.seeking === 'Everyone' || (x.seeking === 'Women' && y.identity === 'Woman') || (x.seeking === 'Men' && y.identity === 'Man');
+  if (!wants(a, b)) warn.push(`${a.first_name} is hoping to meet ${String(a.seeking||'').toLowerCase()}`);
+  if (!wants(b, a)) warn.push(`${b.first_name} is hoping to meet ${String(b.seeking||'').toLowerCase()}`);
+  const ageOk = (x, y) => { const r = P(x).age_range; return !r || typeof r !== 'object' || (y.age >= r.min && y.age <= r.max); };
+  if (!ageOk(a, b)) warn.push(`${b.first_name} (${b.age}) is outside ${a.first_name}'s ages`);
+  if (!ageOk(b, a)) warn.push(`${a.first_name} (${a.age}) is outside ${b.first_name}'s ages`);
+  const smoker = y => ['Now and then','Yes, regularly'].includes(P(y).smokes), cannabis = y => ['Cannabis only','Yes, regularly'].includes(P(y).smokes);
+  const tradition = y => { const f = P(y).faith_tradition; return f && !['None','Prefer not to say','Other'].includes(f) ? f : null; };
+  const side = y => ({Liberal:-1, Conservative:1})[P(y).politics] || 0;
+  const far = (x, y) => x.city && y.city && x.city !== y.city && !['An hour','Anywhere in South Florida'].includes(P(x).distance) && (x.city === 'Palm Beach' || y.city === 'Palm Beach' || P(x).distance === '15 minutes');
+  const DB = {
+    'Smokes or vapes': (x, y) => smoker(y), 'Uses cannabis': (x, y) => cannabis(y),
+    'Has kids': (x, y) => String(P(y).have_kids||'').startsWith('Yes'), "Doesn't want kids": (x, y) => P(y).want_kids === 'No',
+    'Wants kids': (x, y) => ['Yes','Someday'].includes(P(y).want_kids), 'Different faith': (x, y) => tradition(x) && tradition(y) && tradition(x) !== tradition(y),
+    'Very different politics': (x, y) => side(x) * side(y) === -1, 'Heavy drinking': (x, y) => P(y).drinks === 'Regularly',
+    'Lives over an hour away': (x, y) => far(x, y), 'Separated, not divorced': (x, y) => P(y).marital === 'Separated',
+  };
+  [[a, b], [b, a]].forEach(([x, y]) => (P(x).dealbreakers || []).forEach(d => { if (DB[d] && DB[d](x, y)) warn.push(`${x.first_name}'s dealbreaker: ${d.toLowerCase()}`); }));
+  [a, b].forEach(x => { if (x.intent === 'Still figuring it out') warn.push(`${x.first_name} is still figuring it out`); });
+  const tl = [P(a).timeline, P(b).timeline];
+  if (tl.includes('Engaged or married') && tl.includes('Seeing where it goes')) warn.push('Different timelines: one wants engaged or married in two years, one is seeing where it goes');
+  const hiW = x => Number(P(x).att_worry) >= 2, hiD = x => Number(P(x).att_distance) >= 2;
+  if ((hiW(a) && hiD(b)) || (hiW(b) && hiD(a))) warn.push('One worries more, one pulls away more. Proceed with care');
+  if (P(a).text_freq && P(b).text_freq && [P(a).text_freq, P(b).text_freq].includes('Through the day') && [P(a).text_freq, P(b).text_freq].includes('Every few days, save it for the date')) warn.push('Very different texting expectations');
+  const ll = (x, y) => { const r = (P(x).love_language || [])[0]; return r && LL_GIVE[r] === P(y).show_love ? LL_SHORT[r] : null; };
+  const l1 = ll(a, b), l2 = ll(b, a);
+  if (l1) fit.push(`${b.first_name} shows care the way ${a.first_name} feels it (${l1})`);
+  if (l2) fit.push(`${a.first_name} shows care the way ${b.first_name} feels it (${l2})`);
+  const shared = (k) => (P(a)[k] || []).filter(v => (P(b)[k] || []).includes(v));
+  const sv = shared('values'), si = shared('interests');
+  if (sv.length) fit.push('Both value ' + sv.join(', ').toLowerCase());
+  if (si.length) fit.push('Both love ' + si.join(', ').toLowerCase());
+  if (P(a).first_date && P(a).first_date === P(b).first_date) fit.push('Same first date: ' + P(a).first_date.toLowerCase());
+  if (P(a).volume && P(a).volume === P(b).volume) fit.push('Same kind of room: ' + P(a).volume.toLowerCase());
+  if (!hiW(a) && !hiD(a) && !hiW(b) && !hiD(b) && P(a).att_worry != null && P(b).att_worry != null) fit.push('Both steady when things get real');
+  return {warn, fit};
+}
+let INTROS = null;
+const INTRO_CHIP = {offered:['warn','Offered'], mutual:['em','Mutual: book it'], booked:['ok','Booked'], done:['ok','Happened'], passed:['','Passed'], expired:['','Expired'], cancelled:['bad','Cancelled']};
+async function hIntros(el){
+  el.innerHTML = '<p class="loading">Loading introductions…</p>';
+  try { INTROS = await rpc('cozy_admin_intro', {p_pass: pass(), p_action: 'list', p: {}}); } catch(e){ el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const approved = H.members.filter(m => m.status === 'approved').sort((x, y) => x.first_name.localeCompare(y.first_name));
+  const busy = new Set(INTROS.filter(i => ['offered','mutual','booked'].includes(i.status)).flatMap(i => [i.member_a, i.member_b]));
+  const free = approved.filter(m => !busy.has(m.id));
+  const opt = m => `<option value="${esc(m.id)}">${esc(m.first_name)}, ${esc(m.age)} · ${esc(m.identity||'')} · ${esc(m.city||'')}</option>`;
+  const sent = INTROS.filter(i => i.status !== 'cancelled'), yes = sent.filter(i => ['mutual','booked','done'].includes(i.status)), happened = sent.filter(i => i.status === 'done');
+  const again = happened.filter(i => i.outcome && i.outcome.again_a === 'yes' && i.outcome.again_b === 'yes');
+  el.innerHTML = `<div class="stack">
+    <div class="tiles">
+      <div class="card tile"><div class="l">Introductions sent</div><div class="v">${sent.length}</div><div class="s">${free.length} approved members free for one</div></div>
+      <div class="card tile"><div class="l">Both said yes</div><div class="v">${sent.length ? Math.round(yes.length / sent.length * 100) + '%' : '—'}</div><div class="s">${yes.length} of ${sent.length}</div></div>
+      <div class="card tile"><div class="l">Dates that happened</div><div class="v">${happened.length}</div><div class="s">${INTROS.filter(i => i.status === 'booked').length} booked and upcoming</div></div>
+      <div class="card tile"><div class="l">Want a second date</div><div class="v">${happened.length ? Math.round(again.length / happened.length * 100) + '%' : '—'}</div><div class="s">Both said yes the morning after</div></div>
+    </div>
+    <form class="card stack" id="ni"><h3>New introduction</h3>
+      ${free.length < 2 ? '<p class="muted small" style="margin:0">You need at least two approved members without an open introduction.</p>' : `
+      <div class="row" style="gap:12px;flex-wrap:wrap"><label class="f" style="flex:1;min-width:220px">First person<select id="ni-a"><option value="">Choose</option>${free.map(opt).join('')}</select></label>
+      <label class="f" style="flex:1;min-width:220px">Second person<select id="ni-b"><option value="">Choose</option>${free.map(opt).join('')}</select></label></div>
+      <div id="ni-check"></div>
+      <label class="f">Why the first person should meet the second (they see this)<textarea id="ni-ra" rows="2" maxlength="600"></textarea></label>
+      <label class="f">Why the second person should meet the first (they see this)<textarea id="ni-rb" rows="2" maxlength="600"></textarea></label>
+      <div class="row"><button class="btn primary" type="submit">Send introduction</button><span class="small muted">Both get a text and email with 24 hours to say yes.</span></div><p class="note" role="alert"></p>`}
+    </form>
+    <div class="stack">${INTROS.length ? INTROS.map(introRow).join('') : '<div class="empty">No introductions yet. Pick two approved members above.</div>'}</div>
+  </div>`;
+  const A = document.getElementById('ni-a'), B = document.getElementById('ni-b'), box = document.getElementById('ni-check');
+  const by = byId(H.members);
+  const refresh = () => { if (!A.value || !B.value || A.value === B.value){ box.innerHTML = ''; return; }
+    const {warn, fit} = checkPair(by[A.value], by[B.value]);
+    box.innerHTML = `${warn.length ? `<div class="card stack" style="border-color:rgba(227,163,91,.5)"><b>Check before sending</b>${warn.map(w => `<span class="small">${esc(w)}</span>`).join('')}</div>` : '<span class="chip ok">No dealbreaker conflicts</span>'}
+      ${fit.length ? `<div class="stack" style="gap:4px;margin-top:10px"><span class="small muted">What lines up (use it in the reason)</span>${fit.map(f => `<span class="small">+ ${esc(f)}</span>`).join('')}</div>` : ''}`; };
+  if (A){ A.onchange = refresh; B.onchange = refresh; }
+  const form = document.getElementById('ni');
+  if (A) form.onsubmit = async e => { e.preventDefault(); const note = form.querySelector('.note');
+    if (!A.value || !B.value || A.value === B.value){ note.textContent = 'Pick two different people.'; return; }
+    const ra = document.getElementById('ni-ra').value.trim(), rb = document.getElementById('ni-rb').value.trim();
+    if (ra.length < 10 || rb.length < 10){ note.textContent = "Write Ari's reason for both. It's the most important line."; return; }
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    try { await rpc('cozy_admin_intro', {p_pass: pass(), p_action: 'create', p: {a: A.value, b: B.value, reason_a: ra, reason_b: rb}}); toast('Introduction sent'); hIntros(el); }
+    catch(err){ btn.disabled = false; note.textContent = err.message === 'already_has_open_intro' ? 'One of them already has an open introduction.' : err.message; } };
+  el.querySelectorAll('[data-iact]').forEach(b => b.onclick = async () => {
+    const card = b.closest('[data-iid]'), id = card.dataset.iid, act = b.dataset.iact, p = {id};
+    if (act === 'book'){ const room = card.querySelector('[name=room]').value.trim(), area = card.querySelector('[name=area]').value.trim(), at = card.querySelector('[name=at]').value;
+      if (!room || !at){ toast('Add the room and the time'); return; } Object.assign(p, {status: 'booked', room, room_area: area, starts_at: new Date(at).toISOString()}); }
+    else if (act === 'done'){ Object.assign(p, {status: 'done', outcome: {happened: card.querySelector('[name=happened]').value, again_a: card.querySelector('[name=again_a]').value, again_b: card.querySelector('[name=again_b]').value, notes: card.querySelector('[name=notes]').value.trim()}}); }
+    else if (act === 'paid_a' || act === 'paid_b') p[act] = b.dataset.v === '1';
+    else if (act === 'extend') p.extend = true;
+    else if (act === 'cancel'){ if (b.dataset.armed !== '1'){ b.dataset.armed = '1'; b.textContent = 'Tap again to cancel'; return; } p.status = 'cancelled'; }
+    b.disabled = true;
+    try { await rpc('cozy_admin_intro', {p_pass: pass(), p_action: 'update', p}); toast('Saved'); hIntros(el); } catch(e){ b.disabled = false; toast(e.message); }
+  });
+}
+function introRow(i){
+  const c = INTRO_CHIP[i.status] || ['', i.status], ans = v => v === 'yes' ? '<span class="chip ok">Yes</span>' : v === 'no' ? '<span class="chip bad">No</span>' : '<span class="chip">Waiting</span>';
+  const left = new Date(i.expires_at).getTime() - Date.now(), o = i.outcome || {};
+  const sel = (n, v) => `<select name="${n}"><option value="">—</option>${['yes','maybe','no'].map(x => `<option ${v === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+  return `<div class="card stack" data-iid="${esc(i.id)}">
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="margin:0">${esc(i.a_name)} + ${esc(i.b_name)}</h3><span class="chip ${c[0]}">${esc(c[1])}</span></div>
+    <div class="small muted">Sent ${esc(fmtShort(i.created_at))}${i.status === 'offered' ? ` · ${left > 0 ? Math.floor(left / 3600e3) + 'h ' + Math.floor(left % 3600e3 / 60e3) + 'm left' : 'window closed'}` : ''}</div>
+    <div class="row" style="gap:16px;flex-wrap:wrap"><span class="small">${esc(i.a_name)}: ${ans(i.answer_a)} ${i.pref_a ? '<span class="small muted">' + esc(i.pref_a) + '</span>' : ''}</span><span class="small">${esc(i.b_name)}: ${ans(i.answer_b)} ${i.pref_b ? '<span class="small muted">' + esc(i.pref_b) + '</span>' : ''}</span></div>
+    ${i.status === 'mutual' || i.status === 'booked' ? `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end">
+      <label class="f" style="flex:2;min-width:180px">Room<input name="room" value="${esc(i.room || '')}" placeholder="From Cozy Rooms"></label>
+      <label class="f" style="flex:1;min-width:120px">Area<input name="area" value="${esc(i.room_area || '')}" placeholder="Edgewater"></label>
+      <label class="f" style="flex:1;min-width:190px">When<input name="at" type="datetime-local" value="${i.starts_at ? esc(new Date(new Date(i.starts_at).getTime() - new Date().getTimezoneOffset() * 60e3).toISOString().slice(0, 16)) : ''}"></label>
+      <button class="btn primary small" data-iact="book">${i.status === 'booked' ? 'Update booking' : 'Mark booked and tell both'}</button></div>` : ''}
+    ${i.status === 'booked' ? `<div class="row" style="gap:8px;flex-wrap:wrap"><span class="small muted">$49 paid:</span>
+      <button class="btn ghost small" data-iact="paid_a" data-v="${i.paid_a ? 0 : 1}">${esc(i.a_name)} ${i.paid_a ? '✓ paid' : 'not paid'}</button>
+      <button class="btn ghost small" data-iact="paid_b" data-v="${i.paid_b ? 0 : 1}">${esc(i.b_name)} ${i.paid_b ? '✓ paid' : 'not paid'}</button></div>` : ''}
+    ${i.status === 'booked' || i.status === 'done' ? `<details ${i.status === 'booked' && i.starts_at && new Date(i.starts_at).getTime() < Date.now() ? 'open' : ''}><summary class="small">The morning after</summary>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><label class="f">Did it happen?<select name="happened"><option value="">—</option>${['yes','no-show','moved'].map(x => `<option ${o.happened === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label class="f">${esc(i.a_name)} again?${sel('again_a', o.again_a)}</label><label class="f">${esc(i.b_name)} again?${sel('again_b', o.again_b)}</label></div>
+      <label class="f">Notes for Ari (what worked, what didn't)<textarea name="notes" rows="2">${esc(o.notes || '')}</textarea></label>
+      <button class="btn ghost small" data-iact="done">Save the morning after</button></details>` : ''}
+    <div class="row" style="gap:8px">${i.status === 'offered' || i.status === 'expired' ? '<button class="link" data-iact="extend">Give 24 more hours</button>' : ''}${['offered','mutual','booked'].includes(i.status) ? '<button class="link" data-iact="cancel">Cancel</button>' : ''}</div>
+  </div>`;
+}
 function hApps(el){
   const memIdx = byId(H.members);
   const list = H.members.filter(m => hfilter==='all' || m.status===hfilter).sort((a,b)=> (!!b.nominated_by - !!a.nominated_by) || (new Date(b.created_at)-new Date(a.created_at)));
@@ -1098,7 +1262,7 @@ function hSettings(el){
   el.innerHTML = `<div class="stack" style="max-width:640px">
     <div class="card stack"><h3>Your apply link</h3><p class="muted small" style="margin:0">Share this in ads, DMs and partner communities.</p><div class="copybox"><code>${esc(applyLink)}</code><button class="btn ghost small" id="cpa">Copy</button></div></div>
     <form class="card stack" id="st"><h3>Links members use</h3>
-      <label class="f">Stripe payment link ($49 seat)<input name="pay" id="st-pay" value="${esc(c.pay_url||'')}" placeholder="https://buy.stripe.com/..."></label>
+      <label class="f">Stripe payment link ($49 per booked date)<input name="pay" id="st-pay" value="${esc(c.pay_url||'')}" placeholder="https://buy.stripe.com/..."></label>
       <p class="small muted" style="margin:-6px 0 0">Make a Stripe Payment Link for $49. Each payment shows the seat id as its reference, so you can match it here.</p>
       <label class="f">Ari call link<input name="ari" id="st-ari" value="${esc(c.ari_url||'')}" placeholder="https://elevenlabs.io/app/talk-to?agent_id=..."></label>
       <label class="f">Ari voice agent ID<input name="agent" id="st-agent" value="${esc(c.ari_agent_id||'')}" placeholder="agent_..." autocomplete="off" spellcheck="false"></label>
