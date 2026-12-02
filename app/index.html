@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cozy Dinners</title>
-<meta name="description" content="Matchmade by Cozy. A table of eight South Florida professionals, picked for each other. Apply to Cozy.">
+<meta name="description" content="Cozy. One introduction a week to South Florida professionals who are actually ready. Apply to Cozy.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -341,14 +341,15 @@ function intro(){
   document.getElementById('wrap').classList.remove('wide');
   $app.innerHTML = `
   <section class="hero">
-    <p class="kicker">Matchmade by Cozy</p>
-    <h1>Dinner with seven strangers who are <em>actually ready</em>.</h1>
-    <p class="lede">Cozy is a members-only matchmaking club in South Florida. Ari, Cozy's matchmaker voice, gets to know you. Then we seat you at a table of eight professionals picked for each other.</p>
+    <p class="kicker">Cozy · Miami first</p>
+    <h1>One introduction a week, to someone <em>actually ready</em>.</h1>
+    <p class="lede">Cozy is a members-only matchmaking club in South Florida. Ari, Cozy's matchmaker voice, gets to know you. Then you get one introduction a week, and when it's mutual, Ari books the date.</p>
     <div class="actions"><a class="btn primary" href="#apply">Apply to Cozy</a></div>
     <ol class="steps">
       <li><span class="n">1</span><div><b>Meet Ari</b><span>Four minutes of questions so Ari knows who you are and who you're ready for.</span></div></li>
       <li><span class="n">2</span><div><b>Get approved</b><span>A person reads every application, usually within 72 hours.</span></div></li>
-      <li><span class="n">3</span><div><b>Take your seat</b><span>$49 holds your seat. You settle your own bill at the table.</span></div></li>
+      <li><span class="n">3</span><div><b>Get your introduction</b><span>One person a week. You have 24 hours to say yes.</span></div></li>
+      <li><span class="n">4</span><div><b>Ari books the date</b><span>When it's mutual, $49 books a room from Spaces. You pay for your own food and drinks.</span></div></li>
     </ol>
     <p class="fine">21 and over. Miami, Fort Lauderdale and Palm Beach. Already applied? Open the member link we sent you.</p>
   </section>`;
@@ -358,14 +359,14 @@ function intro(){
 /* Step types: say (Ari speaks), text/email/tel/number, area, choice (auto-advance), multi (pick up to max). */
 const A = (v, a) => ({v, a}); // option tagged with an attachment lean
 const STEPS = [
-  {t:'say', sec:'Meet Ari', q:"Hi, I'm Ari, your matchmaker.", body:"I'll ask you a few questions so I can seat you with people you'll actually click with. About four minutes. No wrong answers, just honest ones.", cta:"Let's begin"},
+  {t:'say', sec:'Meet Ari', q:"Hi, I'm Ari, your matchmaker.", body:"I'll ask you a few questions so I can find you someone worth meeting. About four minutes. No wrong answers, just honest ones.", cta:"Let's begin"},
   {k:'first_name', t:'text', sec:'The basics', q:'First, what should I call you?', ph:'First name', req:true, ac:'given-name', label:'Name'},
-  {k:'age', t:'number', sec:'The basics', q:'Nice to meet you, {name}. How old are you?', help:'Cozy dinners are 21 and over.', ph:'Age', req:true, label:'Age'},
+  {k:'age', t:'number', sec:'The basics', q:'Nice to meet you, {name}. How old are you?', help:'Cozy is 21 and over.', ph:'Age', req:true, label:'Age'},
   {k:'identity', t:'choice', sec:'The basics', q:'How do you identify?', opts:['Woman','Man','Non-binary'], req:true, label:'Identifies as'},
   {k:'seeking', t:'choice', sec:'The basics', q:'Who are you hoping to meet?', opts:['Women','Men','Everyone'], req:true, label:'Hoping to meet'},
   {k:'age_pref', t:'multi', max:3, sec:'The basics', q:'What ages are you open to?', help:'Pick up to 3.', opts:['21 to 29','30 to 39','40 to 49','50 and up'], req:true, label:'Open to ages'},
   {k:'city', t:'choice', sec:'The basics', q:'Where in South Florida do you call home?', opts:['Miami','Fort Lauderdale','Palm Beach','Somewhere else'], req:true, label:'Based in'},
-  {t:'say', sec:'How you show up', q:"Here's how this works.", body:"Every table is eight people I picked for each other, four women and four men. No swiping, no endless texting. Now tell me how you are in a room.", cta:'Continue'},
+  {t:'say', sec:'How you show up', q:"Here's how this works.", body:"One introduction a week, picked by me and checked by a person. If you both say yes, I book the date. No swiping, no endless texting. Now tell me how you are in a room.", cta:'Continue'},
   {k:'energy', t:'choice', sec:'How you show up', q:"I'm more...", opts:['Introverted, I recharge alone','Ambivert, a bit of both','Extroverted, people give me energy'], req:true, label:'Energy'},
   {k:'at_table', t:'choice', sec:'How you show up', q:"At a dinner table, you're usually the one who...", opts:['Asks the questions','Tells the stories','Makes everyone laugh','Listens, then lands one great line'], req:true, label:'At the table'},
   {k:'guided_by', t:'choice', sec:'How you show up', q:'Your decisions are usually guided by...', opts:['Logic and facts','Feelings and gut','A mix, depending on the day'], req:true, label:'Guided by'},
@@ -383,16 +384,16 @@ const STEPS = [
   {k:'values', t:'multi', max:3, sec:'What you want', q:'What matters most to you?', help:'Pick up to 3.', opts:['Family','Faith','Ambition','Adventure','Health','Giving back','Stability','Creativity','Loyalty'], req:true, label:'Values'},
   {k:'drinks', t:'choice', sec:'What you want', q:'You drink...', opts:['Never','Socially','Regularly'], req:true, label:'Drinks'},
   {k:'dealbreakers', t:'multi', max:4, sec:'What you want', q:'Any dealbreakers?', help:'Pick up to 4. I never bend on these.', opts:['Smoking',"Doesn't want kids",'Already has kids','Different faith','Heavy drinking','Lives over an hour away'], req:false, label:'Dealbreakers'},
-  {k:'interests', t:'multi', max:5, sec:'What you want', q:'What do you love doing?', help:'Pick up to 5. I use these for table talk.', opts:['Live music','Great food','Wine','Cocktails','Travel','Fitness','Beach days','Art and museums','Reading','Cooking','Dancing','Faith and community','Business and building','Sports','Wellness'], req:true, label:'Loves'},
+  {k:'interests', t:'multi', max:5, sec:'What you want', q:'What do you love doing?', help:'Pick up to 5. I use these to pick your introductions.', opts:['Live music','Great food','Wine','Cocktails','Travel','Fitness','Beach days','Art and museums','Reading','Cooking','Dancing','Faith and community','Business and building','Sports','Wellness'], req:true, label:'Loves'},
   {k:'night_vibe', t:'choice', sec:'What you want', q:'Your ideal Friday night...', opts:['Dinner that runs late','Live music or a show','Dancing till close','A quiet night in, then brunch'], req:true, label:'Ideal Friday'},
   {k:'work', keep:true, t:'text', sec:'What you want', q:'What do you do?', help:'A role and a place is plenty.', ph:'e.g. Architect at ...', req:true, ac:'organization-title', label:'Does'},
   {t:'say', sec:'In your words', q:'Three in your own words.', body:"Say it how you'd say it to a friend. This is the part I read most closely.", cta:'Continue'},
-  {k:'fun_fact', t:'text', sec:'In your words', q:'Give me one fun fact about you.', help:'Your table sees this on the day. Keep it light.', ph:'e.g. I have swum with manta rays', req:true, min:6, label:'Fun fact'},
+  {k:'fun_fact', t:'text', sec:'In your words', q:'Give me one fun fact about you.', help:'Your introduction sees this. Keep it light.', ph:'e.g. I have swum with manta rays', req:true, min:6, label:'Fun fact'},
   {k:'great_night', t:'area', sec:'In your words', q:'What does a great night out with someone new look like?', ph:'Paint the picture.', req:true, min:12, label:'A great night'},
   {k:'done_with', t:'area', sec:'In your words', q:'What are you done with in dating?', ph:'Be honest. Nobody else sees this.', req:true, min:8, label:'Done with'},
-  {t:'say', sec:'Your details', q:'Almost done, {name}.', body:'Where should I send your table details? Your number and email stay private.', cta:'Continue'},
+  {t:'say', sec:'Your details', q:'Almost done, {name}.', body:'Where should I send your introductions? Your number and email stay private.', cta:'Continue'},
   {k:'email', t:'email', sec:'Your details', q:"What's your email?", help:'Your member link goes here.', ph:'you@email.com', req:true, ac:'email', label:'Email'},
-  {k:'phone', t:'tel', sec:'Your details', q:'And your number?', help:'Texts about your table only. Never shared.', ph:'(305) 000 0000', req:true, ac:'tel', label:'Phone'},
+  {k:'phone', t:'tel', sec:'Your details', q:'And your number?', help:'Texts about your introductions and dates only. Never shared.', ph:'(305) 000 0000', req:true, ac:'tel', label:'Phone'},
   {k:'instagram', t:'text', sec:'Your details', q:'Your Instagram.', help:"So I know you're really you. Private is fine.", ph:'@yourhandle', req:true, label:'Instagram'},
   {k:'source', t:'choice', sec:'Your details', q:'How did you hear about Cozy?', opts:['Instagram','A friend told me','A community or club I belong to','I know the founder','Somewhere else'], req:true, label:'Heard about us'},
   {k:'invite_code', t:'text', sec:'Your details', q:'Have an invite code?', help:'From a member or a partner. Skip if not.', ph:'CODE', req:false, label:'Invite code'}
@@ -603,7 +604,7 @@ function applyReview(){
     <h2 class="q">Does this feel like <em>you</em>, ${esc(ans.first_name||'')}?</h2>
     ${voiced?`<p class="lede" style="margin-top:14px">${ans.voice_done?'Your conversation with Ari is in. She folds it into your application.':'You skipped the conversation with Ari. You can still send this, or go back and talk to her.'}</p>`:''}
     <dl class="review" style="margin-top:22px">${rows.map(({s,i})=>{const v=ans[s.k];const has=v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);return `<div><dt>${esc(s.label)}</dt><dd>${has?esc(showVal(v)):'<span class="muted">Skipped</span>'} <button class="link" data-i="${i}">Edit</button></dd></div>`}).join('')}</dl>
-    <label class="consent"><input type="checkbox" id="sms-ok" ${ans.sms_ok?'checked':''}><span>Text me about my application and my table: approval, seat confirmations, the night-before reveal and mutual matches. Up to about 8 texts a month. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    <label class="consent"><input type="checkbox" id="sms-ok" ${ans.sms_ok?'checked':''}><span>Text me about my application, introductions and dates: approval, new introductions, mutual matches and date details. Up to about 8 texts a month. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
     <p class="fine">By applying you agree to the Cozy Code and our <a href="/terms/" target="_blank" rel="noopener">Terms</a>, and you've read our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>. We'll email you either way.</p>
     <div class="actions"><button class="btn primary" id="submit">Send to Ari</button></div>
     <p class="note" id="note" role="alert"></p>
@@ -628,7 +629,7 @@ function applyReview(){
 /* ================= MEMBER HOME ================= */
 async function member(token, fresh){
   document.getElementById('wrap').classList.remove('wide');
-  $app.innerHTML = '<p class="loading">Loading your table…</p>';
+  $app.innerHTML = '<p class="loading">Loading your page…</p>';
   let d;
   try { d = await rpc('cozy_me', {p_token: token}); }
   catch(err){
@@ -658,7 +659,7 @@ async function member(token, fresh){
   needFb.forEach(s => { body += feedbackCard(s); });
 
   if (m.status === 'declined'){
-    body += `<div class="card stack"><h3>Not this season.</h3><p class="muted" style="margin:0">Thank you for applying. We keep tables small and couldn't seat you this round. We'll reach out if that changes.</p></div>`;
+    body += `<div class="card stack"><h3>Not this season.</h3><p class="muted" style="margin:0">Thank you for applying. We keep the club small and couldn't place you this round. We'll reach out if that changes.</p></div>`;
   } else if (m.status === 'pending'){
     body += `<div class="card stack"><p class="kicker" style="margin:0">Under review</p><h3>Ari has what she needs.</h3><p class="muted" style="margin:0">A person reads every application. You'll hear from us within 72 hours, by text and on this page.</p>
       ${cfg.ari_url?`<p class="small muted" style="margin:0">Want to tell Ari more? A short voice call helps her place you even better.</p><a class="btn ghost" href="${esc(safeUrl(cfg.ari_url))}" target="_blank" rel="noopener">Talk to Ari</a>`:''}</div>`;
@@ -666,18 +667,7 @@ async function member(token, fresh){
     if (active){
       body += seatCard(active, m, cfg);
     } else {
-      body += `<div class="stack"><div><p class="kicker" style="margin:0 0 6px">You're in</p><h2>Pick your night.</h2><p class="muted small">${m.credits>0?`You have ${m.credits>1?esc(m.credits)+' seat credits':'a seat credit'}. Your next seat is covered.`:'$49 holds your seat. Food and drinks are paid at the restaurant.'}</p></div>`;
-      const ds = (d.dinners||[]);
-      if (!ds.length) body += `<div class="empty">New tables are being set. We'll text you when the next one opens.</div>`;
-      ds.forEach(x => {
-        const left = Math.max(0, x.capacity - x.taken);
-        const sideOk = x.side_open == null || x.side_open > 0;
-        body += `<div class="card dinner"><div class="date"><b>${esc(dayNum(x.starts_at))}</b><span>${esc(monStr(x.starts_at))}</span></div>
-          <div><b style="font-weight:500">${esc(fmtDay(x.starts_at))}</b><div class="small muted">${esc(fmtTime(x.starts_at))} · ${esc(x.area)}</div>
-          <div class="seats" aria-label="${left} of ${x.capacity} seats open">${Array.from({length:x.capacity},(_,i)=>`<i class="${i<x.taken?'f':''}"></i>`).join('')}</div></div>
-          <div class="act">${left && sideOk?`<button class="btn primary small block" data-book="${esc(x.id)}">${m.credits>0?'Use my credit':`Hold my seat · $${esc(x.price)}`}</button>`:`<button class="btn ghost small block" data-book="${esc(x.id)}" data-wait="1">Join the waitlist</button>`}</div></div>`;
-      });
-      body += `</div>`;
+      body += `<div class="card em stack"><p class="kicker" style="margin:0">You're in</p><h2>Your introduction.</h2><p class="muted" style="margin:0">Ari is choosing your first introduction. When it arrives, you'll see who they are and why Ari thinks you'd click, and you'll have 24 hours to accept. Nobody knows you looked unless you both say yes.</p><ol class="steps" style="margin:6px 0 0"><li><span class="n">1</span><div><b>Accept within 24 hours</b><span>Yes or pass. A pass stays private.</span></div></li><li><span class="n">2</span><div><b>Ari books the date</b><span>Two times to choose from, at a room from Spaces. $49 when it's booked.</span></div></li><li><span class="n">3</span><div><b>After the date</b><span>A quick check-in so the next introduction is even better.</span></div></li></ol><p class="small muted" style="margin:0">We'll text you the moment it's ready.</p></div>`;
     }
   }
 
@@ -689,9 +679,9 @@ async function member(token, fresh){
   if (d.nominate && d.nominate.code) {
     const nm = d.nominate, left = Math.max(0, 2 - (nm.used||0)), invite = location.origin + '/app?invite=' + encodeURIComponent(nm.code) + '#apply';
     body += `<div class="card stack nomcard"><p class="kicker" style="margin:0">Your nominations</p>
-      <h3>${left ? `Two seats to give. ${left===2?'Both':'One'} left.` : 'Both nominations used.'}</h3>
+      <h3>${left ? `Two invites to give. ${left===2?'Both':'One'} left.` : 'Both nominations used.'}</h3>
       <div class="nomcode">${esc(nm.code)}</div>
-      <p class="small muted" style="margin:0">Give it to someone you'd want at your table. Their application is read first. They still go through Ari and a person.</p>
+      <p class="small muted" style="margin:0">Give it to someone you'd vouch for. Their application is read first. They still go through Ari and a person.</p>
       ${(nm.names||[]).length?`<p class="small" style="margin:0">Nominated: ${esc(nm.names.join(', '))}</p>`:''}
       ${left?`<div class="row" style="gap:8px"><button class="btn primary small" type="button" id="nom-share" data-url="${esc(invite)}">Share invite</button><button class="btn ghost small" type="button" data-copytxt="${esc(nm.code)}">Copy code</button></div>`:''}</div>`;
   }
@@ -701,7 +691,7 @@ async function member(token, fresh){
 
   $app.innerHTML = `<section class="stack" style="padding-top:20px">
     <div><h2>Hi ${esc(m.first_name)}.</h2>
-    ${m.status!=='declined'?`<div class="tracker" aria-hidden="true">${[1,2,3,4,5].map(i=>`<div class="${i<=stage?'on':''}"></div>`).join('')}</div><div class="trackerlbl"><span>Applied</span><span>Ari</span><span>Approved</span><span>Seated</span><span>Dinner</span></div>`:''}</div>
+    ${m.status!=='declined'?`<div class="tracker" aria-hidden="true">${[1,2,3,4,5].map(i=>`<div class="${i<=stage?'on':''}"></div>`).join('')}</div><div class="trackerlbl"><span>Applied</span><span>Ari</span><span>Approved</span><span>Introduced</span><span>Date</span></div>`:''}</div>
     ${body}
   </section>`;
 
@@ -721,7 +711,7 @@ async function member(token, fresh){
   wireDates(token);
   $app.querySelectorAll('[data-copytxt]').forEach(b => b.onclick = () => copy(b.dataset.copytxt));
   const ns = document.getElementById('nom-share');
-  if (ns) ns.onclick = async () => { const url = ns.dataset.url; const text = "I'd love to sit with you at a Cozy table. Here's my nomination. Take Ari's quiz:";
+  if (ns) ns.onclick = async () => { const url = ns.dataset.url; const text = "I think you'd love Cozy. Here's my nomination. Take Ari's quiz:";
     if (navigator.share) { try { await navigator.share({ title: 'Cozy', text, url }); } catch(e){} } else copy(text + ' ' + url); };
 }
 /* ===== Install to home screen ===== */
@@ -737,7 +727,7 @@ function installCard(){
     ? `<p class="small muted" style="margin:0">Tap <b style="font-weight:500;color:var(--tx)">Share</b> <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-2px"><path d="M7 1v9M3.5 4.5 7 1l3.5 3.5M2 7.5V15h10V7.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> in Safari, then <b style="font-weight:500;color:var(--tx)">Add to Home Screen</b>.</p>`
     : `<div><button class="btn primary small" type="button" id="install-go">Add to home screen</button></div>`;
   return `<div class="card stack install" id="install" ${!ios && !deferredInstall ? 'hidden' : ''}>
-    <div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap"><img src="/assets/icon-192.png" alt="" width="44" height="44" style="border-radius:11px;border:1px solid var(--line)"><div><b>Keep Cozy on your home screen</b><div class="small muted">Your seat, the reveal and your matches, one tap away.</div></div></div>
+    <div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap"><img src="/assets/icon-192.png" alt="" width="44" height="44" style="border-radius:11px;border:1px solid var(--line)"><div><b>Keep Cozy on your home screen</b><div class="small muted">Your introductions and dates, one tap away.</div></div></div>
     ${how}<button class="link" type="button" id="install-x" style="align-self:flex-start">Not now</button></div>`;
 }
 function wireInstall(){
