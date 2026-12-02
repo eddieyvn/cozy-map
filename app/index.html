@@ -707,6 +707,73 @@ function wireIntro(token){
     });
   });
 }
+/* ---- Member: your profile, what Ari heard, and controls ---- */
+const EDITABLE = ['neighborhood','distance','age_range','energy','at_table','guided_by','spontaneity','new_places','plans_change','love_language','show_love','hard_day','secure_needs','text_freq','comm_style','plans_style','timeline','marital','have_kids','want_kids','faith','faith_tradition','smokes','drinks','politics','values','dealbreakers','interests','active','pets','night_vibe','first_date','dress','volume','fun_fact','great_night','drawn_to','done_with'];
+const MATCH_SEES = ['first name','age','work','neighborhood','fun fact','a great night out','interests','at the table','pets'];
+let ME = null;
+async function loadMe(token){
+  const zone = document.getElementById('me-zone'); if (!zone) return;
+  try { ME = await rpc('cozy_my_profile', {p_token: token}); } catch(e){ return; }
+  renderMe(token, false);
+}
+function meVal(v){ return v == null || v === '' || (Array.isArray(v) && !v.length) ? '<span class="muted">Not answered</span>' : esc(showVal(v)); }
+function renderMe(token, editing){
+  const zone = document.getElementById('me-zone'); if (!zone || !ME) return;
+  const a = ME.answers || {}, ari = ME.ari || {};
+  const steps = STEPS.filter(s => s.k && EDITABLE.includes(s.k));
+  const secs = [...new Set(steps.map(s => s.sec))];
+  const fieldFor = s => {
+    const v = a[s.k];
+    if (s.t === 'choice') return `<select name="${s.k}"><option value="">Not answered</option>${s.opts.map(o => { const x = optV(o); return `<option ${v === x ? 'selected' : ''}>${esc(x)}</option>`; }).join('')}</select>`;
+    if (s.t === 'multi') { const sel = Array.isArray(v) ? v : []; return `<div class="chips" data-multi="${s.k}" data-max="${s.max||10}">${s.opts.map(o => { const x = optV(o); return `<button type="button" class="pick" aria-pressed="${sel.includes(x)}" data-t="${sel.includes(x) ? sel.indexOf(x) : ''}" data-v="${esc(x)}">${esc(x)}</button>`; }).join('')}</div>${s.help ? `<span class="small muted">${esc(s.help)}</span>` : ''}`; }
+    if (s.t === 'agerange') { const r = v && typeof v === 'object' ? v : {}; return `<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center"><input type="number" name="age_min" min="21" max="99" value="${esc(r.min||'')}" placeholder="Youngest"><span class="muted">to</span><input type="number" name="age_max" min="21" max="99" value="${esc(r.max||'')}" placeholder="Oldest"></div>`; }
+    if (s.t === 'area') return `<textarea name="${s.k}" rows="3">${esc(v||'')}</textarea>`;
+    return `<input name="${s.k}" value="${esc(v||'')}">`;
+  };
+  const view = secs.map(sec => `<details class="me-sec"><summary>${esc(sec)}</summary><dl class="kv">${steps.filter(s => s.sec === sec).map(s => `<dt>${esc(s.label)}</dt><dd>${meVal(a[s.k])}</dd>`).join('')}</dl></details>`).join('');
+  const edit = secs.map(sec => `<fieldset class="me-sec stack" style="border:0;padding:0;margin:0"><legend class="kicker" style="margin-bottom:8px">${esc(sec)}</legend>${steps.filter(s => s.sec === sec).map(s => `<label class="f">${esc(s.label)}${fieldFor(s)}</label>`).join('')}</fieldset>`).join('');
+  const ariRows = [['What I heard', ari.summary], ['Why now', ari.why_now], ['When you felt cared for', ari.cared_for_story], ['What helps you open up', ari.open_up], ['What you’re drawn to', ari.drawn_to], ['What you won’t bend on', ari.dealbreakers_extra], ['Kept private, never shown to a match', ari.keep_private]].filter(r => r[1]);
+  zone.innerHTML = `
+  <div class="card stack" id="me-ari"><p class="kicker" style="margin:0">What Ari heard</p>
+    ${ariRows.length ? `<dl class="kv">${ariRows.map(([l, v]) => `<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <p class="small muted" style="margin:0">This is how Ari will describe what you're looking for. Only you and the Cozy team see it.</p>
+      <div id="flagbox"><button class="link" id="flag-open">That's not quite right</button></div>`
+    : `<p class="muted" style="margin:0">${ME.voice ? "Ari is still writing up your conversation. Check back in a few minutes." : "You typed your application, so Ari hasn't heard you yet. A short conversation helps her introduce you even better."}</p>`}
+  </div>
+  <form class="card stack" id="me-prof"><div class="row" style="justify-content:space-between;align-items:center"><p class="kicker" style="margin:0">Your profile</p>${editing ? '' : '<button type="button" class="btn ghost small" id="me-edit">Edit</button>'}</div>
+    <p class="small muted" style="margin:0">${esc(ME.basics.first_name)}, ${esc(ME.basics.age)} · ${esc(ME.basics.city||'')} · ${esc(ME.basics.work||'')}. To change your name, age or who you're meeting, email <a href="mailto:hello@joincozy.club">hello@joincozy.club</a>.</p>
+    ${editing ? edit + '<div class="row"><button class="btn primary" type="submit">Save</button><button class="link" type="button" id="me-cancel">Cancel</button></div><p class="note" role="alert"></p>' : view}
+  </form>
+  <div class="card stack"><p class="kicker" style="margin:0">Your settings</p>
+    <div class="row" style="justify-content:space-between;align-items:center;gap:12px"><div><b>${ME.paused ? 'Introductions are paused' : 'Introductions are on'}</b><p class="small muted" style="margin:2px 0 0">${ME.paused ? 'Ari won’t send anyone new until you turn them back on.' : 'Traveling or seeing someone? Pause anytime.'}</p></div><button class="btn ghost small" id="me-pause">${ME.paused ? 'Turn back on' : 'Pause'}</button></div>
+    <div><b>What a match can see</b><p class="small muted" style="margin:2px 0 0">Your ${MATCH_SEES.join(', ')}. Everything else, including faith, politics, dealbreakers and what you're done with, stays with Ari and the Cozy team.</p></div>
+    <div>${ME.delete_requested ? '<p class="small muted" style="margin:0">You asked us to delete your account. We’ll confirm by email within 7 days.</p>' : '<button class="link" id="me-delete">Delete my account</button>'}</div>
+  </div>`;
+  const fo = document.getElementById('flag-open');
+  if (fo) fo.onclick = () => { document.getElementById('flagbox').innerHTML = `<label class="f">What should Ari know instead?<textarea id="flag-note" rows="2"></textarea></label><div class="row"><button class="btn primary small" id="flag-send">Send to the Cozy team</button></div>`;
+    document.getElementById('flag-send').onclick = async e => { const n = document.getElementById('flag-note').value.trim(); if (n.length < 3){ toast('Add a few words'); return; } e.target.disabled = true;
+      try { await rpc('cozy_member_action', {p_token: token, p_action: 'ari_flag', p_note: n}); document.getElementById('flagbox').innerHTML = '<p class="small" style="margin:0">Thank you. A person on the team will update it.</p>'; } catch(err){ e.target.disabled = false; toast(err.message); } }; };
+  const ed = document.getElementById('me-edit'); if (ed) ed.onclick = () => renderMe(token, true);
+  const cn = document.getElementById('me-cancel'); if (cn) cn.onclick = () => renderMe(token, false);
+  zone.querySelectorAll('[data-multi] .pick').forEach(b => b.onclick = () => { const box = b.parentElement, max = +box.dataset.max, on = b.getAttribute('aria-pressed') === 'true';
+    if (!on && box.querySelectorAll('[aria-pressed="true"]').length >= max){ toast(`Pick up to ${max}`); return; } b.setAttribute('aria-pressed', !on); b.dataset.t = on ? '' : String(Date.now()); });
+  const form = document.getElementById('me-prof');
+  if (editing) form.onsubmit = async e => { e.preventDefault(); const note = form.querySelector('.note'), out = {};
+    steps.forEach(s => {
+      if (s.t === 'multi') out[s.k] = [...form.querySelectorAll(`[data-multi="${s.k}"] [aria-pressed="true"]`)].sort((x, y) => Number(x.dataset.t || 0) - Number(y.dataset.t || 0)).map(b => b.dataset.v);
+      else if (s.t === 'agerange') { const lo = parseInt(form.age_min.value, 10), hi = parseInt(form.age_max.value, 10); if (!isNaN(lo) && !isNaN(hi)) out.age_range = {min: lo, max: hi}; }
+      else { const el = form.elements[s.k]; if (el) out[s.k] = el.value.trim() || null; }
+    });
+    if (out.age_range && (out.age_range.min < 21 || out.age_range.max > 99 || out.age_range.min > out.age_range.max)){ note.textContent = 'Ages go from 21 to 99, youngest first.'; return; }
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    try { await rpc('cozy_update_profile', {p_token: token, p: out}); toast('Saved. Ari has it.'); ME = await rpc('cozy_my_profile', {p_token: token}); renderMe(token, false); }
+    catch(err){ btn.disabled = false; note.textContent = err.message; } };
+  document.getElementById('me-pause').onclick = async e => { e.target.disabled = true;
+    try { await rpc('cozy_member_action', {p_token: token, p_action: ME.paused ? 'resume' : 'pause'}); ME.paused = !ME.paused; renderMe(token, false); } catch(err){ e.target.disabled = false; toast(err.message); } };
+  const del = document.getElementById('me-delete');
+  if (del) del.onclick = async () => { if (del.dataset.armed !== '1'){ del.dataset.armed = '1'; del.textContent = 'Tap again to delete your account. This can’t be undone.'; return; }
+    del.disabled = true; try { await rpc('cozy_member_action', {p_token: token, p_action: 'delete'}); ME.delete_requested = new Date().toISOString(); ME.paused = true; renderMe(token, false); } catch(err){ del.disabled = false; toast(err.message); } };
+}
 async function member(token, fresh){
   document.getElementById('wrap').classList.remove('wide');
   $app.innerHTML = '<p class="loading">Loading your page…</p>';
@@ -757,6 +824,7 @@ async function member(token, fresh){
 
   const notes = (d.notices||[]).slice(0,3);
   if (notes.length) body += `<div class="card stack updates"><p class="kicker" style="margin:0">Updates</p>${notes.map(n=>`<div class="upd"><div class="row" style="justify-content:space-between;gap:12px"><b>${esc(n.title)}</b><span class="small muted">${esc(ago(n.created_at))}</span></div>${n.body?`<p class="small muted" style="margin:4px 0 0">${esc(n.body)}</p>`:''}</div>`).join('')}</div>`;
+  if (m.status !== 'declined') body += '<div id="me-zone"></div>';
   const past = seats.filter(s => s.pay_status==='paid' && s.fb_at);
   if (past.length) body += `<div class="card stack"><p class="kicker" style="margin:0">Your tables</p>${past.map(s=>`<div class="row" style="justify-content:space-between"><span>${esc(fmtDay(s.starts_at))}</span><span class="muted small">${esc(s.area)}</span></div>`).join('')}</div>`;
 
@@ -791,6 +859,7 @@ async function member(token, fresh){
     rel.disabled = true; try { await rpc('cozy_release',{p_token:token, p_seat:rel.dataset.seat}); if (rel.dataset.credit==='1') toast('Cancelled. Your credit is saved for the next table.'); member(token); } catch(e){ rel.disabled=false; toast(e.message); }
   };
   wireIntro(token);
+  if (document.getElementById('me-zone')) loadMe(token);
   wireFeedback(token);
   wireInstall();
   wireDates(token);
@@ -1025,6 +1094,7 @@ function ariRows(m){
   h += rows.map(s => `<dt>${esc(s.label)}</dt><dd>${esc(s.k==='age_range'&&p[s.k]&&typeof p[s.k]==='object'?p[s.k].min+' to '+p[s.k].max:showVal(p[s.k]))}</dd>`).join('');
   h += Object.entries(VOICE_LABELS).filter(([k]) => p[k] != null && p[k] !== '').map(([k,l]) => `<dt>${esc(l)}</dt><dd>${esc(showVal(p[k]))}</dd>`).join('');
   if (p.ari_summary) h = `<dt>Ari's notes</dt><dd>${esc(p.ari_summary)}</dd>` + h;
+  if (p.ari_correction) h = `<dt>Member's correction</dt><dd>${esc(p.ari_correction)}</dd>` + h;
   if (p.voice_intake) h += `<dt>Intake</dt><dd>Voice conversation</dd>`;
   if (!rows.length && m.why) h += `<dt>Why Cozy</dt><dd>${esc(m.why)}</dd>`;
   if (m.invite_code) h += `<dt>Invite code</dt><dd>${esc(m.invite_code)}</dd>`;
@@ -1103,7 +1173,7 @@ async function hIntros(el){
   try { INTROS = await rpc('cozy_admin_intro', {p_pass: pass(), p_action: 'list', p: {}}); } catch(e){ el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
   const approved = H.members.filter(m => m.status === 'approved').sort((x, y) => x.first_name.localeCompare(y.first_name));
   const busy = new Set(INTROS.filter(i => ['offered','mutual','booked'].includes(i.status)).flatMap(i => [i.member_a, i.member_b]));
-  const free = approved.filter(m => !busy.has(m.id));
+  const free = approved.filter(m => !busy.has(m.id) && !(m.profile||{}).paused);
   const opt = m => `<option value="${esc(m.id)}">${esc(m.first_name)}, ${esc(m.age)} · ${esc(m.identity||'')} · ${esc(m.city||'')}</option>`;
   const sent = INTROS.filter(i => i.status !== 'cancelled'), yes = sent.filter(i => ['mutual','booked','done'].includes(i.status)), happened = sent.filter(i => i.status === 'done');
   const again = happened.filter(i => i.outcome && i.outcome.again_a === 'yes' && i.outcome.again_b === 'yes');
@@ -1139,7 +1209,7 @@ async function hIntros(el){
     if (ra.length < 10 || rb.length < 10){ note.textContent = "Write Ari's reason for both. It's the most important line."; return; }
     const btn = form.querySelector('[type=submit]'); btn.disabled = true;
     try { await rpc('cozy_admin_intro', {p_pass: pass(), p_action: 'create', p: {a: A.value, b: B.value, reason_a: ra, reason_b: rb}}); toast('Introduction sent'); hIntros(el); }
-    catch(err){ btn.disabled = false; note.textContent = err.message === 'already_has_open_intro' ? 'One of them already has an open introduction.' : err.message; } };
+    catch(err){ btn.disabled = false; note.textContent = err.message === 'already_has_open_intro' ? 'One of them already has an open introduction.' : err.message === 'member_paused' ? 'One of them has paused introductions.' : err.message; } };
   el.querySelectorAll('[data-iact]').forEach(b => b.onclick = async () => {
     const card = b.closest('[data-iid]'), id = card.dataset.iid, act = b.dataset.iact, p = {id};
     if (act === 'book'){ const room = card.querySelector('[name=room]').value.trim(), area = card.querySelector('[name=area]').value.trim(), at = card.querySelector('[name=at]').value;
@@ -1182,7 +1252,7 @@ function hApps(el){
   const counts = s => H.members.filter(m=>s==='all'||m.status===s).length;
   el.innerHTML = `<div class="filters">${['pending','approved','declined','all'].map(f=>`<button aria-pressed="${hfilter===f}" data-f="${f}">${f[0].toUpperCase()+f.slice(1)} · ${counts(f)}</button>`).join('')}</div>
   <div class="stack">${list.length?list.map(m=>`<div class="card app">
-    <div class="head"><h3>${esc(m.first_name)}, ${esc(m.age)}</h3><div class="row">${m.ari_done?'<span class="chip ok">Met Ari</span>':'<span class="chip">Not started</span>'}<span class="chip ${m.status==='approved'?'ok':m.status==='declined'?'bad':'warn'}">${esc(m.status)}</span></div></div>
+    <div class="head"><h3>${esc(m.first_name)}, ${esc(m.age)}</h3><div class="row">${(m.profile||{}).delete_requested_at?'<span class="chip bad">Delete requested</span>':''}${(m.profile||{}).paused?'<span class="chip warn">Paused</span>':''}${(m.profile||{}).ari_correction?'<span class="chip em">Corrected Ari</span>':''}${m.ari_done?'<span class="chip ok">Met Ari</span>':'<span class="chip">Not started</span>'}<span class="chip ${m.status==='approved'?'ok':m.status==='declined'?'bad':'warn'}">${esc(m.status)}</span></div></div>
     <div class="meta">${esc(m.identity)} · meeting ${esc((m.seeking||'').toLowerCase())} · ${esc(m.city)} · ${esc(m.work)}</div>
     <div class="meta">${esc(m.intent)} · heard via ${esc(m.source||'unknown')} · applied ${esc(fmtShort(m.created_at))}</div>
     ${m.nominated_by?`<div class="row"><span class="chip ok">Nominated by ${esc((memIdx[m.nominated_by]||{}).first_name||'a member')}</span></div>`:(m.invite_code?`<div class="row"><span class="chip">Invite code ${esc(m.invite_code)}</span></div>`:'')}
