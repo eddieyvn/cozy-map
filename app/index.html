@@ -128,6 +128,7 @@ textarea.input{border:1px solid var(--line2);border-radius:10px;padding:12px;min
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 22px;overflow-x:auto}
 .tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:10px 14px;color:var(--mu);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--tx);border-color:var(--em)}
+.wlt{width:100%;border-collapse:collapse}.wlt th,.wlt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}.wlt th{color:var(--mu);font-weight:400}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .tile .v{font-family:var(--display);font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
 .tile .l{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
@@ -906,14 +907,14 @@ function hostLogin(msg){
 }
 async function reload(){ try { H = await hostAction('load'); hostRender(); } catch(e){ toast(e.message); } }
 function hostRender(){
-  const tabs = [['score','Scoreboard'],['activity','Activity'],['apps','Applicants'],['dinners','Dinners'],['settings','Settings']];
+  const tabs = [['score','Scoreboard'],['activity','Activity'],['apps','Applicants'],['waitlist','Waitlist'],['dinners','Dinners'],['settings','Settings']];
   const pend = H.members.filter(m=>m.status==='pending').length;
   const unread = (H.notices||[]).filter(n=>!n.member_id && !n.read_at).length;
   $app.innerHTML = `<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${htab===k}" data-tab="${k}">${l}${k==='apps'&&pend?` <span class="chip warn" style="padding:0 7px">${pend}</span>`:''}${k==='activity'&&unread?` <span class="badge" aria-label="${unread} new">${unread}</span>`:''}</button>`).join('')}<span style="flex:1"></span><button class="link" id="out" style="padding:10px">Lock</button></div><div id="hbody"></div>`;
   $app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { htab = b.dataset.tab; hostRender(); });
   document.getElementById('out').onclick = () => { store.sdel('cozy_host'); host(); };
   const hb = document.getElementById('hbody');
-  ({score:hScore, activity:hActivity, apps:hApps, dinners:hDinners, settings:hSettings})[htab](hb);
+  ({score:hScore, activity:hActivity, apps:hApps, waitlist:hWaitlist, dinners:hDinners, settings:hSettings})[htab](hb);
 }
 const byId = (arr) => Object.fromEntries(arr.map(x=>[x.id,x]));
 let afilter = 'host';
@@ -987,6 +988,29 @@ function ariRows(m){
   if (!rows.length && m.why) h += `<dt>Why Cozy</dt><dd>${esc(m.why)}</dd>`;
   if (m.invite_code) h += `<dt>Invite code</dt><dd>${esc(m.invite_code)}</dd>`;
   return h;
+}
+let WL = null;
+async function hWaitlist(el){
+  el.innerHTML = '<p class="loading">Loading the list…</p>';
+  try { WL = await rpc('cozy_admin_waitlist', {p_pass: pass(), p_action: 'list', p: {}}); } catch(e){ el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const open = WL.filter(w => !w.applied && !w.invited_at), invited = WL.filter(w => w.invited_at && !w.applied), applied = WL.filter(w => w.applied);
+  const src = {}; WL.forEach(w => { const k = w.source || 'direct'; src[k] = (src[k]||0) + 1; });
+  const tops = Object.entries(src).sort((a,b) => b[1]-a[1]).slice(0,6);
+  el.innerHTML = `<div class="stack">
+    <div class="tiles">
+      <div class="card tile"><div class="l">On the list</div><div class="v">${WL.length}</div><div class="s">Email only, from the landing page</div></div>
+      <div class="card tile"><div class="l">Not invited yet</div><div class="v">${open.length}</div><div class="s">Ready for the January invite</div></div>
+      <div class="card tile"><div class="l">Invited</div><div class="v">${invited.length}</div><div class="s">Waiting on their application</div></div>
+      <div class="card tile"><div class="l">Applied</div><div class="v">${applied.length}</div><div class="s">${WL.length ? Math.round(applied.length / WL.length * 100) + '% of the list' : 'Shows once people join'}</div></div>
+    </div>
+    ${tops.length ? `<div class="card stack"><h3>Where they came from</h3><div class="row" style="flex-wrap:wrap">${tops.map(([k,v]) => `<span class="chip">${esc(k)} · ${v}</span>`).join('')}</div></div>` : ''}
+    <div class="row">${open.length ? `<button class="btn primary small" id="wl-copy">Copy ${open.length} email${open.length===1?'':'s'} to invite</button><button class="btn ghost small" id="wl-mark">Mark them invited</button>` : ''}</div>
+    ${WL.length ? `<div class="card"><table class="wlt"><thead><tr><th style="text-align:left">Email</th><th style="text-align:left">From</th><th style="text-align:left">Joined</th><th style="text-align:left">Status</th></tr></thead><tbody>
+      ${WL.map(w => `<tr><td>${esc(w.email)}</td><td class="muted">${esc(w.source||'direct')}</td><td class="muted">${esc(fmtShort(w.created_at))}</td><td>${w.applied ? '<span class="chip ok">Applied</span>' : w.invited_at ? '<span class="chip">Invited</span>' : '<span class="chip warn">New</span>'}</td></tr>`).join('')}
+    </tbody></table></div>` : '<div class="empty">No one on the email list yet. It fills from the "Get first access" field on the landing page.</div>'}
+  </div>`;
+  const cp = document.getElementById('wl-copy'); if (cp) cp.onclick = () => copy(open.map(w => w.email).join(', '));
+  const mk = document.getElementById('wl-mark'); if (mk) mk.onclick = async () => { mk.disabled = true; try { await rpc('cozy_admin_waitlist', {p_pass: pass(), p_action: 'mark_invited', p: {ids: open.map(w => w.id)}}); toast('Marked invited'); hWaitlist(el); } catch(e){ mk.disabled = false; toast(e.message); } };
 }
 function hApps(el){
   const memIdx = byId(H.members);
