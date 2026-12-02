@@ -1,0 +1,37 @@
+# joincozy.club on Namecheap (Apache). Mirrors vercel.json.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force https and drop www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Old paths
+RewriteRule ^(join|v2|v3)(/.*)?$ / [L,R=301]
+
+# Clean URLs: /privacy/ -> /privacy, and /privacy serves privacy/index.html
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteRule ^ %1 [L,R=301]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ $1/index.html [L]
+</IfModule>
+DirectorySlash Off
+
+<IfModule mod_headers.c>
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "no-referrer"
+Header always set Strict-Transport-Security "max-age=31536000"
+<Files "sw.js">
+  Header set Cache-Control "no-cache"
+  Header set Service-Worker-Allowed "/app"
+</Files>
+</IfModule>
+
+AddType application/manifest+json .webmanifest
