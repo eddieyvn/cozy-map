@@ -209,3 +209,9 @@ a{color:inherit}
 .closing{margin:0 0 8px;font-size:clamp(2rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.03em}
 @media (max-width:760px){ .pains,.code4.three{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: reduce){ .print{transition:none} }
+
+/* footer: the wordmark drifts like the hero, the infinity mark keeps looping */
+.foot-mark use{transform-box:fill-box;transform-origin:center;animation:loop 7s ease-in-out infinite}
+@keyframes loop{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-8deg) translateY(-5px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(8deg) translateY(-5px)}}
+.foot .foot-word.drift path{animation-duration:11s}
+@media (prefers-reduced-motion:reduce){ .foot-mark use{animation:none} }
