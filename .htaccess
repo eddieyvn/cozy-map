@@ -13,6 +13,10 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
 # Old paths
 RewriteRule ^(join|v2|v3)(/.*)?$ / [L,R=301]
+RewriteRule ^matchmade(/.*)?$ /matchmadeIRL [L,R=301]
+RewriteCond %{REQUEST_URI} !^/matchmadeIRL
+RewriteRule ^matchmadeirl/?$ /matchmadeIRL [NC,L,R=301]
+RewriteRule ^irl/?$ /matchmadeIRL [NC,L,R=302]
 
 # Clean URLs: /privacy/ -> /privacy, and /privacy serves privacy/index.html
 RewriteCond %{REQUEST_FILENAME} -d

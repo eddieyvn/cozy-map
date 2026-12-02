@@ -2,19 +2,87 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/join", "destination": "/", "permanent": true },
-    { "source": "/join/:path*", "destination": "/", "permanent": true },
-    { "source": "/v2/:path*", "destination": "/", "permanent": true },
-    { "source": "/v3/:path*", "destination": "/", "permanent": true }
+    {
+      "source": "/join",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/join/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/matchmade",
+      "destination": "/matchmadeIRL",
+      "permanent": true
+    },
+    {
+      "source": "/matchmade/:path*",
+      "destination": "/matchmadeIRL",
+      "permanent": true
+    },
+    {
+      "source": "/matchmadeirl",
+      "destination": "/matchmadeIRL",
+      "permanent": true
+    },
+    {
+      "source": "/MatchmadeIRL",
+      "destination": "/matchmadeIRL",
+      "permanent": true
+    },
+    {
+      "source": "/irl",
+      "destination": "/matchmadeIRL",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Frame-Options", "value": "DENY" },
-      { "key": "Referrer-Policy", "value": "no-referrer" } ] },
-    { "source": "/sw.js", "headers": [
-      { "key": "Cache-Control", "value": "no-cache" },
-      { "key": "Service-Worker-Allowed", "value": "/app" } ] },
-    { "source": "/manifest.webmanifest", "headers": [
-      { "key": "Content-Type", "value": "application/manifest+json" } ] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/app"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    }
   ]
 }

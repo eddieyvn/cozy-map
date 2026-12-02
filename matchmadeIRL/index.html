@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Matchmade by Cozy · IRL</title>
-<meta name="description" content="Matchmade by Cozy: one night in Miami where everyone learns their match at the same moment. Valentine's weekend, February 2027. Members first from January 18.">
+<meta name="description" content="Matchmade by Cozy: one night in Miami where everyone learns their match at the same moment. This February. Members hear first.">
 <meta property="og:title" content="Matchmade by Cozy">
 <meta property="og:description" content="One night. One room. Everyone matched at the same moment.">
 <meta name="theme-color" content="#000000">
@@ -29,7 +29,7 @@
 <header class="hdr mono">
   <button class="menu" type="button" id="menu-open" aria-controls="menu" aria-expanded="false"><svg class="logo-mark" viewBox="0 0 479 254" aria-hidden="true" focusable="false"><use href="#cz-mark"/></svg>Menu</button>
   <span class="clock" id="clock" aria-label="Time in Miami">Miami</span>
-  <nav class="toggle" aria-label="Cozy"><a href="/">Introductions</a><span aria-hidden="true">/</span><a href="/matchmade/" aria-current="page">IRL</a></nav>
+  <nav class="toggle" aria-label="Cozy"><a href="/">Introductions</a><span aria-hidden="true">/</span><a href="/matchmadeIRL" aria-current="page">IRL</a></nav>
   <a class="apply" href="/app#apply">First access</a>
 </header>
 
@@ -42,7 +42,7 @@
     <a href="/">Introductions</a>
     <a href="/app#apply">Get first access</a>
   </nav>
-  <p class="mono mute" style="margin:0">Date, venue and price announced January 18.</p>
+  <p class="mono mute" style="margin:0">Date, room and price go to members first.</p>
 </div>
 
 <main>
@@ -51,7 +51,7 @@
     <div style="display:grid;gap:18px;justify-items:center">
       <span class="intro"><svg class="logo-word " viewBox="0 0 686 225" role="img" aria-label="Cozy"><use href="#cz-word"/></svg><span class="mono">introduces</span></span>
       <h1 class="word mm" aria-label="Matchmade"><span>match</span><span>&nbsp;</span><span>ma</span><span>de</span></h1>
-      <span class="mono">One night · One room · Valentine's weekend 2027</span>
+      <span class="mono">One night · One room · This February</span>
     </div>
     <a class="corner l arrow" href="/app#apply">First access</a>
     <a class="corner r arrow" href="#night">The night</a>
@@ -59,7 +59,7 @@
 
   <section class="statement">
     <div class="pad">
-      <p>One night in Miami, Valentine's weekend. <a href="#night">A room of strangers</a>, and <a href="#how">one moment</a> where everyone finds out who they matched with.</p>
+      <p>One night in Miami, this February. <a href="#night">A room of strangers</a>, and <a href="#how">one moment</a> where everyone finds out who they matched with.</p>
     </div>
     <div class="gallery g2">
       <figure><img src="/assets/ph-jersey.jpg" alt="A couple in matching jerseys resting against a goal net" loading="lazy" style="object-position:50% 30%"></figure>
@@ -69,10 +69,10 @@
 
   <div class="ctaband pad" id="tickets">
     <div class="facts">
-      <div><span class="mono mute">Date</span><b>Fri Feb 12 or Sat Feb 13</b></div>
+      <div><span class="mono mute">When</span><b>This February</b></div>
       <div><span class="mono mute">Place</span><b>Miami, venue to come</b></div>
-      <div><span class="mono mute">Tickets</span><b>Members first, Jan 18</b></div>
-      <div><span class="mono mute">Price</span><b>Announced Jan 18</b></div>
+      <div><span class="mono mute">Tickets</span><b>Members first</b></div>
+      <div><span class="mono mute">Price</span><b>Coming soon</b></div>
     </div>
     <a class="big arrow" href="/app#apply" style="margin-top:28px">Get first access</a>
     <span class="mono mute">Members can bring one single friend, approved by Ari. Not a member yet? Applying takes about ten minutes.</span>
@@ -100,16 +100,16 @@
         <li><span class="mono mute">The match</span><span class="t">From your quiz, not your photos.</span></li>
         <li><span class="mono mute">The rules</span><span class="t">Numbers are shared only when both say yes.</span></li>
         <li><span class="mono mute">The plus-one</span><span class="t">Bring one single friend. They talk to Ari first.</span></li>
-        <li><span class="mono mute">The tickets</span><span class="t">Members first on January 18.</span></li>
+        <li><span class="mono mute">The tickets</span><span class="t">Members hear first, before anyone else.</span></li>
       </ol>
     </div>
   </section>
 
   <section class="sec pad" aria-labelledby="cd-h">
-    <span class="lbl mono mute" id="cd-h">Until Matchmade</span>
+    <span class="lbl mono mute" id="cd-h">Matchmade</span>
     <div style="display:grid;gap:10px">
-      <div class="countbig" id="cdbig">Feb</div>
-      <span class="mono mute" id="cdlbl">Members first from January 18</span>
+      <div class="countbig">Feb</div>
+      <span class="mono mute">Date and room announced to members first</span>
     </div>
   </section>
 </main>
@@ -134,8 +134,6 @@
   const clock = document.getElementById('clock');
   const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}) + ' Miami'; };
   tick(); setInterval(tick, 15000);
-  const days = Math.ceil((new Date('2027-02-12T20:00:00-05:00') - Date.now()) / 864e5);
-  if (days > 0) { document.getElementById('cdbig').textContent = days; document.getElementById('cdlbl').textContent = (days === 1 ? 'Day' : 'Days') + ' to Matchmade · Members first from January 18'; }
   const hdr = document.querySelector('.hdr'); const onScroll = () => hdr.classList.toggle('solid', scrollY > window.innerHeight * 0.6); addEventListener('scroll', onScroll, {passive:true}); onScroll();
   const panel = document.getElementById('menu'), open = document.getElementById('menu-open');
   const setMenu = v => { panel.hidden = !v; open.setAttribute('aria-expanded', v); document.body.style.overflow = v ? 'hidden' : ''; if (v) panel.querySelector('nav a').focus(); else open.focus(); };
