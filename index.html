@@ -62,7 +62,7 @@
 
   <div class="ctaband pad">
     <a class="big arrow" href="/app#apply">Talk to Ari</a>
-    <span class="mono mute"><span id="countdown">Matchmade on Valentine's weekend</span> · Free to apply</span>
+    <span class="mono mute"><span id="countdown">Matchmade, Valentine's weekend</span> · Free to apply</span>
   </div>
 
   <section class="sec pad" id="why" aria-labelledby="why-h">
@@ -229,9 +229,6 @@
   const clock = document.getElementById('clock');
   const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}) + ' Miami'; };
   tick(); setInterval(tick, 15000);
-  const cd = document.getElementById('countdown');
-  const days = Math.ceil((new Date('2027-02-12T20:00:00-05:00') - Date.now()) / 864e5);
-  if (days > 0) cd.textContent = days + (days === 1 ? ' day' : ' days') + ' to Matchmade, Valentine\'s weekend';
   const hdr = document.querySelector('.hdr'); const onScroll = () => hdr.classList.toggle('solid', scrollY > window.innerHeight * 0.6); addEventListener('scroll', onScroll, {passive:true}); onScroll();
   const panel = document.getElementById('menu'), open = document.getElementById('menu-open');
   const setMenu = v => { panel.hidden = !v; open.setAttribute('aria-expanded', v); document.body.style.overflow = v ? 'hidden' : ''; if (v) panel.querySelector('nav a').focus(); else open.focus(); };
