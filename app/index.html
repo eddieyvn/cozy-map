@@ -357,40 +357,63 @@ function intro(){
 
 /* ================= ARI ONBOARDING ================= */
 /* Step types: say (Ari speaks), text/email/tel/number, area, choice (auto-advance), multi (pick up to max). */
-const A = (v, a) => ({v, a}); // option tagged with an attachment lean
+const A = (v, a, w) => ({v, a, w: w || 1}); // option tagged with an attachment lean (worry = anxious, distance = avoidant)
 const STEPS = [
-  {t:'say', sec:'Meet Ari', q:"Hi, I'm Ari, your matchmaker.", body:"I'll ask you a few questions so I can find you someone worth meeting. About four minutes. No wrong answers, just honest ones.", cta:"Let's begin"},
+  {t:'say', sec:'Meet Ari', q:"Hi, I'm Ari, your matchmaker.", body:"I'll ask you a few questions so I can find you someone worth meeting. Mostly taps, about eight minutes. No wrong answers, just honest ones.", cta:"Let's begin"},
   {k:'first_name', t:'text', sec:'The basics', q:'First, what should I call you?', ph:'First name', req:true, ac:'given-name', label:'Name'},
   {k:'age', t:'number', sec:'The basics', q:'Nice to meet you, {name}. How old are you?', help:'Cozy is 21 and over.', ph:'Age', req:true, label:'Age'},
   {k:'identity', t:'choice', sec:'The basics', q:'How do you identify?', opts:['Woman','Man','Non-binary'], req:true, label:'Identifies as'},
   {k:'seeking', t:'choice', sec:'The basics', q:'Who are you hoping to meet?', opts:['Women','Men','Everyone'], req:true, label:'Hoping to meet'},
-  {k:'age_pref', t:'multi', max:3, sec:'The basics', q:'What ages are you open to?', help:'Pick up to 3.', opts:['21 to 29','30 to 39','40 to 49','50 and up'], req:true, label:'Open to ages'},
+  {k:'age_range', t:'agerange', sec:'The basics', q:'What ages are you open to?', help:'Youngest and oldest. 21 and up.', req:true, label:'Open to ages'},
   {k:'city', t:'choice', sec:'The basics', q:'Where in South Florida do you call home?', opts:['Miami','Fort Lauderdale','Palm Beach','Somewhere else'], req:true, label:'Based in'},
+  {k:'neighborhood', t:'text', sec:'The basics', q:'Which neighborhood?', help:'Brickell, Wynwood, Las Olas, Boca... Helps me keep dates close.', ph:'Neighborhood', req:false, label:'Neighborhood'},
+  {k:'distance', t:'choice', sec:'The basics', q:'How far would you go for a great date?', opts:['15 minutes','30 minutes','An hour','Anywhere in South Florida'], req:true, label:'Will travel'},
+  {k:'work', t:'text', sec:'The basics', q:'What do you do?', help:'A role and a place is plenty.', ph:'e.g. Architect at ...', req:true, ac:'organization-title', label:'Does'},
   {t:'say', sec:'How you show up', q:"Here's how this works.", body:"One introduction at a time, picked by me and checked by a person. If you both say yes, I book the date. No swiping, no endless texting. Now tell me how you are in a room.", cta:'Continue'},
   {k:'energy', t:'choice', sec:'How you show up', q:"I'm more...", opts:['Introverted, I recharge alone','Ambivert, a bit of both','Extroverted, people give me energy'], req:true, label:'Energy'},
   {k:'at_table', t:'choice', sec:'How you show up', q:"At a dinner table, you're usually the one who...", opts:['Asks the questions','Tells the stories','Makes everyone laugh','Listens, then lands one great line'], req:true, label:'At the table'},
   {k:'guided_by', t:'choice', sec:'How you show up', q:'Your decisions are usually guided by...', opts:['Logic and facts','Feelings and gut','A mix, depending on the day'], req:true, label:'Guided by'},
   {k:'spontaneity', t:'choice', sec:'How you show up', q:'Your weekends are usually...', opts:['Planned days ahead','Loosely planned','Decided in the moment'], req:true, label:'Weekends'},
-  {k:'love_language', t:'choice', sec:'How you show up', q:'You feel most cared for when someone...', opts:['Tells you how they feel','Makes time just for you','Does things to make your life easier','Surprises you with something thoughtful','Stays close, a hand on your back'], req:true, label:'Feels cared for when someone'},
+  {k:'new_places', t:'choice', sec:'How you show up', q:'Dinner out: somewhere new, or your favorite spot?', opts:['Always somewhere new','A mix','My spot, every time'], req:true, label:'New places'},
+  {k:'plans_change', t:'choice', sec:'How you show up', q:'When a plan falls apart, you...', opts:['Roll with it','Get thrown, then reset','It sticks with me for the day'], req:true, label:'When plans change'},
+  {k:'love_language', t:'multi', max:2, sec:'How you show up', q:'You feel most cared for when someone...', help:'Tap your first, then your second.', opts:['Tells you how they feel','Makes time just for you','Does things to make your life easier','Surprises you with something thoughtful','Stays close, a hand on your back'], req:true, label:'Feels cared for when someone (1st, 2nd)'},
   {k:'show_love', t:'choice', sec:'How you show up', q:'And you show someone you care by...', opts:['Telling them how you feel','Making time just for them','Doing things to make their life easier','Surprising them with something thoughtful','Staying close, a hand on their back'], req:true, label:'Shows care by'},
-  {t:'say', sec:'How you connect', q:'Now the real stuff.', body:"These help me understand how you connect. Go with your first instinct, not the answer you think sounds best.", cta:'Continue'},
-  {k:'att_text', t:'choice', sec:'How you connect', q:"Someone you're seeing hasn't texted back in a few hours. You...", opts:[A("Figure they're busy and carry on",'secure'),A('Start wondering if you said something wrong','anxious'),A('Honestly, enjoy the breathing room','avoidant')], req:true, label:'Slow reply'},
-  {k:'att_serious', t:'choice', sec:'How you connect', q:'When things start getting serious, you feel...', opts:[A('Excited and ready','secure'),A("Worried it won't last",'anxious'),A('A pull to slow things down','avoidant')], req:true, label:'Getting serious'},
-  {k:'att_conflict', t:'choice', sec:'How you connect', q:"After a disagreement, you'd rather...", opts:[A('Talk it through calmly, soon','secure'),A('Fix it right away, even at 1am','anxious'),A('Take some space before talking','avoidant')], req:true, label:'After a disagreement'},
-  {k:'hard_talks', t:'choice', sec:'How you connect', q:'Hard conversations with someone you are dating are...', opts:[A('Worth having. I lean in','secure'),'Hard, but I get there',A('Something I avoid if I can','avoidant')], req:true, label:'Hard conversations'},
-  {k:'intent', keep:true, t:'choice', sec:'What you want', q:'What are you looking for right now?', opts:['A life partner','Something serious','Open to serious','Still figuring it out'], req:true, label:'Looking for'},
-  {k:'kids', t:'choice', sec:'What you want', q:'Where are you on kids?', opts:['Have them','Want them someday',"Don't want them",'Open either way'], req:true, label:'Kids'},
-  {k:'faith', t:'choice', sec:'What you want', q:'How important is faith in a partner?', opts:['Very important','Somewhat','Not important'], req:true, label:'Faith'},
-  {k:'values', t:'multi', max:3, sec:'What you want', q:'What matters most to you?', help:'Pick up to 3.', opts:['Family','Faith','Ambition','Adventure','Health','Giving back','Stability','Creativity','Loyalty'], req:true, label:'Values'},
+  {k:'hard_day', t:'choice', sec:'How you show up', q:'After a hard day, what helps most from a partner?', opts:['Talk it through','Make me laugh','Give me space, then a hug','Help with something practical'], req:true, label:'After a hard day'},
+  {k:'secure_needs', t:'multi', max:2, sec:'How you show up', q:'What do you need most to feel secure with someone?', help:'Pick 2.', opts:['Consistency','Reassurance','Independence','Honesty','Affection','Making plans together'], req:true, label:'Needs to feel secure'},
+  {k:'text_freq', t:'choice', sec:'How you show up', q:'Between dates, how often do you like to hear from someone?', opts:['Through the day','Once a day','Every few days, save it for the date'], req:true, label:'Between dates'},
+  {k:'comm_style', t:'choice', sec:'How you show up', q:'Your style is mostly...', opts:['Texts','Voice notes','Calls','A mix'], req:true, label:'Talks by'},
+  {k:'plans_style', t:'choice', sec:'How you show up', q:"When it comes to plans, you'd rather...", opts:['Make them','Have them made for you','Take turns'], req:true, label:'Plans'},
+  {t:'say', ari:true, sec:'How you connect', q:'Now the real stuff.', body:"These help me understand how you connect. Go with your first instinct, not the answer you think sounds best.", cta:'Continue'},
+  {k:'att_text', ari:true, t:'choice', sec:'How you connect', q:"Someone you're seeing hasn't texted back in a few hours. You...", opts:[A("Figure they're busy and carry on",'secure'),A('Start wondering if you said something wrong','anxious'),A('Honestly, enjoy the breathing room','avoidant')], req:true, label:'Slow reply'},
+  {k:'att_serious', ari:true, t:'choice', sec:'How you connect', q:'When things start getting serious, you feel...', opts:[A('Excited and ready','secure'),A("Worried it won't last",'anxious'),A('A pull to slow things down','avoidant')], req:true, label:'Getting serious'},
+  {k:'att_conflict', ari:true, t:'choice', sec:'How you connect', q:"After a disagreement, you'd rather...", opts:[A('Talk it through calmly, soon','secure'),A('Fix it right away, even at 1am','anxious'),A('Take some space before talking','avoidant')], req:true, label:'After a disagreement'},
+  {k:'hard_talks', ari:true, t:'choice', sec:'How you connect', q:"Hard conversations with someone you're dating are...", opts:[A('Worth having. I lean in','secure'),A('Hard, but I get there','secure'),A('Something I avoid if I can','avoidant')], req:true, label:'Hard conversations'},
+  {k:'att_closeness', ari:true, t:'choice', sec:'How you connect', q:"When someone you're dating wants a lot of closeness, you...", opts:[A('Love it','secure'),A('Like it, in doses','avoidant',0.5),A('Start to feel crowded','avoidant')], req:true, label:'Lots of closeness'},
+  {k:'att_cancel', ari:true, t:'choice', sec:'How you connect', q:'A date cancels an hour before. You...', opts:[A('Reschedule, no big deal','secure'),A('Take it personally for a bit','anxious'),A('Quietly lose interest','avoidant')], req:true, label:'Last-minute cancel'},
+  {k:'intent', t:'choice', sec:'What you want', q:'What are you looking for right now?', opts:['A life partner','Something serious',"Open to serious, if it's right",'Still figuring it out'], req:true, label:'Looking for'},
+  {k:'timeline', t:'choice', sec:'What you want', q:'Where would you like to be in two years?', opts:['Engaged or married','In a committed relationship','Seeing where it goes'], req:true, label:'In two years'},
+  {k:'marital', t:'choice', sec:'What you want', q:'Have you been married before?', help:'Optional.', opts:['Never','Divorced','Separated','Widowed','Prefer not to say'], req:false, label:'Married before'},
+  {k:'have_kids', t:'choice', sec:'What you want', q:'Do you have kids?', opts:['No','Yes, they live with me','Yes, part of the time',"Yes, they're grown"], req:true, label:'Has kids'},
+  {k:'want_kids', t:'choice', sec:'What you want', q:'Do you want kids, or more kids?', opts:['Yes','Someday','No','Open either way'], req:true, label:'Wants kids'},
+  {k:'faith', t:'choice', sec:'What you want', q:'How important is faith in a partner?', opts:['Very important','Somewhat','Not important'], req:true, label:'Faith in a partner'},
+  {k:'faith_tradition', t:'choice', sec:'What you want', q:'What is your faith, if any?', help:'Optional. Never shown to a match.', opts:['Christian','Catholic','Jewish','Muslim','Spiritual','None','Other','Prefer not to say'], req:false, label:'Faith'},
+  {k:'smokes', t:'choice', sec:'What you want', q:'Do you smoke, vape or use cannabis?', opts:['No','Cannabis only','Now and then','Yes, regularly'], req:true, label:'Smokes'},
   {k:'drinks', t:'choice', sec:'What you want', q:'You drink...', opts:['Never','Socially','Regularly'], req:true, label:'Drinks'},
-  {k:'dealbreakers', t:'multi', max:4, sec:'What you want', q:'Any dealbreakers?', help:'Pick up to 4. I never bend on these.', opts:['Smoking',"Doesn't want kids",'Already has kids','Different faith','Heavy drinking','Lives over an hour away'], req:false, label:'Dealbreakers'},
-  {k:'interests', t:'multi', max:5, sec:'What you want', q:'What do you love doing?', help:'Pick up to 5. I use these to pick your introductions.', opts:['Live music','Great food','Wine','Cocktails','Travel','Fitness','Beach days','Art and museums','Reading','Cooking','Dancing','Faith and community','Business and building','Sports','Wellness'], req:true, label:'Loves'},
-  {k:'night_vibe', t:'choice', sec:'What you want', q:'Your ideal Friday night...', opts:['Dinner that runs late','Live music or a show','Dancing till close','A quiet night in, then brunch'], req:true, label:'Ideal Friday'},
-  {k:'work', keep:true, t:'text', sec:'What you want', q:'What do you do?', help:'A role and a place is plenty.', ph:'e.g. Architect at ...', req:true, ac:'organization-title', label:'Does'},
-  {t:'say', sec:'In your words', q:'Three in your own words.', body:"Say it how you'd say it to a friend. This is the part I read most closely.", cta:'Continue'},
-  {k:'fun_fact', t:'text', sec:'In your words', q:'Give me one fun fact about you.', help:'Your introduction sees this. Keep it light.', ph:'e.g. I have swum with manta rays', req:true, min:6, label:'Fun fact'},
-  {k:'great_night', t:'area', sec:'In your words', q:'What does a great night out with someone new look like?', ph:'Paint the picture.', req:true, min:12, label:'A great night'},
-  {k:'done_with', t:'area', sec:'In your words', q:'What are you done with in dating?', ph:'Be honest. Nobody else sees this.', req:true, min:8, label:'Done with'},
+  {k:'politics', t:'choice', sec:'What you want', q:'Where do you land politically?', help:'Optional. Never shown to a match.', opts:['Liberal','Moderate','Conservative','Not political','Prefer not to say'], req:false, label:'Politics'},
+  {k:'values', t:'multi', max:3, sec:'What you want', q:'What matters most to you?', help:'Pick up to 3.', opts:['Family','Faith','Ambition','Adventure','Health','Giving back','Stability','Creativity','Loyalty','Kindness','Humor'], req:true, label:'Values'},
+  {k:'dealbreakers', t:'multi', max:4, sec:'What you want', q:'Any dealbreakers?', help:'Pick up to 4. I never bend on these.', opts:['Smokes or vapes','Uses cannabis','Has kids',"Doesn't want kids",'Wants kids','Different faith','Very different politics','Heavy drinking','Lives over an hour away','Separated, not divorced'], req:false, label:'Dealbreakers'},
+  {k:'interests', t:'multi', max:5, sec:'Your life', q:'What do you love doing?', help:'Pick up to 5. I use these to pick your introductions.', opts:['Live music','Great food','Wine','Cocktails','Travel','Fitness','Beach days','Art and museums','Reading','Cooking','Dancing','Faith and community','Business and building','Sports','Wellness'], req:true, label:'Loves'},
+  {k:'active', t:'choice', sec:'Your life', q:'How active are you?', opts:['Every day','A few times a week','Here and there'], req:true, label:'Active'},
+  {k:'pets', t:'choice', sec:'Your life', q:'Pets?', opts:['Have a dog','Have a cat',"Love them, don't have one",'Want one someday','Allergic, or prefer none'], req:true, label:'Pets'},
+  {k:'night_vibe', t:'choice', sec:'Your kind of date', q:'Your ideal Friday night...', opts:['Dinner that runs late','Live music or a show','Dancing till close','A quiet night in, then brunch'], req:true, label:'Ideal Friday'},
+  {k:'first_date', t:'choice', sec:'Your kind of date', q:"For a first date, you'd pick...", opts:['Drinks','Dinner','Coffee or a walk','Something daytime'], req:true, label:'First date'},
+  {k:'dress', t:'choice', sec:'Your kind of date', q:"What's your speed?", opts:['Easy and casual','Smart casual','Dress up'], req:true, label:'Speed'},
+  {k:'volume', t:'choice', sec:'Your kind of date', q:'And the room should be...', opts:['Quiet enough to talk','Some buzz','Lively'], req:true, label:'Room'},
+  {t:'say', ari:true, sec:'In your words', q:'A few in your own words.', body:"Say it how you'd say it to a friend. This is the part I read most closely.", cta:'Continue'},
+  {k:'fun_fact', ari:true, t:'text', sec:'In your words', q:'Give me one fun fact about you.', help:'Your introduction sees this. Keep it light.', ph:'e.g. I have swum with manta rays', req:true, min:6, label:'Fun fact'},
+  {k:'great_night', ari:true, t:'area', sec:'In your words', q:'What does a great night out with someone new look like?', ph:'Paint the picture.', req:true, min:12, label:'A great night'},
+  {k:'drawn_to', ari:true, t:'area', sec:'In your words', q:'What are you usually drawn to in someone?', help:'Optional. Looks count too, if you want.', ph:'The things that get your attention.', req:false, label:'Drawn to'},
+  {k:'done_with', ari:true, t:'area', sec:'In your words', q:'What are you done with in dating?', ph:'Be honest. Nobody else sees this.', req:true, min:8, label:'Done with'},
   {t:'say', sec:'Your details', q:'Almost done, {name}.', body:'Where should I send your introductions? Your number and email stay private.', cta:'Continue'},
   {k:'email', t:'email', sec:'Your details', q:"What's your email?", help:'Your member link goes here.', ph:'you@email.com', req:true, ac:'email', label:'Email'},
   {k:'phone', t:'tel', sec:'Your details', q:'And your number?', help:'Texts about your introductions and dates only. Never shared.', ph:'(305) 000 0000', req:true, ac:'tel', label:'Phone'},
@@ -398,8 +421,10 @@ const STEPS = [
   {k:'source', t:'choice', sec:'Your details', q:'How did you hear about Cozy?', opts:['Instagram','A friend told me','A community or club I belong to','I know the founder','Somewhere else'], req:true, label:'Heard about us'},
   {k:'invite_code', t:'text', sec:'Your details', q:'Have an invite code?', help:'From a member or a partner. Skip if not.', ph:'CODE', req:false, label:'Invite code'}
 ];
-/* Voice mode: Ari covers these sections out loud; a few structured answers stay typed. */
-const VOICE_SECS = ['How you show up','How you connect','What you want','In your words'];
+/* Voice mode: Ari covers the steps marked ari:true on the call, right after the basics. Everything else stays a tap. */
+const VOICE_AFTER = 'The basics';
+/* Answers that only come from Ari's call, shown on the host desk. */
+const VOICE_LABELS = {why_now:'Why now', relationship_intent:'Intent (from Ari)', cared_for_story:'Felt cared for when', open_up:'Opens up when', att_worry:'Worry score (0 to 6)', att_distance:'Distance score (0 to 6)', dealbreakers_extra:'Other dealbreakers (from Ari)', keep_private:'Keep private', matchmaker_notes:"Ari's matchmaker notes"};
 const ELEVEN_SDK = 'https://unpkg.com/@elevenlabs/client@1.36.0/dist/lib.iife.js';
 let PUBLIC_CFG = null;
 const publicCfg = () => PUBLIC_CFG || (PUBLIC_CFG = rpc('cozy_public_config', {}).catch(() => ({})));
@@ -407,7 +432,8 @@ function flow(){
   if (ans.mode !== 'voice') return STEPS;
   const out = []; let added = false;
   STEPS.forEach(s => {
-    if (VOICE_SECS.includes(s.sec) && !s.keep){ if (!added){ out.push({t:'voice', sec:'Talk with Ari'}); added = true; } return; }
+    if (!added && s.sec !== 'Meet Ari' && s.sec !== VOICE_AFTER){ out.push({t:'voice', sec:'Talk with Ari'}); added = true; }
+    if (s.ari) return;
     out.push(s);
   });
   return out;
@@ -418,11 +444,18 @@ let ans = {}; try { ans = JSON.parse(store.get('cozy_draft') || '{}') } catch(e)
 let si = 0;
 const fill = s => esc(s).replace('{name}', esc(ans.first_name || 'friend'));
 
+/* Two scales, never shown to the member: worry (anxious answers) and distance (avoidant answers), 0 to 6 each. */
+function attachmentScores(){
+  const t = {anxious:0, avoidant:0};
+  STEPS.filter(s => s.ari && s.k && s.opts).forEach(s => { const o = s.opts.find(o => optV(o) === ans[s.k]); if (o && o.a && t[o.a] != null) t[o.a] += o.w; });
+  return {worry: t.anxious, distance: t.avoidant};
+}
 function attachmentLean(){
-  const tally = {secure:0, anxious:0, avoidant:0};
-  STEPS.filter(s => s.k && s.k.startsWith('att_')).forEach(s => { const o = s.opts.find(o => optV(o) === ans[s.k]); if (o && o.a) tally[o.a]++; });
-  const top = Object.entries(tally).sort((a,b)=>b[1]-a[1]);
-  return top[0][1] >= 2 ? top[0][0] : (top[0][1] === 1 && top[1][1] === 1 ? 'mixed' : top[0][0]);
+  const {worry, distance} = attachmentScores();
+  if (worry >= 2 && distance >= 2) return 'mixed';
+  if (worry >= 2) return 'anxious';
+  if (distance >= 2) return 'avoidant';
+  return 'secure';
 }
 
 function applyFlow(){
@@ -446,7 +479,7 @@ function applyFlow(){
     go.focus(); wireBack();
     publicCfg().then(cfg => {
       if (!cfg || !cfg.ari_agent_id || !document.getElementById('introact') || !navigator.mediaDevices) return;
-      document.getElementById('introlede').textContent = "I'd love to hear it in your voice. A short conversation, about five minutes, in English or Spanish. Prefer to type? That works too.";
+      document.getElementById('introlede').textContent = "I'd love to hear it in your voice. A short conversation, about six minutes, in English or Spanish, then a few quick taps. Prefer to type? That works too.";
       document.getElementById('introact').outerHTML = `<div class="choose"><button class="btn primary" id="talk">Talk to Ari</button><button class="btn ghost" id="typ">Type instead</button></div>`;
       document.getElementById('talk').onclick = () => { ans.mode = 'voice'; saveDraft(); si++; applyFlow(); };
       document.getElementById('typ').onclick = () => { ans.mode = 'type'; saveDraft(); si++; applyFlow(); };
@@ -468,6 +501,9 @@ function applyFlow(){
     field = `<input class="input" id="f-${s.k}" type="${s.t==='number'?'number':s.t}" ${s.t==='number'?'inputmode="numeric" min="21"':''} placeholder="${esc(s.ph||'')}" value="${esc(ans[s.k]||'')}" autocomplete="${s.ac||'off'}" aria-label="${fill(s.q)}">`;
   } else if (s.t === 'area'){
     field = `<textarea class="input" id="f-${s.k}" placeholder="${esc(s.ph||'')}" aria-label="${fill(s.q)}">${esc(ans[s.k]||'')}</textarea>`;
+  } else if (s.t === 'agerange'){
+    const r = ans[s.k] && typeof ans[s.k] === 'object' ? ans[s.k] : {};
+    field = `<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center"><input class="input" id="f-${s.k}" type="number" inputmode="numeric" min="21" max="99" placeholder="Youngest" value="${esc(r.min||'')}" aria-label="Youngest age"><span class="muted">to</span><input class="input" id="f-${s.k}-max" type="number" inputmode="numeric" min="21" max="99" placeholder="Oldest" value="${esc(r.max||'')}" aria-label="Oldest age"></div>`;
   } else if (s.t === 'choice'){
     field = `<div class="opts" role="group" aria-label="${fill(s.q)}">${s.opts.map(o=>{const v=optV(o);return `<button type="button" class="opt" aria-pressed="${ans[s.k]===v}" data-v="${esc(v)}"><span>${esc(v)}</span><span class="tick" aria-hidden="true"></span></button>`}).join('')}</div>`;
   } else if (s.t === 'multi'){
@@ -505,6 +541,12 @@ function applyFlow(){
     if (s.t === 'multi'){
       if (s.req && !(ans[s.k]||[]).length){ note.textContent = 'Pick at least one.'; return; }
       si++; return applyFlow();
+    }
+    if (s.t === 'agerange'){
+      const lo = parseInt(input.value, 10), hi = parseInt(document.getElementById('f-'+s.k+'-max').value, 10);
+      if (isNaN(lo) || isNaN(hi)){ note.textContent = 'Add a youngest and an oldest age.'; return; }
+      if (lo < 21 || hi > 99 || lo > hi){ note.textContent = 'Use ages from 21 to 99, youngest first.'; return; }
+      ans[s.k] = {min: lo, max: hi}; saveDraft(); si++; return applyFlow();
     }
     let v = input ? input.value.trim() : ans[s.k];
     if (!v){ if (s.req){ note.textContent = 'This one is needed to continue.'; return; } delete ans[s.k]; si++; return applyFlow(); }
@@ -550,7 +592,7 @@ function voiceStep(head){
   $app.querySelectorAll('.seg2 button').forEach(b => b.onclick = () => { if (VOICE) return; ans.voice_lang = b.dataset.l; saveDraft(); $app.querySelectorAll('.seg2 button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   vnext.onclick = () => { endVoice(); si++; applyFlow(); };
   vend.onclick = () => { const secs = VOICE && VOICE.started ? (Date.now() - VOICE.started) / 1000 : 0; stat.textContent = 'Wrapping up…'; endVoice(); finish(secs); };
-  if (vtype) vtype.onclick = () => { endVoice(); ans.mode = 'type'; delete ans.voice_done; saveDraft(); si = flow().findIndex(x => x.sec === VOICE_SECS[0]); applyFlow(); };
+  if (vtype) vtype.onclick = () => { endVoice(); ans.mode = 'type'; delete ans.voice_done; saveDraft(); si = flow().findIndex(x => x.ari); applyFlow(); };
   const ES = {idle:'Toca para empezar', listen:'Ari te escucha', speak:'Ari está hablando', conn:'Conectando…'};
   const EN = {idle:'Tap to start', listen:'Ari is listening', speak:'Ari is speaking', conn:'Connecting…'};
   const T = () => (ans.voice_lang === 'es' ? ES : EN);
@@ -592,7 +634,7 @@ function voiceStep(head){
   };
 }
 function saveDraft(){ store.set('cozy_draft', JSON.stringify(ans)); }
-const showVal = v => Array.isArray(v) ? v.join(', ') : v;
+const showVal = v => Array.isArray(v) ? v.join(', ') : (v && typeof v === 'object' && 'min' in v ? v.min + ' to ' + v.max : v);
 function applyReview(){
   const rows = flow().map((s,i)=>({s,i})).filter(({s}) => s.k);
   const voiced = ans.mode === 'voice';
@@ -614,6 +656,7 @@ function applyReview(){
   document.getElementById('submit').onclick = async (e) => {
     const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Sending…';
     const core = ['first_name','email','phone','age','identity','seeking','city','work','instagram','intent','source','invite_code'];
+    if (ans.mode !== 'voice'){ const sc = attachmentScores(); ans.att_worry = sc.worry; ans.att_distance = sc.distance; }
     const smsBox = document.getElementById('sms-ok'); ans.sms_ok = !!(smsBox && smsBox.checked);
     const payload = {why: ans.great_night || '', attachment: ans.mode === 'voice' ? null : attachmentLean(), profile: {}, sms_ok: ans.sms_ok};
     Object.keys(ans).forEach(k => { if (k === 'sms_ok' || k === 'voice_done' || (k === 'voice_intake_id' && !ans.voice_done)) return; if (core.includes(k)) payload[k] = ans[k]; else payload.profile[k] = ans[k]; });
@@ -937,7 +980,8 @@ function ariRows(m){
   const p = m.profile || {};
   const rows = STEPS.filter(s => s.k && p[s.k] != null && !(Array.isArray(p[s.k]) && !p[s.k].length));
   let h = m.attachment ? `<dt>Attachment</dt><dd><span class="chip ${LEAN[m.attachment]?.[0]||''}">${esc(LEAN[m.attachment]?.[1]||m.attachment)}</span></dd>` : '';
-  h += rows.map(s => `<dt>${esc(s.label)}</dt><dd>${esc(showVal(p[s.k]))}</dd>`).join('');
+  h += rows.map(s => `<dt>${esc(s.label)}</dt><dd>${esc(s.k==='age_range'&&p[s.k]&&typeof p[s.k]==='object'?p[s.k].min+' to '+p[s.k].max:showVal(p[s.k]))}</dd>`).join('');
+  h += Object.entries(VOICE_LABELS).filter(([k]) => p[k] != null && p[k] !== '').map(([k,l]) => `<dt>${esc(l)}</dt><dd>${esc(showVal(p[k]))}</dd>`).join('');
   if (p.ari_summary) h = `<dt>Ari's notes</dt><dd>${esc(p.ari_summary)}</dd>` + h;
   if (p.voice_intake) h += `<dt>Intake</dt><dd>Voice conversation</dd>`;
   if (!rows.length && m.why) h += `<dt>Why Cozy</dt><dd>${esc(m.why)}</dd>`;
