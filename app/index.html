@@ -697,6 +697,7 @@ function introCard(x, cfg){
   const who = `<div class="stack" style="gap:6px"><h2 style="margin:0">${esc(p.first_name || '')}${p.age ? ', ' + esc(p.age) : ''}</h2>
     <p class="muted" style="margin:0">${[p.work, p.neighborhood || p.city].filter(Boolean).map(esc).join(' · ')}</p></div>
     ${x.reason ? `<div><p class="kicker" style="margin:0 0 6px">Why Ari thinks you'd click</p><p style="margin:0">${esc(x.reason)}</p></div>` : ''}
+    ${Array.isArray(x.fit) && x.fit.length ? `<div><p class="kicker" style="margin:0 0 6px">What lines up</p>${x.fit.map(f => `<p style="margin:0 0 4px">+ ${esc(f)}</p>`).join('')}</div>` : ''}
     ${p.fun_fact ? `<div><p class="kicker" style="margin:0 0 6px">Fun fact</p><p style="margin:0">${esc(p.fun_fact)}</p></div>` : ''}
     ${p.great_night ? `<div><p class="kicker" style="margin:0 0 6px">A great night out</p><p style="margin:0">${esc(p.great_night)}</p></div>` : ''}
     ${Array.isArray(p.interests) && p.interests.length ? `<div class="row" style="flex-wrap:wrap;gap:6px">${p.interests.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>` : ''}`;
