@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cozy Dinners</title>
-<meta name="description" content="Cozy. One introduction a week to South Florida professionals who are actually ready. Apply to Cozy.">
+<meta name="description" content="Cozy. One introduction at a time to South Florida professionals who are actually ready. Apply to Cozy.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -342,13 +342,13 @@ function intro(){
   $app.innerHTML = `
   <section class="hero">
     <p class="kicker">Cozy · Miami first</p>
-    <h1>One introduction a week, to someone <em>actually ready</em>.</h1>
-    <p class="lede">Cozy is a members-only matchmaking club in South Florida. Ari, Cozy's matchmaker voice, gets to know you. Then you get one introduction a week, and when it's mutual, Ari books the date.</p>
+    <h1>One introduction at a time, to someone <em>actually ready</em>.</h1>
+    <p class="lede">Cozy is a members-only matchmaking club in South Florida. Ari, Cozy's matchmaker voice, gets to know you. Then you get one introduction at a time, and when it's mutual, Ari books the date.</p>
     <div class="actions"><a class="btn primary" href="#apply">Apply to Cozy</a></div>
     <ol class="steps">
       <li><span class="n">1</span><div><b>Meet Ari</b><span>Four minutes of questions so Ari knows who you are and who you're ready for.</span></div></li>
       <li><span class="n">2</span><div><b>Get approved</b><span>A person reads every application, usually within 72 hours.</span></div></li>
-      <li><span class="n">3</span><div><b>Get your introduction</b><span>One person a week. You have 24 hours to say yes.</span></div></li>
+      <li><span class="n">3</span><div><b>Get your introduction</b><span>One person at a time. You have 24 hours to say yes. Pass, and the next one comes within 48 hours.</span></div></li>
       <li><span class="n">4</span><div><b>Ari books the date</b><span>When it's mutual, $49 books a room from Spaces. You pay for your own food and drinks.</span></div></li>
     </ol>
     <p class="fine">21 and over. Miami, Fort Lauderdale and Palm Beach. Already applied? Open the member link we sent you.</p>
@@ -366,7 +366,7 @@ const STEPS = [
   {k:'seeking', t:'choice', sec:'The basics', q:'Who are you hoping to meet?', opts:['Women','Men','Everyone'], req:true, label:'Hoping to meet'},
   {k:'age_pref', t:'multi', max:3, sec:'The basics', q:'What ages are you open to?', help:'Pick up to 3.', opts:['21 to 29','30 to 39','40 to 49','50 and up'], req:true, label:'Open to ages'},
   {k:'city', t:'choice', sec:'The basics', q:'Where in South Florida do you call home?', opts:['Miami','Fort Lauderdale','Palm Beach','Somewhere else'], req:true, label:'Based in'},
-  {t:'say', sec:'How you show up', q:"Here's how this works.", body:"One introduction a week, picked by me and checked by a person. If you both say yes, I book the date. No swiping, no endless texting. Now tell me how you are in a room.", cta:'Continue'},
+  {t:'say', sec:'How you show up', q:"Here's how this works.", body:"One introduction at a time, picked by me and checked by a person. If you both say yes, I book the date. No swiping, no endless texting. Now tell me how you are in a room.", cta:'Continue'},
   {k:'energy', t:'choice', sec:'How you show up', q:"I'm more...", opts:['Introverted, I recharge alone','Ambivert, a bit of both','Extroverted, people give me energy'], req:true, label:'Energy'},
   {k:'at_table', t:'choice', sec:'How you show up', q:"At a dinner table, you're usually the one who...", opts:['Asks the questions','Tells the stories','Makes everyone laugh','Listens, then lands one great line'], req:true, label:'At the table'},
   {k:'guided_by', t:'choice', sec:'How you show up', q:'Your decisions are usually guided by...', opts:['Logic and facts','Feelings and gut','A mix, depending on the day'], req:true, label:'Guided by'},
