@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cozy Dinners</title>
+<meta name="description" content="Matchmade by Cozy. A table of eight South Florida professionals, picked for each other. Apply to Cozy.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cozy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow phone column for members, a wider desk for the host. Single dark look from the Cozy prototype. */
+:root{
+  --bg:#0A0908; --surface:rgba(244,235,214,.04); --surface2:rgba(244,235,214,.09); --line:rgba(244,235,214,.16); --line2:rgba(244,235,214,.4);
+  --tx:#F4EBD6; --tx2:rgba(244,235,214,.74); --mu:#A09A8C; --em:#F4EBD6; --clay:#F4EBD6;
+  --ok:#8FBF8A; --warn:#E3A35B; --bad:#D9806F;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px;min-height:100vh}
+a{color:var(--em)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto}
+.wrap.wide{max-width:1100px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 8px}
+header.top img{height:30px;width:auto;display:block}
+header.top .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,9vw,3.3rem);line-height:1.02;letter-spacing:-.01em}
+h1 em,h2 em{color:var(--em);font-style:italic}
+h2{font-size:1.9rem;line-height:1.1}
+h3{font-size:1.35rem;line-height:1.2}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);margin:0 0 14px}
+.lede{color:var(--tx2);font-size:1.02rem;max-width:44ch;margin:16px 0 0}
+.muted{color:var(--mu)}
+.small{font-size:13px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{height:24px}
+.hero{padding:36px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card.em{border-color:rgba(250,236,195,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:13px 22px;font-weight:500;font-size:14px;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,opacity .2s}
+.btn.primary{background:var(--em);color:var(--bg)}
+.btn.primary:hover{background:#fff6dc}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--tx)}
+.btn.ghost:hover{border-color:var(--em)}
+.btn.small{padding:8px 14px;font-size:13px}
+.btn.danger{background:transparent;border-color:rgba(217,128,111,.5);color:var(--bad)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:none;color:var(--mu);text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;color:var(--em)}
+.steps b{display:block;font-weight:500}
+.steps span{color:var(--mu);font-size:14px}
+.fine{font-size:12px;color:var(--mu);margin-top:18px}
+/* apply flow */
+.progress{height:2px;background:var(--line);border-radius:2px;margin:6px 0 30px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--em);transition:width .35s}
+.q{font-family:var(--display);font-size:2.1rem;line-height:1.08;margin:0}
+.help{color:var(--mu);margin:10px 0 0;font-size:14px}
+.field{margin-top:26px}
+.input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line2);padding:10px 2px;font-size:1.2rem;outline:none}
+.input:focus{border-color:var(--em)}
+textarea.input{border:1px solid var(--line2);border-radius:10px;padding:12px;min-height:120px;resize:vertical;font-size:1rem}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--em);background:var(--surface2)}
+.opt .tick{width:16px;height:16px;border-radius:50%;border:1px solid var(--line2);flex:none}
+.opt[aria-pressed="true"] .tick{background:var(--em);border-color:var(--em)}
+.ari{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ari-dot{width:30px;height:30px;border-radius:50%;background:var(--em);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pick{border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:14px}
+.pick[aria-pressed="true"]{border-color:var(--em);background:var(--surface2);color:var(--em)}
+.actions{display:flex;gap:14px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.note{color:var(--bad);font-size:14px;min-height:1.2em;margin-top:12px}
+.review{border-top:1px solid var(--line)}
+.review div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.review dt{color:var(--mu)}
+.review dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere}
+/* member home */
+.tracker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:22px 0 6px}
+.tracker div{height:4px;border-radius:4px;background:var(--line)}
+.tracker div.on{background:var(--em)}
+.trackerlbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);letter-spacing:.04em}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
+.chip.ok{border-color:rgba(143,191,138,.5);color:var(--ok)}
+.chip.warn{border-color:rgba(227,163,91,.5);color:var(--warn)}
+.chip.bad{border-color:rgba(217,128,111,.5);color:var(--bad)}
+.chip.em{border-color:rgba(250,236,195,.5);color:var(--em)}
+.dinner{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.date{border:1px solid var(--line2);border-radius:10px;text-align:center;padding:6px 0}
+.date b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1;font-weight:400}
+.date span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.seats{display:flex;gap:4px;margin-top:6px}
+.seats i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line2)}
+.seats i.f{background:var(--em);border-color:var(--em)}
+.policy{display:grid;gap:0;margin-top:12px;font-size:13px}
+.policy div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.policy span:last-child{color:var(--tx2);text-align:right}
+.rating{display:flex;gap:8px}
+.rating button{flex:1;padding:12px 0;border-radius:10px;border:1px solid var(--line2);background:var(--surface);cursor:pointer;font-family:var(--display);font-size:1.3rem}
+.rating button[aria-pressed="true"]{border-color:var(--em);color:var(--em);background:var(--surface2)}
+.mates{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mates li{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.reasons{margin:8px 0 0;padding-left:18px;color:var(--tx2);display:grid;gap:4px}
+.copybox{display:flex;gap:8px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px}
+.copybox code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px;color:var(--tx2)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--em);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;z-index:20}
+.loading{padding:60px 0;text-align:center;color:var(--mu)}
+/* host */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 22px;overflow-x:auto}
+.tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:10px 14px;color:var(--mu);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--tx);border-color:var(--em)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile .v{font-family:var(--display);font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.tile .s{font-size:13px;color:var(--tx2);margin-top:8px}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:12px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--em);border-radius:6px}
+.funnel{display:grid;gap:8px}
+.funnel div{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;font-size:14px}
+.funnel .track{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.funnel .track i{display:block;height:100%;background:var(--clay)}
+.funnel b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid var(--line2);background:none;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--tx2)}
+.filters button[aria-pressed="true"]{border-color:var(--em);color:var(--em)}
+.app{display:grid;gap:10px}
+.app .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.app .meta{color:var(--tx2);font-size:14px}
+.app details{font-size:14px;color:var(--tx2)}
+.app summary{cursor:pointer;color:var(--mu)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin-top:10px}
+.kv dt{color:var(--mu)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label.f{display:grid;gap:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+label.f input,label.f select,label.f textarea{text-transform:none;letter-spacing:0;font-size:15px;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;color:var(--tx);width:100%}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mu);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td select{background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:5px 8px;color:var(--tx)}
+.empty{color:var(--mu);padding:24px;text-align:center;border:1px dashed var(--line2);border-radius:14px}
+@media (max-width:480px){.dinner{grid-template-columns:56px 1fr}.dinner .act{grid-column:1/-1}.funnel div{grid-template-columns:96px 1fr 36px}.kv{grid-template-columns:96px 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- Open layer: black ground, one regular grotesk, mono labels, square controls, arrows ---- */
+:root{
+  --bg:#000; --surface:rgba(238,236,231,.03); --surface2:rgba(238,236,231,.07); --line:rgba(238,236,231,.16); --line2:rgba(238,236,231,.38);
+  --tx:#EEECE7; --tx2:rgba(238,236,231,.72); --mu:#8F8E8B; --em:#EEECE7; --clay:#EEECE7;
+  --ok:#A9C9A0; --warn:#E3B07A; --bad:#E0907F;
+  --display:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Geist Mono","SFMono-Regular",Menlo,Consolas,monospace;
+}
+html,body{font-size:16px}
+h1,h2,h3,.q{font-weight:400;letter-spacing:-.025em}
+h1{font-size:2.6rem;line-height:1.02}
+.q{font-size:2.15rem;line-height:1.06}
+h2{font-size:1.9rem;line-height:1.05}
+h3{font-size:1.3rem;letter-spacing:-.015em}
+em,h1 em,h2 em{font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.kicker,.link,.chip,.tag,.trackerlbl,.review dt,th,.toast,.tabs button,.filters button,.seg button,label.f,.date span,.steps .n,.rating button,.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.02em;font-size:12px;font-weight:400}
+.kicker{color:var(--mu)}
+.btn{font-family:var(--mono);text-transform:uppercase;letter-spacing:.02em;font-size:12px;font-weight:400;border-radius:0;padding:15px 20px;border:1px solid var(--tx)}
+.btn.primary{background:var(--tx);color:var(--bg)}
+.btn.primary::after{content:"→";margin-left:2px}
+.btn.primary:hover{background:transparent;color:var(--tx)}
+.btn.ghost{border-color:var(--line2);background:transparent}
+.btn.ghost:hover{border-color:var(--tx)}
+.btn.small{padding:10px 14px}
+.btn.danger{border-color:rgba(224,144,127,.6);color:var(--bad)}
+.link{color:var(--tx2);text-underline-offset:4px}
+header.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 0 16px;margin-bottom:6px}
+header.top img[alt="Cozy"]{height:22px;width:auto}
+header.top .tag{color:var(--tx2)}
+.progress{height:1px;background:var(--line);border-radius:0}
+.progress i{background:var(--tx)}
+.ari-dot{width:22px;height:22px;background:var(--tx);color:var(--bg);font-family:var(--mono);font-size:11px;font-style:normal}
+.ari .small{font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.02em}
+.input{border-bottom-color:var(--line2);font-family:var(--body);font-size:1.5rem;letter-spacing:-.01em;border-radius:0}
+textarea.input{border:1px solid var(--line2);border-radius:0;font-size:1.15rem;padding:14px}
+.opts{gap:0;border-top:1px solid var(--line)}
+.opt{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 2px;font-size:1.25rem;letter-spacing:-.01em;font-weight:400;color:var(--tx2)}
+.opt:hover{color:var(--tx)}
+.opt[aria-pressed="true"]{background:transparent;color:var(--tx)}
+.opt .tick{width:12px;height:12px;border-color:var(--line2)}
+.opt[aria-pressed="true"] .tick{background:var(--tx);border-color:var(--tx)}
+.chips{gap:6px}
+.pick{background:transparent;border:1px solid var(--line2);border-radius:999px;font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.02em;padding:10px 14px}
+.pick[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.pick[aria-pressed="true"] .muted{color:rgba(0,0,0,.6)}
+.help,.fine{font-family:var(--body);font-style:normal;font-size:15px;color:var(--mu)}
+.lede{font-size:1.05rem;color:var(--tx2)}
+.review dt{color:var(--mu);padding-top:3px}
+.card{background:transparent;border:1px solid var(--line);border-radius:0}
+.card.em{border-color:var(--line2)}
+.tracker div{height:1px;border-radius:0;background:var(--line2)}
+.tracker div.on{background:var(--tx);height:2px}
+.trackerlbl{font-size:11px}
+.date{border-color:var(--line2);border-radius:0}
+.date b{font-family:var(--body);font-weight:400;font-size:1.7rem}
+.seats i{border-radius:50%}
+.seats i.f{background:var(--tx);border-color:var(--tx)}
+.chip{border-radius:999px;font-size:11px}
+.chip.em{border-color:var(--tx);color:var(--tx)}
+.rating button{background:transparent;border-color:var(--line2);border-radius:0;font-size:14px}
+.rating button[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.mates li,.copybox{background:transparent;border-color:var(--line);border-radius:0}
+.mates li div:last-child{font-size:16px}
+.reasons{font-size:17px;color:var(--tx2)}
+.policy div{border-top-color:var(--line)}
+.policy span:last-child{color:var(--tx)}
+.steps .n{border-color:var(--line2);color:var(--tx);border-radius:0}
+.toast{background:var(--tx);color:var(--bg);border-radius:0}
+.tabs button[aria-selected="true"]{border-color:var(--tx)}
+.tile .v{font-family:var(--body);font-weight:400;letter-spacing:-.03em}
+.bar i,.funnel .track i{background:var(--tx)}
+.filters button[aria-pressed="true"]{border-color:var(--tx);color:var(--tx)}
+label.f input,label.f select,label.f textarea{background:transparent;border-color:var(--line2);border-radius:0;font-family:var(--body);text-transform:none;font-size:15px;letter-spacing:0}
+label.f{color:var(--mu)}
+.empty{border-radius:0}
+.install b,.small b{font-weight:500}
+.review dd .link{margin-left:12px;font-size:11px;opacity:.7}
+.brandlink{display:flex;align-items:center;gap:10px;text-decoration:none;color:#EEECE7}
+.brandlink .logo-word{width:78px;height:auto;display:block}
+.brandlink .logo-mark{width:30px;height:auto;display:block}
+/* Ari voice */
+[hidden]{display:none!important}
+.choose{display:grid;gap:10px;margin-top:26px}
+.choose .btn{width:100%;justify-content:space-between;display:flex}
+.voice{display:grid;justify-items:center;gap:16px;margin:34px 0 8px;text-align:center}
+.orb{width:148px;height:148px;border-radius:50%;border:1px solid var(--line2);background:radial-gradient(circle at 50% 40%,rgba(238,236,231,.22),rgba(238,236,231,.04) 62%,transparent 70%);cursor:pointer;position:relative;transition:transform .12s linear,border-color .3s}
+.orb::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--tx);opacity:.9;transition:inset .3s,opacity .3s}
+.orb[data-state="live"]{border-color:var(--tx)}
+.orb[data-state="live"]::after{inset:44%;opacity:.55}
+.orb[data-state="busy"]::after{animation:orbpulse 1.1s ease-in-out infinite}
+@keyframes orbpulse{50%{opacity:.25}}
+.orb:focus-visible{outline:1px solid var(--tx);outline-offset:6px}
+.vstat{color:var(--mu)}
+.vcap{min-height:3.2em;max-width:34ch;color:var(--tx2);font-size:1.05rem;line-height:1.4}
+.seg2{display:inline-flex;border:1px solid var(--line2)}
+.seg2 button{font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.02em;padding:9px 14px;background:transparent;color:var(--mu);border:0;cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+@media (prefers-reduced-motion: reduce){.orb{transition:none}.orb[data-state="busy"]::after{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cz-word" viewBox="0 0 686 225"><path fill="currentColor" fill-rule="evenodd" d="M370.25 3.50 L369.75 4.25 L369.75 28.50 L370.25 29.25 L467.50 29.25 L467.75 30.25 L370.00 128.75 L369.75 129.25 L369.75 154.50 L370.25 155.25 L509.50 155.25 L510.00 154.50 L510.00 129.50 L509.50 129.00 L413.50 129.00 L413.00 128.25 L421.75 119.75 L509.75 29.75 L510.00 29.25 L510.00 4.25 L509.50 3.50ZM545.00 3.25 L544.75 3.75 L544.75 123.75 L545.00 124.00 L545.25 130.00 L545.75 130.75 L546.00 133.25 L547.00 135.75 L547.00 136.75 L547.75 138.00 L548.00 139.50 L549.00 141.00 L549.00 141.75 L552.25 147.00 L555.75 150.75 L558.50 152.75 L559.00 152.75 L560.25 153.75 L561.00 153.75 L562.25 154.75 L563.00 154.75 L564.75 155.75 L565.75 155.75 L568.00 156.75 L569.50 156.75 L572.75 157.75 L579.75 158.00 L580.00 158.25 L588.50 157.50 L589.25 157.00 L592.25 156.50 L593.50 155.75 L594.50 155.75 L599.00 153.50 L599.75 152.75 L600.25 152.75 L604.25 149.75 L610.25 143.50 L614.75 136.75 L614.75 136.00 L615.75 134.75 L615.75 134.00 L616.75 132.75 L616.75 132.00 L618.75 129.00 L618.75 128.25 L619.75 127.00 L619.75 126.25 L620.75 125.00 L620.75 124.25 L621.75 123.00 L621.75 122.25 L622.75 121.00 L622.75 120.25 L623.75 119.00 L623.75 118.25 L625.75 115.25 L625.75 114.50 L626.75 113.25 L626.75 112.50 L627.75 111.25 L627.75 110.50 L628.75 109.25 L628.75 108.50 L629.75 107.25 L629.75 106.50 L630.75 105.25 L630.75 104.50 L631.75 103.25 L631.75 102.50 L633.75 99.50 L633.75 98.75 L634.75 97.50 L634.75 96.75 L635.75 95.50 L635.75 94.75 L636.75 93.50 L636.75 92.75 L637.75 91.50 L637.75 90.75 L638.75 89.50 L638.75 88.75 L641.75 83.75 L641.75 83.00 L642.75 81.75 L642.75 81.00 L643.75 79.75 L643.75 79.00 L644.75 77.75 L644.75 77.00 L645.75 75.75 L645.75 75.00 L646.75 73.75 L646.75 73.00 L648.75 70.00 L648.75 69.25 L649.75 68.00 L649.75 67.25 L650.75 66.00 L650.75 65.25 L651.75 64.00 L651.75 63.25 L652.75 62.00 L652.75 61.25 L653.75 59.25 L654.75 58.00 L654.75 57.50 L655.50 57.00 L656.00 57.50 L655.75 58.75 L655.75 157.75 L655.50 158.00 L655.00 166.00 L653.75 171.75 L653.00 173.25 L653.00 174.25 L652.00 176.00 L652.00 176.75 L648.75 182.50 L646.75 185.00 L641.50 189.75 L640.25 190.25 L636.25 193.00 L635.75 193.00 L635.00 193.75 L629.75 196.00 L629.00 196.00 L627.25 197.00 L626.00 197.00 L624.50 197.75 L622.00 198.00 L618.25 199.00 L607.00 199.25 L602.00 198.75 L594.00 196.75 L590.75 195.25 L589.25 195.00 L588.00 194.00 L587.25 194.00 L585.75 193.00 L585.00 193.00 L578.00 188.75 L577.75 188.25 L575.75 187.00 L572.25 184.00 L561.75 173.00 L561.25 173.00 L542.00 189.50 L546.75 195.00 L554.25 202.75 L558.75 206.75 L565.50 211.75 L569.50 213.75 L570.50 214.75 L572.50 215.75 L573.25 215.75 L574.50 216.75 L575.25 216.75 L576.75 217.75 L577.50 217.75 L578.75 218.75 L579.75 218.75 L581.25 219.75 L582.75 220.00 L584.00 220.75 L584.75 220.75 L590.00 222.75 L591.50 222.75 L594.50 223.75 L596.50 223.75 L598.75 224.75 L629.00 224.75 L629.75 224.00 L632.75 223.75 L636.25 222.75 L637.50 222.75 L639.25 222.00 L641.25 221.75 L643.50 220.75 L645.25 220.50 L646.25 219.75 L647.25 219.75 L651.25 217.75 L652.00 217.75 L653.50 216.75 L654.25 216.75 L657.50 214.75 L658.25 214.75 L659.00 214.00 L660.00 213.75 L660.75 213.00 L663.25 211.75 L667.75 208.50 L672.75 203.50 L676.50 198.50 L676.75 197.50 L677.50 196.75 L679.75 192.50 L680.75 189.25 L681.50 188.25 L681.75 186.50 L682.50 185.25 L683.00 182.50 L683.75 180.75 L685.25 171.25 L685.75 171.00 L685.75 3.25 L655.75 3.25 L655.25 3.75 L655.00 4.75 L653.00 7.75 L653.00 8.50 L652.00 9.75 L652.00 10.50 L651.00 11.75 L651.00 12.50 L649.00 15.50 L649.00 16.25 L648.00 17.50 L648.00 18.25 L647.00 19.50 L647.00 20.25 L645.00 23.25 L645.00 24.00 L644.00 25.25 L644.00 26.00 L643.00 27.25 L643.00 28.00 L641.00 31.00 L641.00 31.75 L640.00 33.00 L640.00 33.75 L639.00 35.00 L639.00 35.75 L637.00 38.75 L637.00 39.50 L636.00 40.75 L636.00 41.50 L635.00 42.75 L635.00 43.50 L633.00 46.50 L633.00 47.25 L632.00 48.50 L632.00 49.25 L631.00 50.50 L631.00 51.25 L630.00 52.50 L630.00 53.25 L629.25 54.00 L628.00 56.25 L628.00 57.00 L627.00 58.25 L627.00 59.00 L624.00 64.00 L624.00 64.75 L623.00 66.00 L623.00 66.75 L622.00 68.00 L622.00 68.75 L620.00 71.75 L620.00 72.50 L619.00 73.75 L619.00 74.50 L618.00 75.75 L618.00 76.50 L616.00 79.50 L616.00 80.25 L615.00 81.50 L615.00 82.25 L614.00 83.50 L614.00 84.25 L612.00 87.25 L612.00 88.00 L611.00 89.25 L611.00 90.00 L610.00 91.25 L610.00 92.00 L608.00 95.00 L608.00 95.75 L607.00 97.00 L607.00 97.75 L606.00 99.00 L606.00 99.75 L604.00 102.75 L604.00 103.50 L603.00 104.75 L603.00 105.50 L602.00 106.75 L602.00 107.50 L600.00 110.50 L600.00 111.25 L599.00 112.50 L599.00 113.25 L598.00 114.50 L598.00 115.25 L596.00 118.25 L596.00 119.00 L595.00 120.25 L595.00 121.00 L592.00 125.75 L589.50 128.00 L588.25 128.25 L587.00 129.00 L582.00 129.00 L579.25 128.00 L577.00 125.75 L575.75 123.25 L575.50 121.50 L575.50 3.50 L575.25 3.25 L546.00 3.25 L545.75 3.00ZM245.75 2.00 L242.50 3.00 L241.00 3.00 L238.50 4.00 L236.50 4.25 L235.25 5.00 L233.50 5.25 L232.50 6.00 L231.50 6.00 L227.50 8.00 L224.50 9.00 L221.50 11.00 L220.75 11.00 L220.00 11.75 L217.00 13.25 L216.75 13.75 L211.50 17.00 L205.25 22.25 L199.00 28.75 L194.00 35.25 L190.25 41.25 L190.00 42.25 L189.00 43.50 L189.00 44.25 L188.00 45.50 L188.00 46.25 L187.00 47.50 L186.00 50.75 L185.00 52.25 L185.00 53.25 L184.00 55.25 L184.00 56.25 L183.00 58.50 L183.00 59.75 L182.00 62.50 L182.00 64.00 L181.00 68.00 L180.50 77.25 L180.25 77.50 L180.50 86.00 L181.25 92.75 L182.00 94.75 L182.00 96.75 L182.75 98.50 L183.25 101.50 L185.00 105.75 L185.00 106.75 L186.00 108.25 L187.00 111.50 L188.00 112.75 L188.00 113.50 L189.00 114.75 L189.00 115.50 L190.00 116.75 L191.00 119.00 L196.25 126.75 L200.00 131.25 L206.50 137.75 L211.00 141.50 L218.75 146.75 L219.25 146.75 L221.75 148.50 L226.25 150.75 L227.00 150.75 L228.25 151.75 L229.75 152.00 L230.75 152.75 L231.75 152.75 L232.75 153.50 L235.00 154.00 L236.25 154.75 L237.50 154.75 L239.75 155.75 L241.00 155.75 L243.75 156.75 L245.75 156.75 L248.00 157.50 L255.25 158.25 L262.50 158.50 L262.75 158.25 L268.00 158.25 L270.75 157.75 L273.25 157.75 L276.00 157.00 L279.00 156.75 L280.75 156.00 L283.00 155.75 L284.50 155.00 L286.50 154.75 L287.75 154.00 L289.50 153.75 L290.50 153.00 L292.00 152.75 L293.00 152.00 L297.00 150.50 L297.75 149.75 L299.00 149.50 L299.75 148.75 L300.50 148.75 L301.50 147.75 L302.25 147.75 L303.25 146.75 L303.75 146.75 L308.50 143.75 L316.00 137.75 L322.25 131.50 L326.00 127.00 L328.75 123.25 L329.75 121.25 L330.75 120.25 L330.75 119.75 L331.50 119.00 L332.75 116.25 L333.75 115.00 L333.75 114.25 L334.75 113.00 L334.75 112.25 L336.75 108.50 L338.00 104.25 L338.75 103.00 L338.75 102.00 L339.50 100.50 L339.75 98.25 L340.75 95.25 L342.00 85.50 L342.00 73.50 L341.75 73.25 L341.50 68.00 L340.75 66.00 L340.75 63.75 L339.75 60.75 L339.75 59.50 L338.75 57.25 L338.75 56.00 L337.75 54.00 L337.50 52.50 L336.75 51.50 L335.75 48.25 L332.50 41.75 L331.75 41.00 L331.50 40.00 L329.00 36.50 L328.50 35.25 L324.75 30.25 L317.00 22.00 L311.00 17.00 L306.25 14.00 L305.25 13.00 L304.25 12.75 L300.00 10.00 L299.25 10.00 L298.00 9.00 L297.25 9.00 L296.00 8.00 L295.25 8.00 L291.25 6.00 L289.75 5.75 L288.50 5.00 L286.75 4.75 L285.50 4.00 L284.25 4.00 L282.75 3.25 L280.50 3.00 L277.25 2.00 L275.50 2.00 L269.75 1.00 L253.25 1.00 L249.00 1.50 L247.75 2.00ZM259.25 26.50 L267.25 26.75 L271.75 27.75 L273.25 27.75 L275.75 28.75 L276.75 28.75 L278.00 29.50 L279.50 29.75 L281.00 30.75 L281.75 30.75 L283.00 31.75 L283.75 31.75 L287.50 34.00 L292.50 37.75 L296.25 41.25 L300.75 46.25 L306.00 54.25 L306.00 55.00 L307.00 56.25 L308.00 59.50 L308.75 60.50 L309.00 62.25 L309.75 63.50 L310.25 66.75 L311.00 68.75 L311.00 71.00 L311.50 72.25 L311.75 74.50 L311.75 84.50 L311.00 88.50 L311.00 90.25 L310.00 93.25 L310.00 94.50 L309.00 96.75 L309.00 97.75 L307.00 101.75 L307.00 102.50 L306.00 103.75 L306.00 104.50 L303.00 109.50 L299.75 113.75 L292.50 121.00 L287.25 125.00 L286.25 125.25 L283.75 127.00 L283.00 127.00 L281.75 128.00 L281.00 128.00 L279.50 129.00 L278.75 129.00 L274.25 130.75 L271.75 131.00 L269.75 131.75 L264.50 132.00 L264.25 132.25 L255.50 132.00 L249.75 131.00 L247.25 130.00 L245.50 129.75 L245.00 129.25 L241.00 128.00 L239.75 127.00 L239.00 127.00 L237.75 126.00 L237.25 126.00 L230.00 120.75 L222.50 113.00 L216.75 104.50 L216.75 103.75 L215.75 102.50 L215.75 101.75 L215.00 100.75 L214.75 99.25 L214.00 98.25 L213.75 96.50 L213.00 95.25 L212.75 93.00 L211.75 90.00 L211.75 87.75 L211.00 83.75 L211.00 75.25 L211.75 71.00 L211.75 68.75 L212.50 67.00 L212.75 64.75 L213.50 63.25 L213.75 61.25 L214.50 60.25 L214.75 58.75 L215.50 57.75 L215.75 56.50 L217.00 54.00 L217.75 53.25 L217.75 52.50 L223.75 44.25 L231.50 36.75 L232.25 36.50 L235.75 33.75 L236.25 33.75 L237.25 32.75 L238.00 32.75 L238.75 32.00 L241.25 30.75 L242.00 30.75 L243.50 29.75 L245.00 29.50 L246.25 28.75 L248.25 28.50 L249.75 27.75ZM75.75 0.25 L74.25 1.00 L72.75 0.75 L68.00 1.25 L66.75 1.75 L63.75 2.00 L60.75 3.00 L59.50 3.00 L57.25 4.00 L56.00 4.00 L54.00 5.00 L53.00 5.00 L52.00 5.75 L48.00 7.00 L46.75 8.00 L45.75 8.00 L45.00 8.75 L43.75 9.00 L43.00 9.75 L42.00 10.00 L35.25 14.00 L30.50 17.75 L29.75 18.00 L23.00 24.00 L19.00 28.25 L14.25 34.25 L13.00 36.50 L12.00 37.50 L11.75 38.50 L11.00 39.25 L9.75 41.75 L9.00 42.50 L9.00 43.25 L8.00 44.50 L8.00 45.25 L7.00 46.50 L6.75 47.75 L5.00 51.25 L5.00 52.00 L4.00 54.00 L4.00 55.00 L3.00 57.00 L3.00 58.25 L2.25 59.75 L2.00 62.00 L1.25 64.25 L0.75 69.50 L0.00 71.25 L0.00 87.25 L0.50 87.75 L1.00 90.25 L1.00 92.75 L2.25 98.75 L3.00 100.25 L3.00 101.50 L3.75 102.75 L4.25 105.25 L5.00 106.25 L5.00 107.25 L8.00 113.25 L8.00 114.00 L9.00 115.25 L10.25 118.00 L15.00 125.25 L19.75 131.00 L26.25 137.50 L31.50 141.75 L36.25 144.75 L37.25 145.75 L40.00 147.00 L42.50 148.75 L43.25 148.75 L44.50 149.75 L45.25 149.75 L51.25 152.75 L52.75 153.00 L54.00 153.75 L55.00 153.75 L57.00 154.75 L58.25 154.75 L59.75 155.50 L63.25 156.00 L64.00 156.50 L72.50 157.75 L76.00 157.75 L76.25 158.00 L90.00 157.75 L93.75 157.25 L94.75 156.75 L97.00 156.75 L100.00 155.75 L101.50 155.75 L103.00 155.00 L105.00 154.75 L106.25 154.00 L110.50 152.75 L111.75 151.75 L112.75 151.75 L114.00 150.75 L114.75 150.75 L118.75 148.75 L125.50 144.75 L133.75 138.50 L140.50 131.75 L147.00 124.00 L149.00 121.00 L149.50 120.75 L152.00 117.25 L152.25 116.25 L149.25 114.00 L148.25 113.75 L146.50 112.25 L145.25 111.75 L141.50 109.00 L136.00 105.75 L135.75 105.25 L133.25 104.00 L132.50 103.25 L131.75 103.25 L125.75 111.50 L122.00 115.75 L117.50 120.00 L110.50 124.75 L109.50 125.00 L108.25 126.00 L107.50 126.00 L106.25 127.00 L105.50 127.00 L104.00 128.00 L103.25 128.00 L101.75 129.00 L100.75 129.00 L99.50 129.75 L96.50 130.25 L94.75 131.00 L92.75 131.00 L89.00 131.75 L83.75 131.75 L83.25 132.00 L73.25 131.00 L71.50 130.25 L69.25 130.00 L67.25 129.00 L66.25 129.00 L64.75 128.00 L63.75 128.00 L63.00 127.25 L61.75 127.00 L61.00 126.25 L57.75 124.75 L53.75 122.00 L45.75 114.50 L40.75 108.25 L40.75 107.75 L38.00 103.50 L36.75 100.25 L35.75 98.75 L35.75 97.75 L35.00 96.50 L34.75 94.75 L34.00 93.25 L33.50 89.75 L33.00 89.00 L32.25 78.25 L32.50 78.00 L32.75 71.50 L33.75 67.50 L33.75 66.00 L34.50 64.50 L35.00 61.75 L36.50 58.75 L36.75 57.25 L37.75 56.00 L37.75 55.25 L43.00 47.00 L45.75 43.75 L54.00 36.00 L62.50 30.75 L63.75 30.50 L67.25 28.75 L68.25 28.75 L70.50 27.75 L73.00 27.50 L74.75 26.75 L77.25 26.75 L80.00 26.25 L88.00 26.25 L95.75 27.25 L96.75 27.75 L98.00 27.75 L100.50 28.75 L101.50 28.75 L105.00 30.50 L106.25 30.75 L107.50 31.75 L108.25 31.75 L110.25 32.75 L111.25 33.75 L113.50 34.75 L118.75 38.75 L125.75 46.25 L128.75 50.25 L129.25 51.50 L130.75 53.25 L131.50 54.75 L133.25 54.50 L135.50 52.75 L136.00 52.75 L138.75 50.75 L139.25 50.75 L140.25 49.75 L141.25 49.50 L143.50 47.75 L144.00 47.75 L146.75 45.75 L147.25 45.75 L150.00 43.75 L150.50 43.75 L151.50 42.75 L152.50 42.50 L152.50 41.25 L142.75 28.50 L134.50 20.00 L126.75 14.00 L126.25 14.00 L121.75 11.00 L120.75 10.75 L120.00 10.00 L119.25 10.00 L118.00 9.00 L117.25 9.00 L116.00 8.00 L114.75 7.75 L114.00 7.00 L113.00 7.00 L111.75 6.00 L107.50 4.75 L106.25 4.00 L105.25 4.00 L103.00 3.00 L101.75 3.00 L99.00 2.00 L97.25 2.00 L92.75 1.00 L88.50 1.00 L87.00 0.25 L86.75 0.50 L76.00 0.50Z"/></symbol><symbol id="cz-mark" viewBox="0 0 479 254"><path fill="currentColor" fill-rule="evenodd" d="M478.25 146.50 L477.75 145.50 L477.75 139.50 L476.75 133.25 L476.75 130.75 L476.00 129.00 L475.75 125.75 L475.00 123.75 L474.75 121.25 L474.00 119.50 L473.75 117.25 L473.00 115.75 L472.75 113.75 L472.00 112.25 L471.75 110.50 L471.00 109.25 L470.75 107.50 L470.00 106.25 L469.50 104.00 L468.00 100.75 L467.75 99.25 L466.75 97.75 L466.75 97.00 L465.75 95.50 L465.75 94.75 L464.75 93.25 L464.75 92.50 L463.75 91.00 L463.75 90.25 L462.75 89.00 L462.75 88.25 L460.75 85.00 L460.75 84.25 L460.00 83.50 L459.75 82.50 L458.75 81.25 L456.75 77.25 L456.00 76.50 L455.75 75.50 L454.75 74.50 L454.75 74.00 L446.50 62.00 L446.00 61.75 L442.75 57.25 L436.75 50.25 L425.50 39.00 L417.00 31.75 L412.50 28.25 L410.00 26.75 L409.75 26.25 L404.50 23.00 L403.50 22.00 L401.25 21.00 L400.25 20.00 L395.75 17.75 L393.25 16.00 L392.50 16.00 L391.25 15.00 L390.50 15.00 L389.25 14.00 L388.50 14.00 L387.25 13.00 L386.00 12.75 L385.00 12.00 L384.25 12.00 L380.50 10.00 L379.00 9.75 L376.00 8.25 L373.75 7.75 L372.50 7.00 L370.75 6.75 L369.50 6.00 L368.25 6.00 L366.00 5.00 L365.00 5.00 L363.25 4.25 L361.00 4.00 L358.00 3.00 L347.75 1.25 L342.25 1.00 L342.00 0.75 L339.50 1.00 L338.00 0.25 L337.75 0.50 L329.50 0.50 L328.50 1.00 L322.75 1.00 L314.25 2.25 L312.00 3.00 L309.75 3.25 L308.00 4.00 L306.75 4.00 L305.25 4.75 L303.50 5.00 L302.25 5.75 L300.00 6.25 L298.75 7.00 L298.00 7.00 L296.50 8.00 L293.25 9.00 L292.00 10.00 L290.75 10.25 L290.00 11.00 L289.25 11.00 L288.25 12.00 L287.50 12.00 L286.50 13.00 L285.50 13.25 L284.75 14.00 L282.25 15.25 L273.50 22.00 L269.00 26.25 L263.25 32.75 L254.00 45.25 L250.00 51.25 L248.25 53.25 L245.00 58.25 L243.25 60.25 L240.00 65.25 L238.25 67.25 L235.00 72.25 L228.25 81.25 L227.00 83.50 L224.00 87.25 L223.00 87.25 L175.50 44.00 L166.00 36.00 L159.25 31.00 L157.00 29.75 L156.75 29.25 L154.25 28.00 L153.25 27.00 L152.25 26.75 L151.50 26.00 L149.25 25.00 L148.25 24.00 L147.50 24.00 L146.75 23.25 L145.75 23.00 L145.00 22.25 L143.75 22.00 L143.00 21.25 L141.75 21.00 L140.50 20.00 L139.75 20.00 L138.50 19.00 L135.00 17.75 L131.50 16.00 L130.75 16.00 L129.00 15.00 L128.00 15.00 L127.00 14.25 L125.25 14.00 L124.00 13.25 L122.25 13.00 L117.50 11.25 L115.25 11.00 L112.25 10.00 L110.75 10.00 L107.75 9.00 L104.00 8.75 L101.00 8.00 L98.00 8.00 L95.00 7.50 L89.75 7.50 L89.50 7.25 L81.00 7.50 L73.75 8.25 L71.00 9.00 L69.00 9.00 L66.00 10.00 L63.75 10.25 L62.25 11.00 L61.00 11.00 L59.00 12.00 L57.25 12.25 L56.00 13.00 L54.50 13.25 L53.50 14.00 L52.00 14.25 L51.00 15.00 L50.25 15.00 L49.00 16.00 L48.25 16.00 L47.00 17.00 L46.25 17.00 L45.00 18.00 L44.25 18.00 L43.25 19.00 L42.50 19.00 L41.50 20.00 L39.00 21.25 L38.75 21.75 L33.75 25.00 L28.00 30.00 L20.00 38.75 L15.25 45.25 L15.00 46.25 L14.00 47.25 L14.00 47.75 L11.00 52.50 L11.00 53.25 L10.00 54.50 L10.00 55.25 L7.00 61.25 L6.75 62.75 L6.00 64.00 L6.00 65.00 L5.00 67.00 L5.00 68.00 L4.25 69.25 L3.75 72.25 L3.00 74.00 L2.75 76.50 L2.25 77.25 L2.00 80.25 L1.00 84.75 L1.00 88.50 L0.25 89.75 L0.50 91.50 L0.00 91.75 L0.00 110.00 L0.50 110.25 L0.25 112.00 L1.00 113.50 L1.25 119.50 L1.75 121.00 L2.25 125.50 L3.00 127.75 L3.00 129.25 L3.75 131.25 L4.00 133.50 L4.75 135.25 L5.25 138.25 L6.00 139.75 L6.25 141.50 L7.00 142.75 L7.00 144.00 L9.00 148.75 L9.25 150.25 L10.00 151.25 L11.00 154.75 L12.00 156.25 L12.00 157.00 L14.00 160.75 L14.00 161.50 L16.00 165.00 L16.00 165.75 L18.00 168.75 L18.00 169.50 L25.00 181.25 L29.00 187.25 L31.00 189.50 L31.25 190.25 L35.25 195.50 L44.00 205.50 L56.50 217.50 L69.25 227.50 L70.50 228.00 L72.50 229.75 L76.50 232.00 L77.25 232.75 L79.50 233.75 L80.50 234.75 L84.75 236.75 L87.75 238.75 L89.00 239.00 L89.75 239.75 L90.50 239.75 L92.00 240.75 L92.75 240.75 L94.00 241.75 L95.00 241.75 L96.25 242.75 L97.75 243.00 L98.75 243.75 L100.25 244.00 L101.25 244.75 L102.75 245.00 L104.00 245.75 L105.00 245.75 L106.75 246.75 L107.75 246.75 L113.25 248.75 L114.50 248.75 L116.25 249.50 L118.50 249.75 L121.50 250.75 L123.00 250.75 L126.75 251.75 L128.75 251.75 L132.25 252.50 L138.50 252.75 L138.75 253.00 L139.25 252.75 L155.25 252.75 L159.50 252.25 L160.75 251.75 L163.00 251.75 L166.50 250.75 L168.00 250.75 L170.50 249.75 L171.75 249.75 L174.00 248.75 L176.00 248.50 L176.50 248.00 L178.75 247.50 L185.50 244.75 L186.75 243.75 L187.50 243.75 L190.00 242.50 L190.75 241.75 L191.75 241.50 L192.50 240.75 L193.50 240.50 L199.25 236.75 L208.00 229.50 L216.50 220.25 L222.75 211.75 L224.75 208.50 L227.75 204.75 L229.75 201.50 L232.75 197.75 L233.00 197.00 L233.50 196.75 L235.00 194.25 L236.75 192.25 L240.00 187.25 L241.75 185.25 L249.75 173.50 L251.50 171.50 L252.75 169.25 L256.00 165.25 L256.50 165.25 L304.75 208.75 L314.25 216.75 L322.25 222.50 L323.50 223.00 L329.00 226.75 L330.00 227.00 L334.25 229.75 L335.00 229.75 L335.75 230.50 L337.00 230.75 L337.75 231.50 L339.00 231.75 L340.25 232.75 L341.00 232.75 L342.25 233.75 L345.50 234.75 L349.00 236.50 L350.50 236.75 L351.50 237.50 L353.25 237.75 L355.00 238.75 L356.00 238.75 L358.25 239.75 L360.25 240.00 L364.50 241.50 L367.00 241.75 L370.00 242.75 L372.00 242.75 L376.00 243.75 L378.75 243.75 L383.25 244.50 L388.50 244.50 L388.75 244.75 L398.50 244.50 L411.00 242.75 L412.75 242.00 L415.00 241.75 L417.50 240.75 L419.50 240.50 L420.75 239.75 L421.75 239.75 L422.75 239.00 L424.25 238.75 L426.00 237.75 L426.75 237.75 L430.00 236.00 L431.25 235.75 L433.75 234.00 L438.25 231.75 L439.25 230.75 L444.00 227.75 L453.25 219.50 L458.50 213.50 L463.50 206.50 L467.00 200.00 L467.75 199.25 L468.00 198.00 L468.75 197.00 L468.75 196.25 L469.75 195.00 L469.75 194.25 L471.75 190.00 L472.00 188.50 L472.50 188.00 L473.00 185.50 L473.75 184.25 L474.00 182.25 L474.75 180.75 L474.75 179.50 L475.75 176.75 L475.75 175.00 L476.75 172.00 L476.75 169.75 L477.75 164.25 L477.75 158.25 L478.25 157.25ZM373.25 78.75 L377.00 79.75 L378.50 79.75 L381.00 80.75 L383.00 81.00 L384.25 81.75 L385.25 81.75 L389.25 83.75 L390.00 83.75 L390.75 84.50 L392.00 84.75 L392.75 85.50 L396.00 87.00 L401.75 91.00 L406.00 94.75 L413.00 102.50 L417.00 108.50 L417.00 109.25 L419.00 112.25 L419.00 113.00 L420.00 114.50 L421.25 118.50 L422.00 119.75 L422.00 120.75 L423.00 123.00 L423.00 124.25 L424.00 127.00 L424.00 129.00 L424.50 130.25 L425.00 134.50 L425.00 144.00 L424.00 149.50 L424.00 151.25 L423.00 154.25 L423.00 155.50 L422.25 157.00 L422.00 158.75 L421.00 160.75 L421.00 161.50 L419.25 165.00 L419.00 166.25 L418.00 167.50 L418.00 168.25 L417.25 169.00 L417.00 170.00 L416.25 170.75 L415.00 173.25 L414.00 174.25 L412.00 177.50 L409.00 181.00 L402.00 187.75 L396.25 192.00 L391.25 195.00 L390.50 195.00 L389.25 196.00 L388.50 196.00 L384.75 198.00 L384.00 198.00 L378.75 200.00 L377.50 200.00 L375.75 200.75 L373.00 201.00 L370.75 201.75 L365.75 202.25 L356.25 202.25 L356.00 202.00 L351.00 201.75 L349.00 201.00 L347.00 201.00 L345.25 200.25 L342.25 199.75 L341.00 199.00 L340.00 199.00 L335.50 197.00 L334.75 197.00 L333.25 196.00 L330.50 195.00 L329.50 194.00 L325.50 192.00 L324.50 191.00 L321.25 189.00 L316.50 185.00 L287.75 157.25 L275.50 145.00 L275.25 144.25 L326.25 92.75 L331.25 88.75 L336.00 85.75 L337.00 85.50 L337.75 84.75 L339.00 84.50 L339.75 83.75 L340.50 83.75 L342.00 82.75 L342.75 82.75 L344.75 81.75 L351.25 79.75 L353.00 79.75 L354.75 79.00 L362.25 78.25 L367.50 78.25 L367.75 78.50ZM113.75 72.00 L123.00 72.00 L129.25 72.75 L132.75 73.75 L134.00 73.75 L136.50 74.75 L138.50 75.00 L139.75 75.75 L140.75 75.75 L142.25 76.75 L145.50 77.75 L146.75 78.75 L147.50 78.75 L148.75 79.75 L149.50 79.75 L150.25 80.50 L151.25 80.75 L152.25 81.75 L152.75 81.75 L157.50 85.00 L162.75 89.50 L199.50 124.75 L203.50 129.00 L203.50 129.50 L153.50 180.00 L148.50 184.00 L143.75 187.00 L142.75 187.25 L142.00 188.00 L141.25 188.00 L140.00 189.00 L139.25 189.00 L135.25 191.00 L134.25 191.00 L132.25 192.00 L131.25 192.00 L128.75 193.00 L127.25 193.00 L124.00 194.00 L121.50 194.00 L118.50 194.50 L111.25 194.50 L108.75 194.00 L105.75 194.00 L102.75 193.00 L101.25 193.00 L99.50 192.25 L97.50 192.00 L95.50 191.00 L94.50 191.00 L90.50 189.00 L89.75 189.00 L89.00 188.25 L87.75 188.00 L87.00 187.25 L84.25 186.00 L78.50 182.00 L75.00 179.00 L68.00 171.50 L61.75 161.75 L61.75 161.00 L60.75 159.50 L60.75 158.75 L58.75 154.75 L58.75 153.75 L58.00 152.50 L57.50 149.50 L56.75 147.75 L56.50 145.00 L55.75 142.25 L55.50 135.50 L55.25 135.25 L55.75 126.00 L56.25 123.25 L56.75 122.00 L57.00 119.50 L57.75 118.00 L57.75 116.75 L58.50 115.50 L58.75 113.75 L59.75 111.75 L59.75 111.00 L60.75 109.50 L60.75 108.75 L61.75 107.50 L61.75 106.75 L62.75 105.50 L62.75 104.75 L64.75 101.50 L70.75 93.50 L76.75 87.50 L79.25 85.50 L83.75 82.50 L84.00 82.00 L87.00 80.50 L87.75 79.75 L88.75 79.50 L89.50 78.75 L90.75 78.50 L91.75 77.75 L92.50 77.75 L96.50 75.75 L97.50 75.75 L98.75 75.00 L100.50 74.75 L102.00 74.00 L104.25 73.75 L106.25 73.00Z"/></symbol></svg>
+<div class="wrap" id="wrap">
+  <header class="top"><a href="/" aria-label="Cozy home" class="brandlink"><svg class="logo-word " viewBox="0 0 686 225" role="img" aria-label="Cozy"><use href="#cz-word"/></svg></a><span class="tag" id="toptag">South Florida</span></header>
+  <main id="app"><p class="loading">Loading…</p></main>
+</div>
+<script>
+/* ------------------------------------------------------------------
+   Cozy Dinners. Member flow + host back office.
+   Data lives in Supabase (project "Cozy"). All reads and writes go
+   through locked-down database functions; tables are not exposed.
+------------------------------------------------------------------- */
+const SB_URL = "https://ujuwppkditpfbaudixbx.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVqdXdwcGtkaXRwZmJhdWRpeGJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ0MTQ2MDMsImV4cCI6MjA2OTk5MDYwM30.nPF4_spc0HHiqHV3mqgAMnr-6nIg_BC2_e43IjKYmsM";
+const TZ = "America/New_York";
+const TARGET_PAID = 40, FAIL_PAID = 15;
+
+const $app = document.getElementById('app');
+const esc = s => (s == null ? '' : String(s)).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k) }catch(e){} },
+  sget(k){ try{ return sessionStorage.getItem(k) }catch(e){ return null } },
+  sset(k,v){ try{ sessionStorage.setItem(k,v) }catch(e){} },
+  sdel(k){ try{ sessionStorage.removeItem(k) }catch(e){} }
+};
+
+const ERRORS = {
+  already_applied: "That email has already applied. Use the link from your confirmation, or message us and we'll resend it.",
+  invalid_token: "We couldn't find that member link. Check it, or apply below.",
+  not_approved: "Seats open once your application is approved.",
+  dinner_full: "That table just filled. Pick another night.",
+  dinner_closed: "That dinner isn't taking seats anymore.",
+  has_seat: "You already have a seat coming up. Release it first to pick another night.",
+  too_young: "Cozy dinners are 21 and over.",
+  bad_input: "Something in the form looks off. Check your answers and try again.",
+  bad_passcode: "That passcode didn't work.",
+  not_allowed: "That can't be changed now.",
+  inside_24h: "It's inside 24 hours, so this seat is used. Message us if something came up."
+};
+async function rpc(fn, args){
+  const headers = {'apikey':SB_KEY,'Content-Type':'application/json'};
+  if (SB_KEY.startsWith('eyJ')) headers['Authorization'] = 'Bearer ' + SB_KEY;
+  let r;
+  try { r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {method:'POST', headers, body:JSON.stringify(args || {})}); }
+  catch(e){ throw new Error("Couldn't reach Cozy. Check your connection and try again."); }
+  const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null } catch(e){}
+  if (!r.ok){ const code = d && d.message; throw new Error(ERRORS[code] || "Something went wrong. Try again in a moment."); }
+  return d;
+}
+function toast(msg){ const t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2400); }
+async function copy(text){ try { await navigator.clipboard.writeText(text); toast('Copied'); } catch(e){ toast('Press and hold the link to copy it'); } }
+const fmtDay = iso => new Date(iso).toLocaleDateString('en-US',{timeZone:TZ, weekday:'long', month:'long', day:'numeric'});
+const fmtTime = iso => new Date(iso).toLocaleTimeString('en-US',{timeZone:TZ, hour:'numeric', minute:'2-digit'});
+const fmtShort = iso => new Date(iso).toLocaleString('en-US',{timeZone:TZ, month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+const dayNum = iso => new Date(iso).toLocaleDateString('en-US',{timeZone:TZ, day:'numeric'});
+const monStr = iso => new Date(iso).toLocaleDateString('en-US',{timeZone:TZ, month:'short'});
+
+/* ================= ROUTER ================= */
+function route(){
+  const params = new URLSearchParams(location.search);
+  const inv = (params.get('invite')||'').trim().slice(0,40);
+  if (inv && !ans.invite_code) { ans.invite_code = inv.toUpperCase(); try { saveDraft(); } catch(e){} }
+  if (location.hash === '#host') return host();
+  const m = params.get('m') || store.get('cozy_member');
+  if (location.hash === '#apply') return applyFlow();
+  if (m) return member(m);
+  location.replace('/'); return;
+}
+window.addEventListener('hashchange', route);
+
+/* ================= INTRO ================= */
+function intro(){
+  document.getElementById('wrap').classList.remove('wide');
+  $app.innerHTML = `
+  <section class="hero">
+    <p class="kicker">Matchmade by Cozy</p>
+    <h1>Dinner with seven strangers who are <em>actually ready</em>.</h1>
+    <p class="lede">Cozy is a members-only matchmaking club in South Florida. Ari, Cozy's matchmaker voice, gets to know you. Then we seat you at a table of eight professionals picked for each other.</p>
+    <div class="actions"><a class="btn primary" href="#apply">Apply to Cozy</a></div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Meet Ari</b><span>Four minutes of questions so Ari knows who you are and who you're ready for.</span></div></li>
+      <li><span class="n">2</span><div><b>Get approved</b><span>A person reads every application, usually within 72 hours.</span></div></li>
+      <li><span class="n">3</span><div><b>Take your seat</b><span>$49 holds your seat. You settle your own bill at the table.</span></div></li>
+    </ol>
+    <p class="fine">21 and over. Miami, Fort Lauderdale and Palm Beach. Already applied? Open the member link we sent you.</p>
+  </section>`;
+}
+
+/* ================= ARI ONBOARDING ================= */
+/* Step types: say (Ari speaks), text/email/tel/number, area, choice (auto-advance), multi (pick up to max). */
+const A = (v, a) => ({v, a}); // option tagged with an attachment lean
+const STEPS = [
+  {t:'say', sec:'Meet Ari', q:"Hi, I'm Ari, your matchmaker.", body:"I'll ask you a few questions so I can seat you with people you'll actually click with. About four minutes. No wrong answers, just honest ones.", cta:"Let's begin"},
+  {k:'first_name', t:'text', sec:'The basics', q:'First, what should I call you?', ph:'First name', req:true, ac:'given-name', label:'Name'},
+  {k:'age', t:'number', sec:'The basics', q:'Nice to meet you, {name}. How old are you?', help:'Cozy dinners are 21 and over.', ph:'Age', req:true, label:'Age'},
+  {k:'identity', t:'choice', sec:'The basics', q:'How do you identify?', opts:['Woman','Man','Non-binary'], req:true, label:'Identifies as'},
+  {k:'seeking', t:'choice', sec:'The basics', q:'Who are you hoping to meet?', opts:['Women','Men','Everyone'], req:true, label:'Hoping to meet'},
+  {k:'age_pref', t:'multi', max:3, sec:'The basics', q:'What ages are you open to?', help:'Pick up to 3.', opts:['21 to 29','30 to 39','40 to 49','50 and up'], req:true, label:'Open to ages'},
+  {k:'city', t:'choice', sec:'The basics', q:'Where in South Florida do you call home?', opts:['Miami','Fort Lauderdale','Palm Beach','Somewhere else'], req:true, label:'Based in'},
+  {t:'say', sec:'How you show up', q:"Here's how this works.", body:"Every table is eight people I picked for each other, four women and four men. No swiping, no endless texting. Now tell me how you are in a room.", cta:'Continue'},
+  {k:'energy', t:'choice', sec:'How you show up', q:"I'm more...", opts:['Introverted, I recharge alone','Ambivert, a bit of both','Extroverted, people give me energy'], req:true, label:'Energy'},
+  {k:'at_table', t:'choice', sec:'How you show up', q:"At a dinner table, you're usually the one who...", opts:['Asks the questions','Tells the stories','Makes everyone laugh','Listens, then lands one great line'], req:true, label:'At the table'},
+  {k:'guided_by', t:'choice', sec:'How you show up', q:'Your decisions are usually guided by...', opts:['Logic and facts','Feelings and gut','A mix, depending on the day'], req:true, label:'Guided by'},
+  {k:'spontaneity', t:'choice', sec:'How you show up', q:'Your weekends are usually...', opts:['Planned days ahead','Loosely planned','Decided in the moment'], req:true, label:'Weekends'},
+  {k:'love_language', t:'choice', sec:'How you show up', q:'You feel most cared for when someone...', opts:['Tells you how they feel','Makes time just for you','Does things to make your life easier','Surprises you with something thoughtful','Stays close, a hand on your back'], req:true, label:'Feels cared for when someone'},
+  {k:'show_love', t:'choice', sec:'How you show up', q:'And you show someone you care by...', opts:['Telling them how you feel','Making time just for them','Doing things to make their life easier','Surprising them with something thoughtful','Staying close, a hand on their back'], req:true, label:'Shows care by'},
+  {t:'say', sec:'How you connect', q:'Now the real stuff.', body:"These help me understand how you connect. Go with your first instinct, not the answer you think sounds best.", cta:'Continue'},
+  {k:'att_text', t:'choice', sec:'How you connect', q:"Someone you're seeing hasn't texted back in a few hours. You...", opts:[A("Figure they're busy and carry on",'secure'),A('Start wondering if you said something wrong','anxious'),A('Honestly, enjoy the breathing room','avoidant')], req:true, label:'Slow reply'},
+  {k:'att_serious', t:'choice', sec:'How you connect', q:'When things start getting serious, you feel...', opts:[A('Excited and ready','secure'),A("Worried it won't last",'anxious'),A('A pull to slow things down','avoidant')], req:true, label:'Getting serious'},
+  {k:'att_conflict', t:'choice', sec:'How you connect', q:"After a disagreement, you'd rather...", opts:[A('Talk it through calmly, soon','secure'),A('Fix it right away, even at 1am','anxious'),A('Take some space before talking','avoidant')], req:true, label:'After a disagreement'},
+  {k:'hard_talks', t:'choice', sec:'How you connect', q:'Hard conversations with someone you are dating are...', opts:[A('Worth having. I lean in','secure'),'Hard, but I get there',A('Something I avoid if I can','avoidant')], req:true, label:'Hard conversations'},
+  {k:'intent', keep:true, t:'choice', sec:'What you want', q:'What are you looking for right now?', opts:['A life partner','Something serious','Open to serious','Still figuring it out'], req:true, label:'Looking for'},
+  {k:'kids', t:'choice', sec:'What you want', q:'Where are you on kids?', opts:['Have them','Want them someday',"Don't want them",'Open either way'], req:true, label:'Kids'},
+  {k:'faith', t:'choice', sec:'What you want', q:'How important is faith in a partner?', opts:['Very important','Somewhat','Not important'], req:true, label:'Faith'},
+  {k:'values', t:'multi', max:3, sec:'What you want', q:'What matters most to you?', help:'Pick up to 3.', opts:['Family','Faith','Ambition','Adventure','Health','Giving back','Stability','Creativity','Loyalty'], req:true, label:'Values'},
+  {k:'drinks', t:'choice', sec:'What you want', q:'You drink...', opts:['Never','Socially','Regularly'], req:true, label:'Drinks'},
+  {k:'dealbreakers', t:'multi', max:4, sec:'What you want', q:'Any dealbreakers?', help:'Pick up to 4. I never bend on these.', opts:['Smoking',"Doesn't want kids",'Already has kids','Different faith','Heavy drinking','Lives over an hour away'], req:false, label:'Dealbreakers'},
+  {k:'interests', t:'multi', max:5, sec:'What you want', q:'What do you love doing?', help:'Pick up to 5. I use these for table talk.', opts:['Live music','Great food','Wine','Cocktails','Travel','Fitness','Beach days','Art and museums','Reading','Cooking','Dancing','Faith and community','Business and building','Sports','Wellness'], req:true, label:'Loves'},
+  {k:'night_vibe', t:'choice', sec:'What you want', q:'Your ideal Friday night...', opts:['Dinner that runs late','Live music or a show','Dancing till close','A quiet night in, then brunch'], req:true, label:'Ideal Friday'},
+  {k:'work', keep:true, t:'text', sec:'What you want', q:'What do you do?', help:'A role and a place is plenty.', ph:'e.g. Architect at ...', req:true, ac:'organization-title', label:'Does'},
+  {t:'say', sec:'In your words', q:'Three in your own words.', body:"Say it how you'd say it to a friend. This is the part I read most closely.", cta:'Continue'},
+  {k:'fun_fact', t:'text', sec:'In your words', q:'Give me one fun fact about you.', help:'Your table sees this on the day. Keep it light.', ph:'e.g. I have swum with manta rays', req:true, min:6, label:'Fun fact'},
+  {k:'great_night', t:'area', sec:'In your words', q:'What does a great night out with someone new look like?', ph:'Paint the picture.', req:true, min:12, label:'A great night'},
+  {k:'done_with', t:'area', sec:'In your words', q:'What are you done with in dating?', ph:'Be honest. Nobody else sees this.', req:true, min:8, label:'Done with'},
+  {t:'say', sec:'Your details', q:'Almost done, {name}.', body:'Where should I send your table details? Your number and email stay private.', cta:'Continue'},
+  {k:'email', t:'email', sec:'Your details', q:"What's your email?", help:'Your member link goes here.', ph:'you@email.com', req:true, ac:'email', label:'Email'},
+  {k:'phone', t:'tel', sec:'Your details', q:'And your number?', help:'Texts about your table only. Never shared.', ph:'(305) 000 0000', req:true, ac:'tel', label:'Phone'},
+  {k:'instagram', t:'text', sec:'Your details', q:'Your Instagram.', help:"So I know you're really you. Private is fine.", ph:'@yourhandle', req:true, label:'Instagram'},
+  {k:'source', t:'choice', sec:'Your details', q:'How did you hear about Cozy?', opts:['Instagram','A friend told me','A community or club I belong to','I know the founder','Somewhere else'], req:true, label:'Heard about us'},
+  {k:'invite_code', t:'text', sec:'Your details', q:'Have an invite code?', help:'From a member or a partner. Skip if not.', ph:'CODE', req:false, label:'Invite code'}
+];
+/* Voice mode: Ari covers these sections out loud; a few structured answers stay typed. */
+const VOICE_SECS = ['How you show up','How you connect','What you want','In your words'];
+const ELEVEN_SDK = 'https://unpkg.com/@elevenlabs/client@1.36.0/dist/lib.iife.js';
+let PUBLIC_CFG = null;
+const publicCfg = () => PUBLIC_CFG || (PUBLIC_CFG = rpc('cozy_public_config', {}).catch(() => ({})));
+function flow(){
+  if (ans.mode !== 'voice') return STEPS;
+  const out = []; let added = false;
+  STEPS.forEach(s => {
+    if (VOICE_SECS.includes(s.sec) && !s.keep){ if (!added){ out.push({t:'voice', sec:'Talk with Ari'}); added = true; } return; }
+    out.push(s);
+  });
+  return out;
+}
+const sections = () => [...new Set(flow().map(s => s.sec))];
+const optV = o => typeof o === 'string' ? o : o.v;
+let ans = {}; try { ans = JSON.parse(store.get('cozy_draft') || '{}') } catch(e){ ans = {} }
+let si = 0;
+const fill = s => esc(s).replace('{name}', esc(ans.first_name || 'friend'));
+
+function attachmentLean(){
+  const tally = {secure:0, anxious:0, avoidant:0};
+  STEPS.filter(s => s.k && s.k.startsWith('att_')).forEach(s => { const o = s.opts.find(o => optV(o) === ans[s.k]); if (o && o.a) tally[o.a]++; });
+  const top = Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+  return top[0][1] >= 2 ? top[0][0] : (top[0][1] === 1 && top[1][1] === 1 ? 'mixed' : top[0][0]);
+}
+
+function applyFlow(){
+  document.getElementById('wrap').classList.remove('wide');
+  const F = flow(), SECTIONS = sections();
+  if (si > F.length) si = F.length;
+  if (si === F.length) return applyReview();
+  const s = F[si];
+  const secIdx = SECTIONS.indexOf(s.sec);
+  const pct = Math.round(si / F.length * 100);
+  const head = `<div class="row" style="justify-content:space-between"><button class="link" id="back">${si===0?'Cancel':'Back'}</button><span class="small muted">${esc(s.sec)} · ${secIdx+1} of ${SECTIONS.length}</span></div>
+    <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
+  if (s.t === 'voice') return voiceStep(head);
+  if (s.t === 'say' && si === 0){
+    $app.innerHTML = `<section>${head}
+      <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
+      <h2 class="q">${fill(s.q)}</h2><p class="lede" id="introlede">${fill(s.body)}</p>
+      <div class="actions" id="introact"><button class="btn primary" id="go">${esc(s.cta||'Continue')}</button></div></section>`;
+    const go = document.getElementById('go');
+    go.onclick = () => { ans.mode = 'type'; saveDraft(); si++; applyFlow(); };
+    go.focus(); wireBack();
+    publicCfg().then(cfg => {
+      if (!cfg || !cfg.ari_agent_id || !document.getElementById('introact') || !navigator.mediaDevices) return;
+      document.getElementById('introlede').textContent = "I'd love to hear it in your voice. A short conversation, about five minutes, in English or Spanish. Prefer to type? That works too.";
+      document.getElementById('introact').outerHTML = `<div class="choose"><button class="btn primary" id="talk">Talk to Ari</button><button class="btn ghost" id="typ">Type instead</button></div>`;
+      document.getElementById('talk').onclick = () => { ans.mode = 'voice'; saveDraft(); si++; applyFlow(); };
+      document.getElementById('typ').onclick = () => { ans.mode = 'type'; saveDraft(); si++; applyFlow(); };
+      document.getElementById('talk').focus();
+    });
+    return;
+  }
+  if (s.t === 'say'){
+    $app.innerHTML = `<section>${head}
+      <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
+      <h2 class="q">${fill(s.q)}</h2><p class="lede">${fill(s.body)}</p>
+      <div class="actions"><button class="btn primary" id="go">${esc(s.cta||'Continue')}</button></div></section>`;
+    document.getElementById('go').onclick = () => { si++; applyFlow(); };
+    document.getElementById('go').focus();
+    wireBack(); return;
+  }
+  let field = '';
+  if (['text','email','tel','number'].includes(s.t)){
+    field = `<input class="input" id="f-${s.k}" type="${s.t==='number'?'number':s.t}" ${s.t==='number'?'inputmode="numeric" min="21"':''} placeholder="${esc(s.ph||'')}" value="${esc(ans[s.k]||'')}" autocomplete="${s.ac||'off'}" aria-label="${fill(s.q)}">`;
+  } else if (s.t === 'area'){
+    field = `<textarea class="input" id="f-${s.k}" placeholder="${esc(s.ph||'')}" aria-label="${fill(s.q)}">${esc(ans[s.k]||'')}</textarea>`;
+  } else if (s.t === 'choice'){
+    field = `<div class="opts" role="group" aria-label="${fill(s.q)}">${s.opts.map(o=>{const v=optV(o);return `<button type="button" class="opt" aria-pressed="${ans[s.k]===v}" data-v="${esc(v)}"><span>${esc(v)}</span><span class="tick" aria-hidden="true"></span></button>`}).join('')}</div>`;
+  } else if (s.t === 'multi'){
+    const sel = Array.isArray(ans[s.k]) ? ans[s.k] : [];
+    field = `<div class="chips" role="group" aria-label="${fill(s.q)}">${s.opts.map(o=>{const v=optV(o);return `<button type="button" class="pick" aria-pressed="${sel.includes(v)}" data-v="${esc(v)}">${esc(v)}</button>`}).join('')}</div>`;
+  }
+  const showContinue = s.t !== 'choice';
+  $app.innerHTML = `<section>${head}
+    <form id="stepform" novalidate>
+      <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari asks</span></div>
+      <h2 class="q">${fill(s.q)}</h2>
+      ${s.help?`<p class="help">${esc(s.help)}</p>`:''}
+      <div class="field">${field}</div>
+      <div class="actions">
+        ${showContinue?'<button class="btn primary" type="submit">Continue</button>':''}
+        ${!s.req?'<button class="link" type="button" id="skip">Skip</button>':''}
+      </div>
+      <p class="note" id="note" role="alert"></p>
+    </form></section>`;
+  const input = document.getElementById('f-'+s.k);
+  if (input) setTimeout(()=>input.focus(), 50);
+  wireBack();
+  const skip = document.getElementById('skip'); if (skip) skip.onclick = () => { delete ans[s.k]; si++; saveDraft(); applyFlow(); };
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[s.k] = b.dataset.v; saveDraft(); si++; applyFlow(); });
+  $app.querySelectorAll('.pick').forEach(b => b.onclick = () => {
+    let sel = Array.isArray(ans[s.k]) ? ans[s.k].slice() : [];
+    const v = b.dataset.v, note = document.getElementById('note');
+    if (sel.includes(v)) sel = sel.filter(x => x !== v);
+    else { if (sel.length >= s.max){ note.textContent = `Pick up to ${s.max}.`; return; } sel.push(v); }
+    note.textContent = ''; ans[s.k] = sel; saveDraft(); b.setAttribute('aria-pressed', sel.includes(v));
+  });
+  document.getElementById('stepform').onsubmit = e => {
+    e.preventDefault();
+    const note = document.getElementById('note');
+    if (s.t === 'multi'){
+      if (s.req && !(ans[s.k]||[]).length){ note.textContent = 'Pick at least one.'; return; }
+      si++; return applyFlow();
+    }
+    let v = input ? input.value.trim() : ans[s.k];
+    if (!v){ if (s.req){ note.textContent = 'This one is needed to continue.'; return; } delete ans[s.k]; si++; return applyFlow(); }
+    if (s.t==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ note.textContent = 'That email looks off. Mind checking it?'; return; }
+    if (s.t==='tel' && v.replace(/\D/g,'').length < 10){ note.textContent = 'Add a full phone number, area code included.'; return; }
+    if (s.t==='number'){ const n = parseInt(v,10); if (isNaN(n) || n>110){ note.textContent='Enter your age as a number.'; return; } if (n<21){ note.textContent = ERRORS.too_young; return; } v = n; }
+    if (s.min && String(v).length < s.min){ note.textContent = 'A touch more, so I can get a feel for you.'; return; }
+    ans[s.k] = v; saveDraft(); si++; applyFlow();
+  };
+}
+function wireBack(){
+  document.getElementById('back').onclick = () => { endVoice(); if (si===0){ location.hash=''; route(); } else { si--; applyFlow(); } };
+}
+/* ---- Ari voice intake (ElevenLabs Agents). The call's transcript and extracted answers
+   arrive at the cozy-voice-webhook edge function and are linked by voice_intake_id. ---- */
+let VOICE = null; // {conv, raf, started}
+function loadScript(src){ return new Promise((res, rej) => { if (window.ElevenLabsClient) return res(); const t = document.createElement('script'); t.src = src; t.async = true; t.onload = res; t.onerror = () => rej(new Error('load')); document.head.appendChild(t); }); }
+function endVoice(){ if (!VOICE) return; const v = VOICE; VOICE = null; cancelAnimationFrame(v.raf); try { v.conv && v.conv.endSession(); } catch(e){} }
+function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); }
+function voiceStep(head){
+  const lang = ans.voice_lang === 'es' ? 'es' : 'en';
+  const done = !!ans.voice_done;
+  $app.innerHTML = `<section>${head}
+    <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
+    <h2 class="q">${done ? 'Thank you, ' + fill('{name}') + '.' : "Let's talk, " + fill('{name}') + '.'}</h2>
+    <p class="lede">${done ? "I've got what I need. A few quick details and you're done." : "I'll ask how you love, how you connect and what you won't bend on. About five minutes. Find a quiet spot and speak like you would to a friend."}</p>
+    <div class="voice">
+      ${done ? '' : `<div class="seg2" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="${lang==='en'}">English</button><button type="button" data-l="es" aria-pressed="${lang==='es'}">Español</button></div>`}
+      <button class="orb" id="orb" type="button" data-state="idle" aria-label="${done ? 'Talk to Ari again' : 'Start talking to Ari'}"></button>
+      <p class="mono vstat" id="vstat">${done ? 'Conversation saved' : 'Tap to start'}</p>
+      <p class="vcap" id="vcap" aria-live="polite"></p>
+      ${done ? '' : '<p class="fine" style="margin:0;max-width:36ch">Tapping start means you agree this conversation is recorded and transcribed so Ari can place you. <a href="/privacy/#collect" target="_blank" rel="noopener">Privacy</a></p>'}
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="vnext" ${done ? '' : 'hidden'}>Continue</button>
+      <button class="link" id="vend" hidden>End conversation</button>
+      ${done ? '' : '<button class="link" id="vtype">Type instead</button>'}
+    </div>
+    <p class="note" id="note" role="alert"></p></section>`;
+  wireBack();
+  const orb = document.getElementById('orb'), stat = document.getElementById('vstat'), cap = document.getElementById('vcap'), note = document.getElementById('note');
+  const vend = document.getElementById('vend'), vnext = document.getElementById('vnext'), vtype = document.getElementById('vtype');
+  $app.querySelectorAll('.seg2 button').forEach(b => b.onclick = () => { if (VOICE) return; ans.voice_lang = b.dataset.l; saveDraft(); $app.querySelectorAll('.seg2 button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  vnext.onclick = () => { endVoice(); si++; applyFlow(); };
+  vend.onclick = () => { const secs = VOICE && VOICE.started ? (Date.now() - VOICE.started) / 1000 : 0; stat.textContent = 'Wrapping up…'; endVoice(); finish(secs); };
+  if (vtype) vtype.onclick = () => { endVoice(); ans.mode = 'type'; delete ans.voice_done; saveDraft(); si = flow().findIndex(x => x.sec === VOICE_SECS[0]); applyFlow(); };
+  const ES = {idle:'Toca para empezar', listen:'Ari te escucha', speak:'Ari está hablando', conn:'Conectando…'};
+  const EN = {idle:'Tap to start', listen:'Ari is listening', speak:'Ari is speaking', conn:'Connecting…'};
+  const T = () => (ans.voice_lang === 'es' ? ES : EN);
+  function finish(secs){
+    orb.dataset.state = 'idle'; vend.hidden = true;
+    if (secs >= 45){ ans.voice_done = true; saveDraft(); voiceStep(head); }
+    else { stat.textContent = T().idle; note.textContent = secs > 0 ? 'That was quick. Tap to pick it back up, or type instead.' : ''; }
+  }
+  orb.onclick = async () => {
+    if (VOICE) return;
+    note.textContent = ''; orb.dataset.state = 'busy'; stat.textContent = T().conn;
+    try {
+      const cfg = await publicCfg();
+      if (!cfg || !cfg.ari_agent_id) throw new Error('unavailable');
+      await navigator.mediaDevices.getUserMedia({audio:true}).then(st => st.getTracks().forEach(t => t.stop()));
+      await loadScript(ELEVEN_SDK);
+      ans.voice_intake_id = ans.voice_intake_id || uid(); saveDraft();
+      const l = ans.voice_lang === 'es' ? 'es' : 'en';
+      const session = { agentId: cfg.ari_agent_id, connectionType: 'webrtc', userId: ans.voice_intake_id,
+        dynamicVariables: { first_name: String(ans.first_name || ''), intake_id: ans.voice_intake_id, language: l, age: Number(ans.age) || 0,
+          city: String(ans.city || ''), identity: String(ans.identity || ''), seeking: String(ans.seeking || '') },
+        onConnect: () => { if (VOICE) VOICE.started = Date.now(); orb.dataset.state = 'live'; orb.setAttribute('aria-label','Ari is on'); vend.hidden = false; if (vtype) vtype.hidden = true; },
+        onModeChange: ({mode}) => { stat.textContent = mode === 'speaking' ? T().speak : T().listen; },
+        onMessage: ({message, source}) => { if (source === 'ai' || source === 'agent') cap.textContent = message; },
+        onError: () => { note.textContent = "The line dropped. Tap to try again, or type instead."; },
+        onDisconnect: () => { const v = VOICE; if (!v) return; const secs = v.started ? (Date.now() - v.started) / 1000 : 0; cancelAnimationFrame(v.raf); VOICE = null; if (document.getElementById('orb') === orb) finish(secs); } };
+      if (l === 'es') session.overrides = { agent: { language: 'es' } };
+      VOICE = { conv: null, raf: 0, started: 0 };
+      VOICE.conv = await window.ElevenLabsClient.Conversation.startSession(session);
+      const tick = () => { if (!VOICE || !VOICE.conv) return; let o = 0, i = 0; try { o = VOICE.conv.getOutputVolume(); i = VOICE.conv.getInputVolume(); } catch(e){}
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) orb.style.transform = `scale(${1 + Math.min(0.18, Math.max(o, i * 0.6) * 0.35)})`;
+        VOICE.raf = requestAnimationFrame(tick); };
+      tick();
+    } catch(err){
+      endVoice(); VOICE = null; orb.dataset.state = 'idle'; stat.textContent = T().idle;
+      note.textContent = err && err.name === 'NotAllowedError' ? 'Ari needs your microphone. Allow it in your browser, or type instead.'
+        : err && err.message === 'unavailable' ? "Ari's voice isn't available right now. You can type instead." : "Couldn't reach Ari. Check your connection and tap to try again, or type instead.";
+    }
+  };
+}
+function saveDraft(){ store.set('cozy_draft', JSON.stringify(ans)); }
+const showVal = v => Array.isArray(v) ? v.join(', ') : v;
+function applyReview(){
+  const rows = flow().map((s,i)=>({s,i})).filter(({s}) => s.k);
+  const voiced = ans.mode === 'voice';
+  $app.innerHTML = `
+  <section>
+    <div class="row" style="justify-content:space-between"><button class="link" id="back">Back</button><span class="small muted">Last look</span></div>
+    <div class="progress" aria-hidden="true"><i style="width:100%"></i></div>
+    <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari</span></div>
+    <h2 class="q">Does this feel like <em>you</em>, ${esc(ans.first_name||'')}?</h2>
+    ${voiced?`<p class="lede" style="margin-top:14px">${ans.voice_done?'Your conversation with Ari is in. She folds it into your application.':'You skipped the conversation with Ari. You can still send this, or go back and talk to her.'}</p>`:''}
+    <dl class="review" style="margin-top:22px">${rows.map(({s,i})=>{const v=ans[s.k];const has=v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);return `<div><dt>${esc(s.label)}</dt><dd>${has?esc(showVal(v)):'<span class="muted">Skipped</span>'} <button class="link" data-i="${i}">Edit</button></dd></div>`}).join('')}</dl>
+    <label class="consent"><input type="checkbox" id="sms-ok" ${ans.sms_ok?'checked':''}><span>Text me about my application and my table: approval, seat confirmations, the night-before reveal and mutual matches. Up to about 8 texts a month. Msg and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    <p class="fine">By applying you agree to the Cozy Code and our <a href="/terms/" target="_blank" rel="noopener">Terms</a>, and you've read our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>. We'll email you either way.</p>
+    <div class="actions"><button class="btn primary" id="submit">Send to Ari</button></div>
+    <p class="note" id="note" role="alert"></p>
+  </section>`;
+  document.getElementById('back').onclick = () => { si--; applyFlow(); };
+  $app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { si = +b.dataset.i; applyFlow(); });
+  document.getElementById('submit').onclick = async (e) => {
+    const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Sending…';
+    const core = ['first_name','email','phone','age','identity','seeking','city','work','instagram','intent','source','invite_code'];
+    const smsBox = document.getElementById('sms-ok'); ans.sms_ok = !!(smsBox && smsBox.checked);
+    const payload = {why: ans.great_night || '', attachment: ans.mode === 'voice' ? null : attachmentLean(), profile: {}, sms_ok: ans.sms_ok};
+    Object.keys(ans).forEach(k => { if (k === 'sms_ok' || k === 'voice_done' || (k === 'voice_intake_id' && !ans.voice_done)) return; if (core.includes(k)) payload[k] = ans[k]; else payload.profile[k] = ans[k]; });
+    try {
+      const token = await rpc('cozy_apply', {p: payload});
+      store.set('cozy_member', token); store.del('cozy_draft'); ans = {}; si = 0;
+      history.replaceState(null, '', location.pathname + '?m=' + encodeURIComponent(token));
+      member(token, true);
+    } catch(err){ btn.disabled=false; btn.textContent='Send to Ari'; document.getElementById('note').textContent = err.message; }
+  };
+}
+
+/* ================= MEMBER HOME ================= */
+async function member(token, fresh){
+  document.getElementById('wrap').classList.remove('wide');
+  $app.innerHTML = '<p class="loading">Loading your table…</p>';
+  let d;
+  try { d = await rpc('cozy_me', {p_token: token}); }
+  catch(err){
+    store.del('cozy_member');
+    $app.innerHTML = `<section class="hero"><h2>We couldn't open that link.</h2><p class="lede">${esc(err.message)}</p><div class="actions"><a class="btn primary" href="#apply">Apply to Cozy</a></div></section>`;
+    return;
+  }
+  store.set('cozy_member', token);
+  if (!new URLSearchParams(location.search).get('m')) history.replaceState(null,'',location.pathname+'?m='+encodeURIComponent(token));
+  const m = d.member, cfg = d.config || {};
+  const seats = d.seats || [];
+  const now = Date.now();
+  const active = seats.find(s => ['held','claimed','paid','waitlist'].includes(s.pay_status) && s.dinner_status !== 'done' && s.dinner_status !== 'cancelled' && new Date(s.starts_at).getTime() > now - 3*3600e3);
+  const needFb = seats.filter(s => s.pay_status==='paid' && !s.fb_at && (s.dinner_status==='done' || new Date(s.starts_at).getTime() < now - 2*3600e3));
+  const matches = d.matches || [];
+  const paidCount = seats.filter(s=>s.pay_status==='paid').length;
+  const stage = m.status==='declined' ? 0 : (paidCount && !active ? 5 : active && active.pay_status==='paid' ? 4 : m.status==='approved' ? 3 : m.ari_done ? 2 : 1);
+  const link = location.origin + location.pathname + '?m=' + encodeURIComponent(token);
+
+  let body = '';
+  if (fresh){
+    body += `<div class="card em stack"><p class="kicker" style="margin:0">Application in</p><h3>Thank you, ${esc(m.first_name)}.</h3><p class="muted small" style="margin:0">This is your private member page. Save the link so you can come back to it.</p><div class="copybox"><code>${esc(link)}</code><button class="btn ghost small" data-copy>Copy</button></div></div>`;
+  }
+
+  matches.forEach(x => { body += matchCard(x); });
+  // needs feedback first
+  needFb.forEach(s => { body += feedbackCard(s); });
+
+  if (m.status === 'declined'){
+    body += `<div class="card stack"><h3>Not this season.</h3><p class="muted" style="margin:0">Thank you for applying. We keep tables small and couldn't seat you this round. We'll reach out if that changes.</p></div>`;
+  } else if (m.status === 'pending'){
+    body += `<div class="card stack"><p class="kicker" style="margin:0">Under review</p><h3>Ari has what she needs.</h3><p class="muted" style="margin:0">A person reads every application. You'll hear from us within 72 hours, by text and on this page.</p>
+      ${cfg.ari_url?`<p class="small muted" style="margin:0">Want to tell Ari more? A short voice call helps her place you even better.</p><a class="btn ghost" href="${esc(safeUrl(cfg.ari_url))}" target="_blank" rel="noopener">Talk to Ari</a>`:''}</div>`;
+  } else if (m.status === 'approved'){
+    if (active){
+      body += seatCard(active, m, cfg);
+    } else {
+      body += `<div class="stack"><div><p class="kicker" style="margin:0 0 6px">You're in</p><h2>Pick your night.</h2><p class="muted small">${m.credits>0?`You have ${m.credits>1?esc(m.credits)+' seat credits':'a seat credit'}. Your next seat is covered.`:'$49 holds your seat. Food and drinks are paid at the restaurant.'}</p></div>`;
+      const ds = (d.dinners||[]);
+      if (!ds.length) body += `<div class="empty">New tables are being set. We'll text you when the next one opens.</div>`;
+      ds.forEach(x => {
+        const left = Math.max(0, x.capacity - x.taken);
+        const sideOk = x.side_open == null || x.side_open > 0;
+        body += `<div class="card dinner"><div class="date"><b>${esc(dayNum(x.starts_at))}</b><span>${esc(monStr(x.starts_at))}</span></div>
+          <div><b style="font-weight:500">${esc(fmtDay(x.starts_at))}</b><div class="small muted">${esc(fmtTime(x.starts_at))} · ${esc(x.area)}</div>
+          <div class="seats" aria-label="${left} of ${x.capacity} seats open">${Array.from({length:x.capacity},(_,i)=>`<i class="${i<x.taken?'f':''}"></i>`).join('')}</div></div>
+          <div class="act">${left && sideOk?`<button class="btn primary small block" data-book="${esc(x.id)}">${m.credits>0?'Use my credit':`Hold my seat · $${esc(x.price)}`}</button>`:`<button class="btn ghost small block" data-book="${esc(x.id)}" data-wait="1">Join the waitlist</button>`}</div></div>`;
+      });
+      body += `</div>`;
+    }
+  }
+
+  const notes = (d.notices||[]).slice(0,3);
+  if (notes.length) body += `<div class="card stack updates"><p class="kicker" style="margin:0">Updates</p>${notes.map(n=>`<div class="upd"><div class="row" style="justify-content:space-between;gap:12px"><b>${esc(n.title)}</b><span class="small muted">${esc(ago(n.created_at))}</span></div>${n.body?`<p class="small muted" style="margin:4px 0 0">${esc(n.body)}</p>`:''}</div>`).join('')}</div>`;
+  const past = seats.filter(s => s.pay_status==='paid' && s.fb_at);
+  if (past.length) body += `<div class="card stack"><p class="kicker" style="margin:0">Your tables</p>${past.map(s=>`<div class="row" style="justify-content:space-between"><span>${esc(fmtDay(s.starts_at))}</span><span class="muted small">${esc(s.area)}</span></div>`).join('')}</div>`;
+
+  if (d.nominate && d.nominate.code) {
+    const nm = d.nominate, left = Math.max(0, 2 - (nm.used||0)), invite = location.origin + '/app?invite=' + encodeURIComponent(nm.code) + '#apply';
+    body += `<div class="card stack nomcard"><p class="kicker" style="margin:0">Your nominations</p>
+      <h3>${left ? `Two seats to give. ${left===2?'Both':'One'} left.` : 'Both nominations used.'}</h3>
+      <div class="nomcode">${esc(nm.code)}</div>
+      <p class="small muted" style="margin:0">Give it to someone you'd want at your table. Their application is read first. They still go through Ari and a person.</p>
+      ${(nm.names||[]).length?`<p class="small" style="margin:0">Nominated: ${esc(nm.names.join(', '))}</p>`:''}
+      ${left?`<div class="row" style="gap:8px"><button class="btn primary small" type="button" id="nom-share" data-url="${esc(invite)}">Share invite</button><button class="btn ghost small" type="button" data-copytxt="${esc(nm.code)}">Copy code</button></div>`:''}</div>`;
+  }
+  body += installCard();
+  if (!fresh) body += `<details class="small muted"><summary>Your member link</summary><div class="copybox" style="margin-top:8px"><code>${esc(link)}</code><button class="btn ghost small" data-copy>Copy</button></div></details>`;
+  if (cfg.contact) body += `<p class="fine">${esc(cfg.contact)}</p>`;
+
+  $app.innerHTML = `<section class="stack" style="padding-top:20px">
+    <div><h2>Hi ${esc(m.first_name)}.</h2>
+    ${m.status!=='declined'?`<div class="tracker" aria-hidden="true">${[1,2,3,4,5].map(i=>`<div class="${i<=stage?'on':''}"></div>`).join('')}</div><div class="trackerlbl"><span>Applied</span><span>Ari</span><span>Approved</span><span>Seated</span><span>Dinner</span></div>`:''}</div>
+    ${body}
+  </section>`;
+
+  $app.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(link));
+  const arid = document.getElementById('arid');
+  if (arid) arid.onclick = async () => { arid.disabled = true; try { await rpc('cozy_ari_done',{p_token:token}); member(token); } catch(e){ arid.disabled=false; toast(e.message); } };
+  $app.querySelectorAll('[data-book]').forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await rpc('cozy_book',{p_token:token, p_dinner:b.dataset.book, p_waitlist: b.dataset.wait==='1'}); if (r==='waitlist') toast("You're on the waitlist"); if (r==='credit') toast("Credit used. You're seated."); member(token); } catch(e){ b.disabled=false; toast(e.message); } });
+  const claim = document.getElementById('claim');
+  if (claim) claim.onclick = async () => { claim.disabled = true; try { await rpc('cozy_claim_paid',{p_token:token, p_seat:claim.dataset.seat}); member(token); } catch(e){ claim.disabled=false; toast(e.message); } };
+  const rel = document.getElementById('release');
+  if (rel) rel.onclick = async () => {
+    if (rel.dataset.armed !== '1'){ rel.dataset.armed='1'; rel.textContent = rel.dataset.credit==='1' ? 'Tap again to cancel for a credit' : 'Tap again to release your seat'; return; }
+    rel.disabled = true; try { await rpc('cozy_release',{p_token:token, p_seat:rel.dataset.seat}); if (rel.dataset.credit==='1') toast('Cancelled. Your credit is saved for the next table.'); member(token); } catch(e){ rel.disabled=false; toast(e.message); }
+  };
+  wireFeedback(token);
+  wireInstall();
+  wireDates(token);
+  $app.querySelectorAll('[data-copytxt]').forEach(b => b.onclick = () => copy(b.dataset.copytxt));
+  const ns = document.getElementById('nom-share');
+  if (ns) ns.onclick = async () => { const url = ns.dataset.url; const text = "I'd love to sit with you at a Cozy table. Here's my nomination. Take Ari's quiz:";
+    if (navigator.share) { try { await navigator.share({ title: 'Cozy', text, url }); } catch(e){} } else copy(text + ' ' + url); };
+}
+/* ===== Install to home screen ===== */
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; const c = document.getElementById('install'); if (c) c.hidden = false; });
+window.addEventListener('appinstalled', () => { store.set('cozy_installed','1'); const c = document.getElementById('install'); if (c) c.remove(); });
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function installCard(){
+  if (isStandalone() || store.get('cozy_installed') || store.get('cozy_install_dismissed')) return '';
+  const ios = isIOS();
+  const how = ios
+    ? `<p class="small muted" style="margin:0">Tap <b style="font-weight:500;color:var(--tx)">Share</b> <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-2px"><path d="M7 1v9M3.5 4.5 7 1l3.5 3.5M2 7.5V15h10V7.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> in Safari, then <b style="font-weight:500;color:var(--tx)">Add to Home Screen</b>.</p>`
+    : `<div><button class="btn primary small" type="button" id="install-go">Add to home screen</button></div>`;
+  return `<div class="card stack install" id="install" ${!ios && !deferredInstall ? 'hidden' : ''}>
+    <div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap"><img src="/assets/icon-192.png" alt="" width="44" height="44" style="border-radius:11px;border:1px solid var(--line)"><div><b>Keep Cozy on your home screen</b><div class="small muted">Your seat, the reveal and your matches, one tap away.</div></div></div>
+    ${how}<button class="link" type="button" id="install-x" style="align-self:flex-start">Not now</button></div>`;
+}
+function wireInstall(){
+  const go = document.getElementById('install-go'), x = document.getElementById('install-x');
+  if (go) go.onclick = async () => { if (!deferredInstall) return; deferredInstall.prompt(); const r = await deferredInstall.userChoice.catch(()=>null); deferredInstall = null; if (r && r.outcome === 'accepted') { store.set('cozy_installed','1'); document.getElementById('install')?.remove(); } };
+  if (x) x.onclick = () => { store.set('cozy_install_dismissed','1'); document.getElementById('install')?.remove(); };
+}
+if (isStandalone()) { const hl = document.querySelector('header.top a'); if (hl) hl.setAttribute('href', '/app'); }
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/app' }).catch(()=>{}));
+}
+function ago(t){ const s = (Date.now() - new Date(t).getTime())/1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s/60)+'m ago'; if (s < 86400) return Math.floor(s/3600)+'h ago'; if (s < 7*86400) return Math.floor(s/86400)+'d ago'; return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+function safeUrl(u){ return /^https:\/\//i.test(u||'') ? u : '#'; }
+function payLink(cfg, seat, m){
+  if (!cfg.pay_url || !/^https:\/\//i.test(cfg.pay_url)) return null;
+  const u = new URL(cfg.pay_url);
+  u.searchParams.set('client_reference_id', seat.id);
+  if (m.email) u.searchParams.set('prefilled_email', m.email);
+  return u.toString();
+}
+function seatCard(s, m, cfg){
+  const when = `<div class="card dinner" style="background:var(--surface2)"><div class="date"><b>${esc(dayNum(s.starts_at))}</b><span>${esc(monStr(s.starts_at))}</span></div><div><b style="font-weight:500">${esc(fmtDay(s.starts_at))}</b><div class="small muted">${esc(fmtTime(s.starts_at))} · ${esc(s.area)}</div><div class="seats">${Array.from({length:s.capacity},(_,i)=>`<i class="${i<s.taken?'f':''}"></i>`).join('')}</div></div></div>`;
+  const policy = `<div class="policy"><div><span>Cancel 24h+ before</span><span>Credit for a future table</span></div><div><span>Cancel inside 24h</span><span>Seat used</span></div><div><span>No-show</span><span>Seat used · membership review</span></div><div><span>Stay</span><span>2 hours minimum</span></div></div>`;
+  if (s.pay_status === 'waitlist'){
+    return `<div class="card stack"><p class="kicker" style="margin:0">Waitlist</p><h3>You're next in line.</h3>${when}<p class="muted small" style="margin:0">We keep every table balanced. If a seat opens on your side, we'll text you and hold it for 24 hours.</p><button class="link" id="release" data-seat="${esc(s.id)}">Leave the waitlist</button></div>`;
+  }
+  if (s.pay_status === 'held'){
+    const pl = payLink(cfg, s, m);
+    return `<div class="card em stack"><p class="kicker" style="margin:0">Seat held</p><h3>Lock in your seat.</h3>${when}
+      <p class="muted small" style="margin:0">We hold it for 24 hours. $${esc(s.price)} confirms your seat. Food and drinks are paid at the restaurant.</p>
+      ${pl?`<a class="btn primary" href="${esc(pl)}" target="_blank" rel="noopener">Pay $${esc(s.price)}</a>`:`<p class="small muted" style="margin:0">We'll text you a payment link shortly.</p>`}
+      <button class="btn ghost" id="claim" data-seat="${esc(s.id)}">I've paid</button>
+      <button class="link" id="release" data-seat="${esc(s.id)}">Release this seat</button>${policy}</div>`;
+  }
+  if (s.pay_status === 'claimed'){
+    return `<div class="card stack"><p class="kicker" style="margin:0">Almost there</p><h3>We're confirming your payment.</h3>${when}<p class="muted small" style="margin:0">Usually within a few hours. Your seat stays held.</p><button class="link" id="release" data-seat="${esc(s.id)}">Release this seat</button></div>`;
+  }
+  const venue = s.revealed && s.venue
+    ? `<div class="card" style="background:var(--surface2)"><p class="kicker" style="margin:0 0 6px">Tonight's table</p><h3>${esc(s.venue)}</h3>${s.venue_address?`<p class="muted small" style="margin:6px 0 0">${esc(s.venue_address)}</p>`:''}<p class="small" style="margin:10px 0 0">Ask for the Cozy table.</p></div>`
+    : `<p class="muted small" style="margin:0">The night before, we reveal the restaurant, who's at your table and tonight's conversation theme, by text and here.</p>`;
+  const theme = s.revealed && s.theme ? `<div><p class="kicker" style="margin:0 0 6px">Tonight's theme</p><p style="margin:0;font-size:24px;line-height:1.2;letter-spacing:-.015em">${esc(s.theme)}</p><p class="small muted" style="margin:8px 0 0">The opening round: before anyone orders, each person answers it in one sentence. Then the night is yours.</p></div>` : '';
+  const canCredit = new Date(s.starts_at).getTime() - Date.now() > 24*3600e3;
+  const tp = (s.table_preview||[]);
+  const preview = s.revealed && tp.length ? `<div><p class="kicker" style="margin:0 0 10px">Who's at your table</p><ul class="mates">${tp.map(t=>`<li><b>${esc(t.first_name)}</b>${t.age?`<span class="muted">, ${esc(t.age)}</span>`:''}${t.work?`<div class="small muted">${esc(t.work)}</div>`:''}${t.fun_fact?`<div class="small">“${esc(t.fun_fact)}”</div>`:''}</li>`).join('')}</ul></div>` : '';
+  return `<div class="card em stack"><p class="kicker" style="margin:0">You're seated</p><h3>See you at the table.</h3>${when}${venue}${theme}${preview}
+    <div class="small"><b style="font-weight:500">Show up secure.</b> <span class="muted">Arrive on time, stay at least two hours, put the phone away and be curious about seven people. After the mains, the men move two seats down. Ari checks in with you the morning after.</span></div>${policy}
+    ${canCredit?`<button class="link" id="release" data-credit="1" data-seat="${esc(s.id)}">Can't make it? Cancel for a credit</button>`:''}</div>`;
+}
+function matchCard(x){
+  const ig = (x.instagram||'').replace(/^@/,'');
+  return `<div class="card em stack"><p class="kicker" style="margin:0">It's mutual</p><h3>You and ${esc(x.first_name)} picked each other.</h3>
+    <div><div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Why Ari thinks it works</span></div><ul class="reasons">${(x.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+    <dl class="kv" style="margin:0"><dt>Text</dt><dd>${esc(x.phone||'Ask Ari')}</dd>${ig?`<dt>Instagram</dt><dd>@${esc(ig)}</dd>`:''}</dl>
+    ${dateBlock(x)}
+    <p class="small muted" style="margin:0">From your table on ${esc(fmtDay(x.starts_at))}. The Cozy Code applies: reach out within 48 hours, even if it's just to say hi.</p></div>`;
+}
+const whenLbl = t => new Date(t).toLocaleString('en-US',{weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZone:'America/New_York'});
+function dateBlock(x){
+  const dt = x.date; if (!dt) return '';
+  const place = dt.venue ? `${esc(dt.venue)}${dt.venue_address?`<div class="small muted">${esc(dt.venue_address)}</div>`:''}` : '<span class="muted">Ari texts you the spot</span>';
+  if (dt.status === 'booked' || dt.status === 'done') {
+    return `<div class="datebox booked"><p class="kicker" style="margin:0">Your first date${dt.status==='done'?', done':''}</p><div class="when">${esc(whenLbl(dt.booked_at))}</div><div>${place}</div>
+      ${dt.status==='booked'?`<div><button class="btn ghost small" type="button" data-ics="${esc(dt.id)}" data-at="${esc(dt.booked_at)}" data-name="${esc(x.first_name)}" data-venue="${esc(dt.venue||'')}" data-addr="${esc(dt.venue_address||'')}">Add to calendar</button></div>`:''}</div>`;
+  }
+  if (dt.status === 'no_overlap') return `<div class="datebox"><p class="kicker" style="margin:0">Your first date</p><p class="small" style="margin:0">Those times didn't line up. Ari will text you both new options.</p></div>`;
+  if (dt.status !== 'proposed') return '';
+  if (dt.mine) return `<div class="datebox"><p class="kicker" style="margin:0">Your first date</p><p class="small" style="margin:0">${dt.mine.length?`You picked ${dt.mine.length} time${dt.mine.length>1?'s':''}.`:"You said none of these work."} Waiting on ${esc(x.first_name)}. The moment you both answer, Ari books it.</p></div>`;
+  return `<form class="datebox" data-date="${esc(dt.id)}"><p class="kicker" style="margin:0">Ari books your first date</p>
+    <p class="small" style="margin:0">Pick every time that works. ${esc(x.first_name)} does the same, and Ari books the first one you share. No texting back and forth.</p>
+    <div class="chips">${(dt.options||[]).map((t,i)=>`<button type="button" class="pick" aria-pressed="false" data-slot="${i}">${esc(whenLbl(t))}</button>`).join('')}</div>
+    <div class="small">${place}</div>
+    <div class="row" style="gap:8px"><button class="btn primary small" type="submit">Send my times</button><button class="link" type="button" data-none="1">None of these work</button></div>
+    <p class="note" role="alert"></p></form>`;
+}
+function wireDates(token){
+  $app.querySelectorAll('form[data-date]').forEach(f => {
+    f.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+    const send = async (slots) => { try { const r = await rpc('cozy_date_pick', {p_token: token, p_date: f.dataset.date, p_slots: slots}); toast(r==='booked' ? 'Booked. Check your texts.' : r==='no_overlap' ? "No shared time. Ari will send new options." : 'Sent. Waiting on your match.'); member(token); } catch(e){ f.querySelector('.note').textContent = e.message; } };
+    f.onsubmit = e => { e.preventDefault(); const slots = [...f.querySelectorAll('[data-slot][aria-pressed="true"]')].map(b => +b.dataset.slot); if (!slots.length) { f.querySelector('.note').textContent = 'Pick at least one time, or tap None of these work.'; return; } send(slots); };
+    f.querySelector('[data-none]').onclick = () => send([]);
+  });
+  $app.querySelectorAll('[data-ics]').forEach(b => b.onclick = () => {
+    const st = new Date(b.dataset.at), en = new Date(st.getTime() + 2*3600e3), z = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+    const esc2 = v => String(v||'').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g,' ');
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cozy//Date//EN','BEGIN:VEVENT','UID:'+b.dataset.ics+'@cozy','DTSTAMP:'+z(new Date()),'DTSTART:'+z(st),'DTEND:'+z(en),
+      'SUMMARY:'+esc2('Date with '+b.dataset.name+' (Cozy)'),'LOCATION:'+esc2([b.dataset.venue,b.dataset.addr].filter(Boolean).join(', ')),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download = 'cozy-date.ics'; document.body.appendChild(a); a.click(); a.remove();
+  });
+}
+function feedbackCard(s){
+  return `<form class="card em stack fb" data-seat="${esc(s.id)}"><p class="kicker" style="margin:0">The morning after</p><h3>How was your table on ${esc(fmtDay(s.starts_at))}?</h3>
+    <div class="rating" role="group" aria-label="Rate your table from 1 to 5">${[1,2,3,4,5].map(n=>`<button type="button" aria-pressed="false" data-r="${n}">${n}</button>`).join('')}</div>
+    ${(s.tablemates||[]).length?`<div><span class="small muted">Who would you see again? Pick anyone. If they pick you too, Ari introduces you. Nobody sees a one-way pick.</span><div class="chips" style="margin-top:10px">${s.tablemates.map(t=>`<button type="button" class="pick" aria-pressed="false" data-mate="${esc(t.id)}">${esc(t.first_name)}${t.work?` <span class="muted">· ${esc(t.work)}</span>`:''}</button>`).join('')}</div></div>`:''}
+    <div><span class="small muted">Would you come to another Cozy dinner?</span><div class="row" style="margin-top:8px"><button type="button" class="btn ghost small" data-ret="yes" aria-pressed="false">Yes</button><button type="button" class="btn ghost small" data-ret="no" aria-pressed="false">Not yet</button></div></div>
+    <label class="f">Anything we should know?<textarea name="note" id="note-${esc(s.id)}" rows="2"></textarea></label>
+    <button class="btn primary" type="submit">Send to Ari</button><p class="note" role="alert"></p></form>`;
+}
+function wireFeedback(token){
+  $app.querySelectorAll('form.fb').forEach(f => {
+    let rating = 0, ret = null;
+    f.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { rating = +b.dataset.r; f.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x===b)); });
+    f.querySelectorAll('[data-mate]').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'));
+    f.querySelectorAll('[data-ret]').forEach(b => b.onclick = () => { ret = b.dataset.ret==='yes'; f.querySelectorAll('[data-ret]').forEach(x => { x.setAttribute('aria-pressed', x===b); x.style.borderColor = x===b ? 'var(--em)' : ''; }); });
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const note = f.querySelector('.note');
+      if (!rating){ note.textContent = 'Give your table a rating first.'; return; }
+      if (ret === null){ note.textContent = 'Let us know if you would come back.'; return; }
+      const btn = f.querySelector('[type=submit]'); btn.disabled = true;
+      try { await rpc('cozy_feedback', {p_token:token, p_seat:f.dataset.seat, p_rating:rating, p_return:ret, p_note:f.note.value.trim(), p_picks:[...f.querySelectorAll('[data-mate][aria-pressed="true"]')].map(b=>b.dataset.mate)}); toast('Thank you. Ari has it.'); member(token); }
+      catch(err){ btn.disabled = false; note.textContent = err.message; }
+    };
+  });
+}
+
+/* ================= HOST ================= */
+let H = null, htab = 'score', hfilter = 'pending';
+function pass(){ return store.sget('cozy_host'); }
+async function hostAction(action, p){ return rpc('cozy_admin', {p_pass: pass(), p_action: action, p: p || {}}); }
+async function host(){
+  document.getElementById('wrap').classList.add('wide');
+  document.getElementById('toptag').textContent = 'Host desk';
+  if (!pass()) return hostLogin();
+  $app.innerHTML = '<p class="loading">Loading the host desk…</p>';
+  try { H = await hostAction('load'); }
+  catch(e){ store.sdel('cozy_host'); return hostLogin(e.message); }
+  hostRender();
+}
+function hostLogin(msg){
+  $app.innerHTML = `<section class="hero" style="max-width:420px"><h2>Host desk</h2><p class="lede">Applications, tables and the test scoreboard.</p>
+    <form id="hl" class="stack" style="margin-top:22px"><label class="f">Passcode<input type="password" id="hp" autocomplete="current-password" required></label><button class="btn primary" type="submit">Open</button><p class="note" role="alert">${esc(msg||'')}</p></form></section>`;
+  document.getElementById('hl').onsubmit = e => { e.preventDefault(); store.sset('cozy_host', document.getElementById('hp').value.trim()); host(); };
+}
+async function reload(){ try { H = await hostAction('load'); hostRender(); } catch(e){ toast(e.message); } }
+function hostRender(){
+  const tabs = [['score','Scoreboard'],['activity','Activity'],['apps','Applicants'],['dinners','Dinners'],['settings','Settings']];
+  const pend = H.members.filter(m=>m.status==='pending').length;
+  const unread = (H.notices||[]).filter(n=>!n.member_id && !n.read_at).length;
+  $app.innerHTML = `<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${htab===k}" data-tab="${k}">${l}${k==='apps'&&pend?` <span class="chip warn" style="padding:0 7px">${pend}</span>`:''}${k==='activity'&&unread?` <span class="badge" aria-label="${unread} new">${unread}</span>`:''}</button>`).join('')}<span style="flex:1"></span><button class="link" id="out" style="padding:10px">Lock</button></div><div id="hbody"></div>`;
+  $app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { htab = b.dataset.tab; hostRender(); });
+  document.getElementById('out').onclick = () => { store.sdel('cozy_host'); host(); };
+  const hb = document.getElementById('hbody');
+  ({score:hScore, activity:hActivity, apps:hApps, dinners:hDinners, settings:hSettings})[htab](hb);
+}
+const byId = (arr) => Object.fromEntries(arr.map(x=>[x.id,x]));
+let afilter = 'host';
+const DELIV = {sent:['ok','sent'], skipped:['','not set up'], failed:['bad','failed'], pending:['warn','sending'], sending:['warn','sending']};
+function deliv(label, st){ if (!st || st==='none') return ''; const [c,t] = DELIV[st]||['',st]; return `<span class="chip ${c}">${label} ${t}</span>`; }
+function hActivity(el){
+  const mem = byId(H.members);
+  const all = H.notices||[];
+  const list = all.filter(n => afilter==='host' ? !n.member_id : !!n.member_id);
+  const hostN = all.filter(n=>!n.member_id).length, memN = all.length - hostN;
+  el.innerHTML = `<div class="stack">
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div class="seg" role="group" aria-label="Show"><button type="button" aria-pressed="${afilter==='host'}" data-af="host">For you · ${hostN}</button><button type="button" aria-pressed="${afilter==='members'}" data-af="members">Sent to members · ${memN}</button></div>
+      <span class="small muted">Refreshes every minute</span></div>
+    ${list.length ? `<ul class="feed">${list.map(n=>{const m=mem[n.member_id]||{};return `<li class="${!n.member_id&&!n.read_at?'new':''}">
+      <div class="row" style="justify-content:space-between;gap:12px;align-items:baseline"><b>${esc(n.title)}</b><span class="small muted" style="white-space:nowrap">${esc(ago(n.created_at))}</span></div>
+      ${n.member_id?`<div class="small muted">To ${esc(m.first_name||'member')}</div>`:''}
+      ${n.body?`<p class="small muted" style="margin:4px 0 0">${esc(n.body)}</p>`:''}
+      <div class="row" style="gap:6px;margin-top:8px">${deliv('Email', n.email_status)}${deliv('Text', n.sms_status)}${n.error&&n.error.indexOf('no ')!==0?`<span class="small muted">${esc(n.error)}</span>`:''}</div></li>`}).join('')}</ul>`
+      : `<div class="empty">${afilter==='host'?'Nothing yet. New applicants, payments, cancellations and matches show up here.':'No member messages yet.'}</div>`}
+  </div>`;
+  el.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { afilter = b.dataset.af; hActivity(el); });
+  if (all.some(n=>!n.member_id && !n.read_at)) hostAction('notices_read').then(()=>{ all.forEach(n=>{ if(!n.member_id && !n.read_at) n.read_at = new Date().toISOString(); }); const bd = document.querySelector('[data-tab="activity"] .badge'); if (bd) bd.remove(); }).catch(()=>{});
+}
+setInterval(() => { if (H && document.visibilityState==='visible' && location.hash==='#host' && ['score','activity'].includes(htab) && pass()) reload(); }, 60000);
+function hScore(el){
+  const mem = byId(H.members), din = byId(H.dinners);
+  const paid = H.seats.filter(s=>s.pay_status==='paid');
+  const strangers = paid.filter(s => (mem[s.member_id]||{}).source !== 'I know the founder');
+  const w = strangers.filter(s=>(mem[s.member_id]||{}).identity==='Woman').length;
+  const mn = strangers.filter(s=>(mem[s.member_id]||{}).identity==='Man').length;
+  const split = (w+mn) ? Math.round(Math.max(w,mn)/(w+mn)*100) : 0;
+  const attendedMembers = new Set(paid.filter(s=>{ const d=din[s.dinner_id]; return d && (d.status==='done' || new Date(d.starts_at)<new Date()); }).map(s=>s.member_id));
+  const paidPer = {}; paid.forEach(s=>{ paidPer[s.member_id]=(paidPer[s.member_id]||0)+1; });
+  const rebook = [...attendedMembers].filter(id=>paidPer[id]>=2).length;
+  const rebookRate = attendedMembers.size ? Math.round(rebook/attendedMembers.size*100) : null;
+  const fb = H.seats.filter(s=>s.fb_at);
+  const comeBack = fb.length ? Math.round(fb.filter(s=>s.fb_return).length/fb.length*100) : null;
+  const avg = fb.length ? (fb.reduce((a,s)=>a+(s.fb_rating||0),0)/fb.length).toFixed(1) : null;
+  const n = strangers.length;
+  const verdict = n >= TARGET_PAID && split <= 60 && rebookRate !== null && rebookRate >= 30 ? ['ok','On track to pass'] : n < FAIL_PAID ? ['warn',`Below the fail line (${FAIL_PAID})`] : ['em','Between the lines'];
+  const funnel = [
+    ['Applied', H.members.length],
+    ['Met Ari', H.members.filter(m=>m.ari_done).length],
+    ['Approved', H.members.filter(m=>m.status==='approved').length],
+    ['Held a seat', new Set(H.seats.filter(s=>s.pay_status!=='cancelled').map(s=>s.member_id)).size],
+    ['Paid', new Set(paid.map(s=>s.member_id)).size]
+  ];
+  const max = Math.max(1, funnel[0][1]);
+  el.innerHTML = `<div class="stack">
+    <div class="row" style="justify-content:space-between"><div><h2>The 30-day test</h2><p class="muted small" style="margin:4px 0 0">Pass: ${TARGET_PAID} paid seats from strangers, no worse than a 60/40 split, 30%+ rebook. Fail: under ${FAIL_PAID} paid.</p></div><span class="chip ${verdict[0]}">${verdict[1]}</span></div>
+    <div class="tiles">
+      <div class="card tile"><div class="l">Paid seats · strangers</div><div class="v">${n}<span class="muted" style="font-size:1.2rem"> / ${TARGET_PAID}</span></div><div class="bar"><i style="width:${Math.min(100,n/TARGET_PAID*100)}%"></i></div><div class="s">${paid.length - n} more from people who know you, not counted</div></div>
+      <div class="card tile"><div class="l">Split of paid</div><div class="v">${w+mn?`${w}<span class="muted" style="font-size:1.2rem"> W</span> ${mn}<span class="muted" style="font-size:1.2rem"> M</span>`:'—'}</div><div class="s">${w+mn?(split<=60?'Within 60/40':'Wider than 60/40, recruit the other side'):'No paid seats yet'}</div></div>
+      <div class="card tile"><div class="l">Rebook rate</div><div class="v">${rebookRate===null?'—':rebookRate+'%'}</div><div class="s">${attendedMembers.size?`${rebook} of ${attendedMembers.size} diners paid for a second table`:'Shows after the first dinner'}</div></div>
+      <div class="card tile"><div class="l">Would come back</div><div class="v">${comeBack===null?'—':comeBack+'%'}</div><div class="s">${fb.length?`${fb.length} responses · average table ${avg} of 5`:'From morning-after feedback'}</div></div>
+    </div>
+    <div class="card stack"><h3>Funnel</h3><div class="funnel">${funnel.map(([l,v])=>`<div><span>${l}</span><span class="track"><i style="width:${v/max*100}%"></i></span><b>${v}</b></div>`).join('')}</div></div>
+  </div>`;
+}
+function memberLink(m){ return location.origin + location.pathname + '?m=' + encodeURIComponent(m.token); }
+const LEAN = {secure:['ok','Secure'], anxious:['warn','Anxious lean'], avoidant:['warn','Avoidant lean'], mixed:['','Mixed']};
+function ariRows(m){
+  const p = m.profile || {};
+  const rows = STEPS.filter(s => s.k && p[s.k] != null && !(Array.isArray(p[s.k]) && !p[s.k].length));
+  let h = m.attachment ? `<dt>Attachment</dt><dd><span class="chip ${LEAN[m.attachment]?.[0]||''}">${esc(LEAN[m.attachment]?.[1]||m.attachment)}</span></dd>` : '';
+  h += rows.map(s => `<dt>${esc(s.label)}</dt><dd>${esc(showVal(p[s.k]))}</dd>`).join('');
+  if (p.ari_summary) h = `<dt>Ari's notes</dt><dd>${esc(p.ari_summary)}</dd>` + h;
+  if (p.voice_intake) h += `<dt>Intake</dt><dd>Voice conversation</dd>`;
+  if (!rows.length && m.why) h += `<dt>Why Cozy</dt><dd>${esc(m.why)}</dd>`;
+  if (m.invite_code) h += `<dt>Invite code</dt><dd>${esc(m.invite_code)}</dd>`;
+  return h;
+}
+function hApps(el){
+  const memIdx = byId(H.members);
+  const list = H.members.filter(m => hfilter==='all' || m.status===hfilter).sort((a,b)=> (!!b.nominated_by - !!a.nominated_by) || (new Date(b.created_at)-new Date(a.created_at)));
+  const counts = s => H.members.filter(m=>s==='all'||m.status===s).length;
+  el.innerHTML = `<div class="filters">${['pending','approved','declined','all'].map(f=>`<button aria-pressed="${hfilter===f}" data-f="${f}">${f[0].toUpperCase()+f.slice(1)} · ${counts(f)}</button>`).join('')}</div>
+  <div class="stack">${list.length?list.map(m=>`<div class="card app">
+    <div class="head"><h3>${esc(m.first_name)}, ${esc(m.age)}</h3><div class="row">${m.ari_done?'<span class="chip ok">Met Ari</span>':'<span class="chip">Not started</span>'}<span class="chip ${m.status==='approved'?'ok':m.status==='declined'?'bad':'warn'}">${esc(m.status)}</span></div></div>
+    <div class="meta">${esc(m.identity)} · meeting ${esc((m.seeking||'').toLowerCase())} · ${esc(m.city)} · ${esc(m.work)}</div>
+    <div class="meta">${esc(m.intent)} · heard via ${esc(m.source||'unknown')} · applied ${esc(fmtShort(m.created_at))}</div>
+    ${m.nominated_by?`<div class="row"><span class="chip ok">Nominated by ${esc((memIdx[m.nominated_by]||{}).first_name||'a member')}</span></div>`:(m.invite_code?`<div class="row"><span class="chip">Invite code ${esc(m.invite_code)}</span></div>`:'')}
+    <details><summary>Ari's profile and contact</summary><dl class="kv">${ariRows(m)}<dt>Email</dt><dd>${esc(m.email)}</dd><dt>Phone</dt><dd>${esc(m.phone)}</dd><dt>Instagram</dt><dd>${esc(m.instagram||'none')}</dd><dt>Member link</dt><dd><button class="btn ghost small" data-copylink="${esc(m.id)}">Copy link</button></dd></dl></details>
+    <div class="row">${m.status!=='approved'?`<button class="btn primary small" data-st="approved" data-id="${esc(m.id)}">Approve</button>`:''}${m.status!=='declined'?`<button class="btn ghost small" data-st="declined" data-id="${esc(m.id)}">Decline</button>`:''}${m.status!=='pending'?`<button class="link" data-st="pending" data-id="${esc(m.id)}">Move back to pending</button>`:''}</div>
+  </div>`).join(''):'<div class="empty">No applications here yet. Share your apply link to fill this list.</div>'}</div>`;
+  el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { hfilter = b.dataset.f; hostRender(); });
+  el.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => { b.disabled = true; try { await hostAction('member_status',{id:b.dataset.id, status:b.dataset.st}); toast(b.dataset.st==='approved'?'Approved. Text them their link.':'Updated'); reload(); } catch(e){ b.disabled=false; toast(e.message); } });
+  el.querySelectorAll('[data-copylink]').forEach(b => b.onclick = () => copy(memberLink(byId(H.members)[b.dataset.copylink])));
+}
+function hDinners(el){
+  const mem = byId(H.members);
+  const ds = [...H.dinners].sort((a,b)=> new Date(a.starts_at)-new Date(b.starts_at));
+  const dts = H.dates||[];
+  const DST = {proposed:['warn','Waiting on picks'], booked:['ok','Booked'], no_overlap:['bad','No shared time'], cancelled:['','Cancelled'], done:['','Done']};
+  const datesCard = dts.length ? `<div class="card stack"><h3>Dates Ari is booking</h3><div class="tablewrap"><table><thead><tr><th>Pair</th><th>Status</th><th>When</th><th>Where</th><th></th></tr></thead><tbody>${dts.map(x=>{const a=mem[x.member_a]||{}, b=mem[x.member_b]||{}, st=DST[x.status]||['',x.status];
+      return `<tr><td>${esc(a.first_name)} &amp; ${esc(b.first_name)}<div class="small muted">${esc(a.phone||'')} · ${esc(b.phone||'')}</div></td><td><span class="chip ${st[0]}">${st[1]}</span>${x.status==='proposed'?`<div class="small muted">${x.picks_a?esc(a.first_name)+' answered':''}${x.picks_a&&x.picks_b?' · ':''}${x.picks_b?esc(b.first_name)+' answered':''}</div>`:''}</td><td>${x.booked_at?esc(whenLbl(x.booked_at)):'<span class="muted">not yet</span>'}</td><td>${esc(x.venue||'Pick a spot')}</td><td>${['proposed','no_overlap','booked'].includes(x.status)?`<button class="link" data-dcancel="${esc(x.id)}">Cancel</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
+      <p class="small muted" style="margin:0">When a date is booked you get an email and a text. Reserve a table for two under "Cozy". No shared time? Text them both new options.</p></div>` : '';
+  el.innerHTML = `<div class="stack">
+    ${datesCard}
+    <form class="card stack" id="nd"><h3>Set a new table</h3>
+      <div class="grid2">
+        <label class="f">Date<input type="date" name="d" id="nd-d" required></label>
+        <label class="f">Time<input type="time" name="t" id="nd-t" value="19:30" required></label>
+        <label class="f">Area (members see this)<input name="area" id="nd-area" placeholder="Wynwood, Miami" required></label>
+        <label class="f">Restaurant (revealed later)<input name="venue" id="nd-venue" placeholder="Restaurant name"></label>
+        <label class="f">Address<input name="addr" id="nd-addr" placeholder="Street address"></label>
+        <label class="f">Seats<input type="number" name="cap" id="nd-cap" value="8" min="2" max="20"></label>
+        <label class="f">Women's seats<input type="number" name="cw" id="nd-cw" value="4" min="0" max="20"></label>
+        <label class="f">Men's seats<input type="number" name="cm" id="nd-cm" value="4" min="0" max="20"></label>
+        <label class="f">Price ($)<input type="number" name="price" id="nd-price" value="49" min="0"></label>
+        <label class="f" style="grid-column:1/-1">Conversation theme (shown with the reveal, answered in the opening round)<input name="theme" id="nd-theme" placeholder="The best trip you never took"></label>
+      </div>
+      <div><button class="btn primary" type="submit">Open this table</button></div></form>
+    ${ds.length?ds.map(d=>{
+      const allSeats = H.seats.filter(s=>s.dinner_id===d.id && s.pay_status!=='cancelled' && s.pay_status!=='credited');
+      const seats = allSeats.filter(s=>s.pay_status!=='waitlist').concat(allSeats.filter(s=>s.pay_status==='waitlist'));
+      const live = allSeats.filter(s=>s.pay_status!=='waitlist');
+      const waitN = allSeats.length - live.length;
+      const picks = (H.picks||[]).filter(k=>k.dinner_id===d.id);
+      const mutual = picks.filter(k=>picks.some(j=>j.from===k.to&&j.to===k.from) && k.from<k.to).map(k=>`${(mem[k.from]||{}).first_name} & ${(mem[k.to]||{}).first_name}`);
+      const w = live.filter(s=>(mem[s.member_id]||{}).identity==='Woman').length, mn = live.filter(s=>(mem[s.member_id]||{}).identity==='Man').length;
+      const paidN = seats.filter(s=>s.pay_status==='paid').length;
+      return `<div class="card stack">
+        <div class="row" style="justify-content:space-between"><div><h3>${esc(fmtDay(d.starts_at))} · ${esc(fmtTime(d.starts_at))}</h3><div class="muted small">${esc(d.area)}${d.venue?` · ${esc(d.venue)}`:''} · $${esc(d.price)}</div></div>
+        <div class="row"><span class="chip">${live.length}/${esc(d.capacity)} seated</span><span class="chip ${paidN?'ok':''}">${paidN} paid</span><span class="chip">${w}${d.cap_women!=null?'/'+esc(d.cap_women):''} W · ${mn}${d.cap_men!=null?'/'+esc(d.cap_men):''} M</span>${waitN?`<span class="chip warn">${waitN} waitlist</span>`:''}${mutual.length?`<span class="chip ok">${mutual.length} mutual</span>`:''}<span class="chip ${d.status==='open'?'em':''}">${esc(d.status)}</span>${d.revealed?'<span class="chip ok">Venue revealed</span>':''}</div></div>
+        ${seats.length?`<div class="tablewrap"><table><thead><tr><th>Guest</th><th>Identity</th><th>Phone</th><th>Payment</th><th>Feedback</th></tr></thead><tbody>${seats.map(s=>{const m=mem[s.member_id]||{};return `<tr><td>${esc(m.first_name)} ${m.age?`<span class="muted">${esc(m.age)}</span>`:''}</td><td>${esc(m.identity)}</td><td>${esc(m.phone)}</td><td><select data-seat="${esc(s.id)}" aria-label="Payment status for ${esc(m.first_name)}">${['waitlist','held','claimed','paid','credited','refunded','cancelled'].map(o=>`<option ${o===s.pay_status?'selected':''}>${o}</option>`).join('')}</select></td><td>${s.fb_at?`${esc(s.fb_rating)}/5 · ${s.fb_return?'would return':'not yet'}${s.fb_again?`<div class="small muted">Again: ${esc(s.fb_again)}</div>`:''}${s.fb_note?`<div class="small muted">${esc(s.fb_note)}</div>`:''}`:'<span class="muted">none</span>'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted small" style="margin:0">No one seated yet.</p>'}
+        <form class="row" data-theme="${esc(d.id)}" style="gap:8px"><label class="f" style="flex:1;min-width:200px;margin:0">Conversation theme<input name="theme" value="${esc(d.theme||'')}" placeholder="Shown to guests with the reveal"></label><button class="btn ghost small" type="submit">Save theme</button></form>
+        ${mutual.length?`<p class="small" style="margin:0"><b style="font-weight:500">Mutual matches:</b> <span class="muted">${esc(mutual.join(', '))}</span></p>`:''}
+        <div class="row">
+          <button class="btn ghost small" data-dz="${esc(d.id)}" data-k="revealed" data-v="${!d.revealed}">${d.revealed?'Hide venue and table':'Reveal venue and table'}</button>
+          ${d.status==='open'?`<button class="btn ghost small" data-dz="${esc(d.id)}" data-k="status" data-v="closed">Close seats</button>`:''}
+          ${d.status==='closed'?`<button class="btn ghost small" data-dz="${esc(d.id)}" data-k="status" data-v="open">Reopen seats</button>`:''}
+          ${d.status!=='done'&&d.status!=='cancelled'?`<button class="btn ghost small" data-dz="${esc(d.id)}" data-k="status" data-v="done">Mark dinner done</button>`:''}
+          ${d.status!=='cancelled'&&d.status!=='done'?`<button class="btn danger small" data-dz="${esc(d.id)}" data-k="status" data-v="cancelled">Cancel dinner</button>`:''}
+        </div></div>`;
+    }).join(''):'<div class="empty">No tables yet. Set your first one above.</div>'}
+  </div>`;
+  document.getElementById('nd').onsubmit = async e => {
+    e.preventDefault(); const f = e.currentTarget;
+    const starts = new Date(f.d.value + 'T' + f.t.value);
+    if (isNaN(starts)) return toast('Pick a date and time.');
+    try { await hostAction('dinner_save',{starts_at:starts.toISOString(), area:f.area.value.trim(), venue:f.venue.value.trim(), venue_address:f.addr.value.trim(), capacity:+f.cap.value||8, price:+f.price.value||0, cap_women:f.cw.value, cap_men:f.cm.value, theme:f.theme.value.trim()}); toast('Table opened'); reload(); } catch(err){ toast(err.message); }
+  };
+  el.querySelectorAll('[data-dz]').forEach(b => b.onclick = async () => {
+    if (b.dataset.v==='cancelled' && b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='Tap again. Paid guests get a credit'; return; }
+    const v = b.dataset.k==='revealed' ? b.dataset.v==='true' : b.dataset.v;
+    try { await hostAction('dinner_update',{id:b.dataset.dz, [b.dataset.k]:v}); reload(); } catch(e){ toast(e.message); }
+  });
+  el.querySelectorAll('[data-dcancel]').forEach(b => b.onclick = async () => { if (b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='Tap again'; return; } try { await hostAction('date_status',{id:b.dataset.dcancel, status:'cancelled'}); reload(); } catch(e){ toast(e.message); } });
+  el.querySelectorAll('form[data-theme]').forEach(f => f.onsubmit = async e => { e.preventDefault(); try { await hostAction('dinner_update',{id:f.dataset.theme, theme:f.theme.value.trim()}); toast('Theme saved'); reload(); } catch(err){ toast(err.message); } });
+  el.querySelectorAll('select[data-seat]').forEach(s => s.onchange = async () => { try { await hostAction('seat_status',{id:s.dataset.seat, pay_status:s.value}); toast('Payment updated'); reload(); } catch(e){ toast(e.message); } });
+}
+function hSettings(el){
+  const c = H.settings || {};
+  const applyLink = location.origin + '/';
+  el.innerHTML = `<div class="stack" style="max-width:640px">
+    <div class="card stack"><h3>Your apply link</h3><p class="muted small" style="margin:0">Share this in ads, DMs and partner communities.</p><div class="copybox"><code>${esc(applyLink)}</code><button class="btn ghost small" id="cpa">Copy</button></div></div>
+    <form class="card stack" id="st"><h3>Links members use</h3>
+      <label class="f">Stripe payment link ($49 seat)<input name="pay" id="st-pay" value="${esc(c.pay_url||'')}" placeholder="https://buy.stripe.com/..."></label>
+      <p class="small muted" style="margin:-6px 0 0">Make a Stripe Payment Link for $49. Each payment shows the seat id as its reference, so you can match it here.</p>
+      <label class="f">Ari call link<input name="ari" id="st-ari" value="${esc(c.ari_url||'')}" placeholder="https://elevenlabs.io/app/talk-to?agent_id=..."></label>
+      <label class="f">Ari voice agent ID<input name="agent" id="st-agent" value="${esc(c.ari_agent_id||'')}" placeholder="agent_..." autocomplete="off" spellcheck="false"></label>
+      <p class="small muted" style="margin:-6px 0 0">From ElevenLabs, Agents. Adds "Talk to Ari" to the application. Leave blank to keep the typed quiz only.</p>
+      <label class="f">Footer line for members<input name="contact" id="st-contact" value="${esc(c.contact||'')}" placeholder="Questions? Text Cozy at (305) ..."></label>
+      <div><button class="btn primary" type="submit">Save</button></div></form>
+    <form class="card stack" id="al"><h3>Your alerts</h3>
+      <p class="small muted" style="margin:0">Where Cozy tells you about new applicants, payments to confirm, cancellations and mutual matches.</p>
+      <label class="f">Alert email<input type="email" name="ae" id="al-email" value="${esc(c.alert_email||'')}" placeholder="you@email.com"></label>
+      <label class="f">Alert phone (texts)<input type="tel" name="ap" id="al-phone" value="${esc(c.alert_phone||'')}" placeholder="(561) 000 0000"></label>
+      <label class="f">Site address used in messages<input name="su" id="al-site" value="${esc(c.site_url||'')}" placeholder="https://joincozy.club"></label>
+      <div class="row" style="gap:8px"><button class="btn primary" type="submit">Save alerts</button><button class="btn ghost" type="button" id="al-test">Send a test</button></div></form>
+    <form class="card stack" id="ds"><h3>First-date spots</h3>
+      <p class="small muted" style="margin:0">When a match is mutual, Ari offers three evenings at one of these, matched to the dinner's area when she can. One per line: Name | Address | Area.</p>
+      <label class="f">Spots<textarea id="ds-list" rows="5" placeholder="Bar Kaiju | 1 NW 1st Ave, Miami | Wynwood&#10;Sweet Liberty | 237 20th St, Miami Beach | Miami Beach">${esc((c.date_spots||[]).map(x=>[x.name,x.address,x.area].filter(v=>v!=null).join(' | ')).join('\n'))}</textarea></label>
+      <div><button class="btn primary" type="submit">Save spots</button></div></form>
+    <div class="card stack"><h3>Relationship Intelligence System</h3><p class="small muted" style="margin:0">Every Ari profile, mapped to the RIS fields: non-negotiables, emotional compatibility, lifestyle and vibe, and trust signals like dinners attended and mutual matches.</p><div><button class="btn ghost" type="button" id="ris">Download RIS export (JSON)</button></div></div>
+    <form class="card stack" id="pc"><h3>Change passcode</h3><label class="f">New passcode<input type="password" id="pc-new" minlength="10" autocomplete="new-password" required></label><div><button class="btn ghost" type="submit">Update passcode</button></div></form>
+  </div>`;
+  document.getElementById('cpa').onclick = () => copy(applyLink);
+  document.getElementById('st').onsubmit = async e => { e.preventDefault(); const f=e.currentTarget;
+    for (const u of [f.pay.value.trim(), f.ari.value.trim()]) if (u && !/^https:\/\//i.test(u)) return toast('Links must start with https://');
+    try { await hostAction('settings',{pay_url:f.pay.value.trim(), ari_url:f.ari.value.trim(), ari_agent_id:f.agent.value.trim(), contact:f.contact.value.trim()}); toast('Saved'); reload(); } catch(err){ toast(err.message); } };
+  document.getElementById('al').onsubmit = async e => { e.preventDefault(); const f = e.currentTarget;
+    if (f.su.value.trim() && !/^https:\/\//i.test(f.su.value.trim())) return toast('The site address must start with https://');
+    try { await hostAction('settings',{pay_url:c.pay_url||'', ari_url:c.ari_url||'', contact:c.contact||'', alert_email:f.ae.value.trim(), alert_phone:f.ap.value.trim(), site_url:f.su.value.trim()}); toast('Alerts saved'); reload(); } catch(err){ toast(err.message); } };
+  document.getElementById('al-test').onclick = async () => { try { await hostAction('test_alert'); toast('Test sent. Check Activity for delivery.'); setTimeout(reload, 4000); } catch(err){ toast(err.message); } };
+  document.getElementById('ds').onsubmit = async e => { e.preventDefault();
+    const spots = document.getElementById('ds-list').value.split('\n').map(l => l.split('|').map(v => v.trim())).filter(p => p[0]).map(p => ({name:p[0].slice(0,80), address:(p[1]||'').slice(0,160)||null, area:(p[2]||'').slice(0,60)||null}));
+    try { await hostAction('date_spots',{spots}); toast(spots.length+' spots saved'); reload(); } catch(err){ toast(err.message); } };
+  document.getElementById('ris').onclick = async () => { try { const r = await hostAction('ris_export'); const blob = new Blob([JSON.stringify(r, null, 2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cozy-ris-' + new Date().toISOString().slice(0,10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); toast((r.profiles||[]).length + ' profiles exported'); } catch(err){ toast(err.message); } };
+  document.getElementById('pc').onsubmit = async e => { e.preventDefault(); const v=document.getElementById('pc-new').value.trim(); if (v.length<10) return toast('Use at least 10 characters.');
+    try { await hostAction('passcode',{new:v}); store.sset('cozy_host', v); toast('Passcode updated'); } catch(err){ toast(err.message); } };
+}
+
+route();
+</script>
+</body>
+</html>
