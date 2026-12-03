@@ -276,6 +276,16 @@ label.f{color:var(--mu)}
 .full .pill:focus-visible,.full .lnk:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
 .full .lnk{all:unset;cursor:pointer;color:var(--tx);font-size:.95rem;text-decoration:underline;text-underline-offset:.2em}
 .full .input{background:rgba(10,9,8,.35)}
+.full .fx-bar{position:absolute;top:max(22px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(240px,46vw);height:3px;border-radius:3px;background:rgba(244,235,214,.25);overflow:hidden}
+.full .fx-bar i{display:block;height:100%;background:var(--tx);border-radius:3px}
+.full .fx-top .link{color:var(--tx)}
+.full.center{justify-content:space-between}
+.full .fx-brand{margin:auto 0;display:grid;justify-items:center;gap:18px;text-align:center}
+.full .fx-brand .lockup{display:flex;align-items:center;gap:14px;width:min(78vw,420px)}
+.full .fx-brand .lockup svg{display:block;fill:var(--tx);color:var(--tx)}
+.full .fx-brand p{margin:0;font-size:1.15rem}
+.full .pill.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.full .fine a{color:var(--tx);font-weight:500;text-decoration:none}
 .full .fine{color:var(--tx2);font-size:.8rem;text-align:center;margin:0}
 </style>
 <meta property="og:type" content="website">
@@ -358,19 +368,23 @@ function route(){
   if (location.hash === '#apply') return applyFlow();
   if (location.hash === '#signin') return signin();
   if (m) return member(m);
-  return signin();
+  return intro();
 }
 window.addEventListener('hashchange', route);
 
 /* ================= SIGN IN (members get a private link by email or text) ================= */
 function signin(){
   document.getElementById('wrap').classList.remove('wide');
-  $app.innerHTML = `<section class="hero" style="max-width:460px">
-    <p class="kicker">Members only</p><h2>Open your member page.</h2>
-    <p class="lede">Enter the email you applied with. We'll send your private member link by email, and by text if you said yes to texts.</p>
-    <form id="si" class="stack" novalidate><input class="input" id="si-email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email">
-      <div class="actions"><button class="btn primary" type="submit">Send my link</button></div><p class="note" id="si-note" role="status" aria-live="polite"></p></form>
-    <p class="small muted">Not a member yet? <a href="#apply">Apply to Cozy</a></p></section>`;
+  $app.innerHTML = `<section class="full" style="background-image:url('/assets/pr-5.jpg')">
+    <div class="fx-top"><a class="link" href="./" style="color:var(--tx)">Back</a></div>
+    <form id="si" class="fx-body" novalidate>
+      <span class="mono small" style="opacity:.8">Members only</span>
+      <h2>Open your member page.</h2>
+      <p class="lede">Enter the email you applied with. We'll send your private member link by email, and by text if you said yes to texts.</p>
+      <input class="input" id="si-email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email">
+      <p class="note" id="si-note" role="status" aria-live="polite" style="margin:0"></p>
+      <div class="fx-act" style="margin-top:12px"><button class="pill" type="submit">Send my link</button><a class="lnk" href="#apply">Not a member yet? Apply to Cozy</a></div>
+    </form></section>`;
   const f = document.getElementById('si'), note = document.getElementById('si-note'), input = document.getElementById('si-email');
   input.focus();
   f.onsubmit = async e => { e.preventDefault(); const email = input.value.trim();
@@ -384,18 +398,17 @@ function signin(){
 function intro(){
   document.getElementById('wrap').classList.remove('wide');
   $app.innerHTML = `
-  <section class="hero">
-    <p class="kicker">Cozy · Miami, Fort Lauderdale, Palm Beach</p>
-    <h1>One introduction at a time, to someone <em>actually ready</em>.</h1>
-    <p class="lede">Cozy is a members-only matchmaking club for intentional professionals. Ari, Cozy's matchmaker voice, gets to know you. Then you get one introduction at a time, and when it's mutual, Ari books the date.</p>
-    <div class="actions"><a class="btn primary" href="#apply">Apply to Cozy</a></div>
-    <ol class="steps">
-      <li><span class="n">1</span><div><b>Meet Ari</b><span>Four minutes of questions so Ari knows who you are and who you're ready for.</span></div></li>
-      <li><span class="n">2</span><div><b>Get approved</b><span>A person reads every application, usually within 72 hours.</span></div></li>
-      <li><span class="n">3</span><div><b>Get your introduction</b><span>One person at a time. You have 24 hours to say yes. Pass, and the next one comes within 48 hours.</span></div></li>
-      <li><span class="n">4</span><div><b>Ari books the date</b><span>When it's mutual, $49 books a room from Spaces. You pay for your own food and drinks.</span></div></li>
-    </ol>
-    <p class="fine">21 and over. Miami, Fort Lauderdale and Palm Beach. Already applied? Open the member link we sent you.</p>
+  <section class="full center" style="background-image:url('/assets/ph-city.jpg')">
+    <div></div>
+    <div class="fx-brand">
+      <div class="lockup" role="img" aria-label="Cozy"><svg viewBox="0 0 479 254" style="width:30%" aria-hidden="true"><use href="#cz-mark"/></svg><svg viewBox="0 0 686 225" style="width:70%" aria-hidden="true"><use href="#cz-word"/></svg></div>
+      <p>Introduced, not swiped.</p>
+    </div>
+    <div class="fx-act">
+      <a class="pill" href="#apply">Apply to Cozy</a>
+      <a class="lnk" href="#signin">Already a member? Sign in</a>
+      <p class="fine">21 and over · Miami, Fort Lauderdale, Palm Beach<br>By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+    </div>
   </section>`;
 }
 
@@ -503,17 +516,17 @@ function applyFlow(){
   if (s.t === 'voice') return voiceStep(head);
   if (s.t === 'locate') return locateStep();
   if (s.t === 'say' && si === 0){
-    $app.innerHTML = `<section>${head}
-      <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
-      <h2 class="q">${fill(s.q)}</h2><p class="lede" id="introlede">${fill(s.body)}</p>
-      <div class="actions" id="introact"><button class="btn primary" id="go">${esc(s.cta||'Continue')}</button></div></section>`;
+    $app.innerHTML = `<section class="full" style="background-image:url('${SAY_PHOTO[s.sec]||'/assets/hero-warm.jpg'}')">${fxTop()}
+      <div class="fx-body"><span class="mono small" style="opacity:.8">Ari · Cozy's matchmaker</span>
+      <h2>${fill(s.q)}</h2><p class="lede" id="introlede">${fill(s.body)}</p></div>
+      <div class="fx-act" id="introact"><button class="pill" id="go">${esc(s.cta||'Continue')}</button></div></section>`;
     const go = document.getElementById('go');
     go.onclick = () => { ans.mode = 'type'; saveDraft(); si++; applyFlow(); };
     go.focus(); wireBack();
     publicCfg().then(cfg => {
       if (!cfg || !cfg.ari_agent_id || !document.getElementById('introact') || !navigator.mediaDevices) return;
       document.getElementById('introlede').textContent = "I'd love to hear it in your voice. A short conversation, about six minutes, in English or Spanish, then a few quick taps. Prefer to type? That works too.";
-      document.getElementById('introact').outerHTML = `<div class="choose"><button class="btn primary" id="talk">Talk to Ari</button><button class="btn ghost" id="typ">Type instead</button></div>`;
+      document.getElementById('introact').outerHTML = `<div class="fx-act" id="introact"><button class="pill" id="talk">Talk to Ari</button><button class="lnk" id="typ">Type instead</button></div>`;
       document.getElementById('talk').onclick = () => { ans.mode = 'voice'; saveDraft(); si++; applyFlow(); };
       document.getElementById('typ').onclick = () => { ans.mode = 'type'; saveDraft(); si++; applyFlow(); };
       document.getElementById('talk').focus();
@@ -521,10 +534,10 @@ function applyFlow(){
     return;
   }
   if (s.t === 'say'){
-    $app.innerHTML = `<section>${head}
-      <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
-      <h2 class="q">${fill(s.q)}</h2><p class="lede">${fill(s.body)}</p>
-      <div class="actions"><button class="btn primary" id="go">${esc(s.cta||'Continue')}</button></div></section>`;
+    $app.innerHTML = `<section class="full" style="background-image:url('${SAY_PHOTO[s.sec]||'/assets/hero-warm.jpg'}')">${fxTop()}
+      <div class="fx-body"><span class="mono small" style="opacity:.8">${esc(s.sec)}</span>
+      <h2>${fill(s.q)}</h2><p class="lede">${fill(s.body)}</p></div>
+      <div class="fx-act"><button class="pill" id="go">${esc(s.cta||'Continue')}</button></div></section>`;
     document.getElementById('go').onclick = () => { si++; applyFlow(); };
     document.getElementById('go').focus();
     wireBack(); return;
@@ -590,6 +603,11 @@ function applyFlow(){
     ans[s.k] = v; saveDraft(); si++; applyFlow();
   };
 }
+function fxTop(){
+  const F = flow(), pct = Math.round(si / F.length * 100);
+  return `<div class="fx-top"><button class="link" id="back">${si===0?'Cancel':'Back'}</button></div><div class="fx-bar" aria-hidden="true"><i style="width:${Math.max(pct,4)}%"></i></div>`;
+}
+const SAY_PHOTO = {'Meet Ari':'/assets/mm-hero.jpg','How you show up':'/assets/ph-jersey.jpg','How you connect':'/assets/ph-garden.jpg','In your words':'/assets/band-bw.jpg','Your details':'/assets/ph-friends.jpg'};
 /* Location check: ask the phone where they are, in the browser only. Coordinates are never sent or saved. */
 function sfCity(lat, lng){
   if (lat < 25.1 || lat > 27.05 || lng < -80.95 || lng > -79.95) return null;
@@ -598,7 +616,7 @@ function sfCity(lat, lng){
 function locateStep(){
   endVoice();
   $app.innerHTML = `<section class="full" style="background-image:url('/assets/ph-beach.jpg')">
-    <div class="fx-top"><button class="link" id="back" style="color:var(--tx)">Back</button></div>
+    ${fxTop()}
     <div class="fx-body">
       <h2>Let us know where you are.</h2>
       <p class="lede">Cozy is starting in South Florida and growing on purpose. Confirm your location to see if we're in your area.</p>
