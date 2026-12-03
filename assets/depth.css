@@ -1,0 +1,14 @@
+/* Cozy depth: wireframe views, tilt and the scroll hairline */
+.scrollline{position:fixed;left:0;right:0;top:0;height:1px;background:rgba(238,236,231,.7);transform-origin:0 50%;transform:scaleX(0);z-index:41;pointer-events:none}
+canvas.wire{display:block;width:100%;touch-action:pan-y}
+.wire-orbits{height:clamp(320px,46vw,520px);margin:8px 0 18px}
+#people .rows li{transition:opacity .5s ease}
+#people .rows li:not(.lit){opacity:.42}
+.room{position:relative;margin:26px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.room canvas.wire{height:clamp(300px,42vw,480px);cursor:grab}
+.room canvas.wire:active{cursor:grabbing}
+.room .views{position:absolute;left:0;bottom:14px;display:flex;gap:6px;align-items:center;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.room .views button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+.room .views button[aria-pressed=true]{background:var(--ink);color:#000}
+.room .hint{position:absolute;right:0;bottom:18px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+@media(max-width:760px){.room .hint{display:none}}
