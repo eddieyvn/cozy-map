@@ -56,6 +56,7 @@ html,body{background:#000;overflow-x:clip}
 .tel span{font-size:clamp(1.3rem,3vw,1.8rem);padding:14px 0;border-bottom:1px solid rgba(238,236,231,.4);margin-top:26px;color:var(--mute)}
 .opts{display:grid;gap:10px;margin-top:26px;max-width:460px}
 .opt{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;border:1px solid rgba(238,236,231,.25);border-radius:10px;padding:13px 16px;font-size:17px;transition:border-color .2s,background .2s}
+.opts.row4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px}
 .opt kbd{font-family:var(--mono);font-size:11px;border:1px solid rgba(238,236,231,.35);border-radius:4px;padding:2px 6px;color:var(--mute)}
 .opt:hover,.opt:focus-visible{border-color:var(--ink)}
 .opt[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
@@ -151,23 +152,33 @@ html.embed .q-bar{position:absolute}
     <div class="opts" role="group" aria-label="What are you looking for?"><button type="button" class="opt" data-v="serious"><kbd>A</kbd>Something serious</button><button type="button" class="opt" data-v="family"><kbd>B</kbd>Marriage and family, in time</button><button type="button" class="opt" data-v="open"><kbd>C</kbd>Open to something serious</button><button type="button" class="opt" data-v="unsure"><kbd>D</kbd>Not sure yet</button></div>
   </section>
 
-  <section class="q" data-k="heard">
+  <section class="q" data-k="social">
     <p class="n">8 →</p>
-    <h1>How did you hear about Cozy?</h1>
-    <div class="opts" role="group" aria-label="How did you hear about Cozy?"><button type="button" class="opt" data-v="instagram"><kbd>A</kbd>Instagram</button><button type="button" class="opt" data-v="friend"><kbd>B</kbd>A friend</button><button type="button" class="opt" data-v="event"><kbd>C</kbd>An event</button><button type="button" class="opt" data-v="other"><kbd>D</kbd>Somewhere else</button></div>
+    <h1>Add a social profile.</h1>
+    <p class="sub">So our team can confirm you're a real person. Never shared publicly, never shown to a match.</p>
+    <div class="opts row4" role="group" aria-label="Platform"><button type="button" class="opt" data-v="instagram"><kbd>A</kbd>Instagram</button><button type="button" class="opt" data-v="linkedin"><kbd>B</kbd>LinkedIn</button><button type="button" class="opt" data-v="tiktok"><kbd>C</kbd>TikTok</button><button type="button" class="opt" data-v="x"><kbd>D</kbd>X</button></div>
+    <input type="text" name="social_handle" autocomplete="off" placeholder="@yourhandle" maxlength="60">
   </section>
 
-  <section class="q" data-k="instagram">
+  <section class="q" data-k="referred">
     <p class="n">9 →</p>
-    <h1>Your Instagram? <span class="mute">Optional.</span></h1>
-    <p class="sub">It helps our team review faster when applications open.</p>
-    <input type="text" name="instagram" autocomplete="off" placeholder="@handle" maxlength="40">
+    <h1>Did someone invite you?</h1>
+    <div class="opts" role="group" aria-label="Did someone invite you?"><button type="button" class="opt" data-v="yes"><kbd>A</kbd>Yes</button><button type="button" class="opt" data-v="no"><kbd>B</kbd>No</button></div>
+    <input type="text" name="referred_by" autocomplete="off" placeholder="Their name or invite code (optional)" maxlength="60" hidden>
+  </section>
+
+  <section class="q" data-k="heard">
+    <p class="n">10 →</p>
+    <h1>How did you find us?</h1>
+    <div class="opts" role="group" aria-label="How did you find us?"><button type="button" class="opt" data-v="social"><kbd>A</kbd>Social media</button><button type="button" class="opt" data-v="word"><kbd>B</kbd>Word of mouth</button><button type="button" class="opt" data-v="event"><kbd>C</kbd>An event</button><button type="button" class="opt" data-v="creator"><kbd>D</kbd>A creator</button><button type="button" class="opt" data-v="press"><kbd>E</kbd>Press</button></div>
+    <input type="text" name="heard_detail" autocomplete="off" placeholder="If you'd like, tell us which one" maxlength="80" hidden>
   </section>
 
   <section class="q" data-k="done">
     <p class="n">You're in</p>
     <h1>You're on the list, <span data-name>friend</span>.</h1>
     <p class="sub">We'll text and email you before applications open in January. The first members in Miami get the Onyx card.</p>
+    <p class="sub" style="margin-top:14px">With care,<br>The Cozy team</p>
     <div class="done-links"><button type="button" class="solid" id="share">Share with a friend</button><a href="/" data-close>Back home</a></div>
     <p class="fine" style="margin-top:22px">Want to start now? <a href="/app#apply">Founding members can start their profile with Ari →</a></p>
   </section>
@@ -190,7 +201,7 @@ html.embed .q-bar{position:absolute}
   var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVqdXdwcGtkaXRwZmJhdWRpeGJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ0MTQ2MDMsImV4cCI6MjA2OTk5MDYwM30.nPF4_spc0HHiqHV3mqgAMnr-6nIg_BC2_e43IjKYmsM";
   var API='https://ujuwppkditpfbaudixbx.supabase.co/rest/v1/rpc/';
   var rpc=function(fn,args){ return fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); };
-  var order=['age','phone','first_name','email','gender','seeking','city','intent','heard','instagram'];
+  var order=['age','phone','first_name','email','gender','seeking','city','intent','social','referred','heard'];
   var secs={}; document.querySelectorAll('.q').forEach(function(s){ secs[s.dataset.k]=s; });
   var f=document.getElementById('qf'), ok=document.getElementById('ok'), err=document.getElementById('err'), act=document.getElementById('act'), skip=document.getElementById('skip'), hint=document.getElementById('hint');
   var A={source:(new URLSearchParams(location.search).get('utm_source')||new URLSearchParams(location.search).get('src')||'join').slice(0,40)};
@@ -203,15 +214,17 @@ html.embed .q-bar{position:absolute}
     if(k==='first_name'){ var n=val('first_name'); if(n.length<1) return 'Your first name, please.'; A.first_name=n; document.querySelectorAll('[data-name]').forEach(function(x){ x.textContent=n; }); return ''; }
     if(k==='email'){ var e=val('email').toLowerCase(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return 'That email looks off. Mind checking it?'; A.email=e; return ''; }
     if(k==='city'){ if(!A.city_pick) return 'Pick one to continue.'; if(A.city_pick==='other'){ var c=val('city_other'); if(!c) return 'Which city?'; A.city=c; } else A.city='Miami'; return ''; }
-    if(k==='instagram'){ A.instagram=val('instagram').replace(/^@/,'').slice(0,40); return ''; }
+    if(k==='social'){ if(!A.social) return 'Pick a platform.'; var hd=val('social_handle').replace(/^@/,''); if(hd.length<2) return 'Add your handle so we can confirm it\'s you.'; A.social_handle=hd.slice(0,60); return ''; }
+    if(k==='referred'){ if(!A.referred) return 'Pick one to continue.'; A.referred_by=(A.referred==='yes')?val('referred_by').slice(0,60):''; return ''; }
+    if(k==='heard'){ if(!A.heard) return 'Pick one to continue.'; A.heard_detail=val('heard_detail').slice(0,80); return ''; }
     return A[k] ? '' : 'Pick one to continue.';
   }
   function show(k, dir){
     Object.keys(secs).forEach(function(x){ secs[x].classList.remove('on','back'); });
     var s=secs[k]; s.classList.add('on'); if(dir<0) s.classList.add('back');
     var end=(k==='done'||k==='young'); act.hidden=end; document.querySelector('.q-nav').hidden=end;
-    skip.hidden=(k!=='instagram'); ok.textContent=(k==='instagram')?'Join the list':'OK';
-    hint.hidden=(k==='age'||/gender|seeking|intent|heard/.test(k));
+    skip.hidden=true; ok.textContent=(k==='heard')?'Join the list':'OK';
+    hint.hidden=(k==='age'||/gender|seeking|intent|referred|heard/.test(k));
     var idx=order.indexOf(k); document.getElementById('bar').style.width=(end?100:Math.round(idx/order.length*100))+'%';
     document.getElementById('step-of').textContent=end?'':(idx>0?idx+' of '+(order.length-1):'');
     document.getElementById('prev').disabled=(idx<=0); err.textContent='';
@@ -227,7 +240,7 @@ html.embed .q-bar{position:absolute}
   }
   function finish(){
     ok.disabled=true; ok.textContent='Saving…';
-    var payload={email:A.email,phone:A.phone,sms_ok:!!A.sms_ok,first_name:A.first_name,gender:A.gender,seeking:A.seeking,city:A.city,intent:A.intent,heard:A.heard,instagram:A.instagram||null,source:('join:'+A.source).slice(0,60)};
+    var payload={email:A.email,phone:A.phone,sms_ok:!!A.sms_ok,first_name:A.first_name,gender:A.gender,seeking:A.seeking,city:A.city,intent:A.intent,social_platform:A.social,social_handle:A.social_handle,referred:A.referred==='yes',referred_by:A.referred_by||null,heard:A.heard,heard_detail:A.heard_detail||null,source:('join:'+A.source).slice(0,60)};
     rpc('cozy_waitlist_apply',{p:payload}).catch(function(){ return rpc('cozy_waitlist_join',{p_email:A.email,p_city:A.city,p_source:payload.source}); })
       .then(function(){ try{ if(window.gtag) gtag('event','sign_up',{method:'waitlist_questionnaire'}); }catch(x){} show('done',1); })
       .catch(function(){ ok.disabled=false; ok.textContent='Join the list'; err.textContent="Couldn't save that. Try again in a moment."; });
@@ -238,18 +251,21 @@ html.embed .q-bar{position:absolute}
     g.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){
       g.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
       if(k==='city'){ A.city_pick=b.dataset.v; var o=f.elements.city_other; o.hidden=(b.dataset.v!=='other'); if(!o.hidden){ o.focus(); return; } }
+      else if(k==='social'){ A.social=b.dataset.v; var sh=f.elements.social_handle; sh.focus(); return; }
+      else if(k==='referred'){ A.referred=b.dataset.v; var rb=f.elements.referred_by; rb.hidden=(b.dataset.v!=='yes'); if(!rb.hidden){ rb.focus(); return; } }
+      else if(k==='heard'){ A.heard=b.dataset.v; var hd=f.elements.heard_detail; hd.hidden=false; hd.placeholder={press:'Which publication? (optional)',creator:'Which creator? (optional)',event:'Which event? (optional)',social:'Which account or platform? (optional)',word:'Who told you? (optional)'}[b.dataset.v]||"If you'd like, tell us which one"; hd.focus(); return; }
       else if(k==='age') A.age=b.dataset.v; else A[k]=b.dataset.v;
       setTimeout(next, 260);
     }); });
   });
   f.addEventListener('submit',function(e){ e.preventDefault(); next(); });
-  skip.addEventListener('click',function(){ f.elements.instagram.value=''; next(); });
+  
   document.getElementById('prev').addEventListener('click',function(){ go(i-1); });
   document.getElementById('next').addEventListener('click',next);
   document.addEventListener('keydown',function(e){
     var s=secs[order[i]]; if(!s||!s.classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey) return;
     if(document.activeElement&&document.activeElement.matches('input[type=text],input[type=email],input[type=tel]')) return;
-    var opts=s.querySelectorAll('.opt'); var n='abcd'.indexOf(e.key.toLowerCase()); if(n>-1&&opts[n]){ e.preventDefault(); opts[n].click(); }
+    var opts=s.querySelectorAll('.opt'); var n='abcde'.indexOf(e.key.toLowerCase()); if(n>-1&&opts[n]){ e.preventDefault(); opts[n].click(); }
   });
   document.getElementById('share').addEventListener('click',async function(){ var url='https://www.joincozy.club/join?src=friend'; try{ if(navigator.share){ await navigator.share({title:'Cozy',text:'Introduced, not swiped. Join the Cozy list.',url:url}); return; } await navigator.clipboard.writeText(url); this.textContent='Link copied'; }catch(x){} });
   var embed=document.documentElement.classList.contains('embed');
