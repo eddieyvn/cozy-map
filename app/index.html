@@ -310,7 +310,7 @@ const ERRORS = {
   dinner_full: "That table just filled. Pick another night.",
   dinner_closed: "That dinner isn't taking seats anymore.",
   has_seat: "You already have a seat coming up. Release it first to pick another night.",
-  too_young: "Cozy dinners are 21 and over.",
+  too_young: "Cozy is 21 and over.",
   bad_input: "Something in the form looks off. Check your answers and try again.",
   bad_passcode: "That passcode didn't work.",
   not_allowed: "That can't be changed now.",
@@ -394,7 +394,7 @@ const STEPS = [
   {k:'identity', t:'choice', sec:'The basics', q:'How do you identify?', opts:['Woman','Man','Non-binary'], req:true, label:'Identifies as'},
   {k:'seeking', t:'choice', sec:'The basics', q:'Who are you hoping to meet?', opts:['Women','Men','Everyone'], req:true, label:'Hoping to meet'},
   {k:'age_range', t:'agerange', sec:'The basics', q:'What ages are you open to?', help:'Youngest and oldest. 21 and up.', req:true, label:'Open to ages'},
-  {k:'city', t:'choice', sec:'The basics', q:'Where do you call home?', opts:['Miami','Fort Lauderdale','Palm Beach','Somewhere else'], req:true, label:'Based in'},
+  {k:'city', t:'choice', sec:'The basics', q:'Where do you call home?', help:'Boca and Delray count as Palm Beach. Hollywood and Pompano count as Fort Lauderdale.', opts:['Miami','Fort Lauderdale','Palm Beach','Somewhere else'], req:true, label:'Based in'},
   {k:'neighborhood', t:'text', sec:'The basics', q:'Which neighborhood?', help:'Brickell, Wynwood, Las Olas, Boca... Helps me keep dates close.', ph:'Neighborhood', req:false, label:'Neighborhood'},
   {k:'distance', t:'choice', sec:'The basics', q:'How far would you go for a great date?', opts:['15 minutes','30 minutes','An hour','Anywhere'], req:true, label:'Will travel'},
   {k:'work', t:'text', sec:'The basics', q:'What do you do?', help:'A role and a place is plenty.', ph:'e.g. Architect at ...', req:true, ac:'organization-title', label:'Does'},
@@ -478,6 +478,7 @@ function applyFlow(){
   document.getElementById('wrap').classList.remove('wide');
   const F = flow(), SECTIONS = sections();
   if (si > F.length) si = F.length;
+  if (ans.city === 'Somewhere else' && si > F.findIndex(x => x.k === 'city')) { si = F.findIndex(x => x.k === 'city'); return notHereYet(); }
   if (si === F.length) return applyReview();
   const s = F[si];
   const secIdx = SECTIONS.indexOf(s.sec);
@@ -543,7 +544,7 @@ function applyFlow(){
   if (input) setTimeout(()=>input.focus(), 50);
   wireBack();
   const skip = document.getElementById('skip'); if (skip) skip.onclick = () => { delete ans[s.k]; si++; saveDraft(); applyFlow(); };
-  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[s.k] = b.dataset.v; saveDraft(); si++; applyFlow(); });
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[s.k] = b.dataset.v; saveDraft(); if (s.k === 'city' && b.dataset.v === 'Somewhere else') return notHereYet(); si++; applyFlow(); });
   $app.querySelectorAll('.pick').forEach(b => b.onclick = () => {
     let sel = Array.isArray(ans[s.k]) ? ans[s.k].slice() : [];
     const v = b.dataset.v, note = document.getElementById('note');
@@ -571,6 +572,45 @@ function applyFlow(){
     if (s.t==='number'){ const n = parseInt(v,10); if (isNaN(n) || n>110){ note.textContent='Enter your age as a number.'; return; } if (n<21){ note.textContent = ERRORS.too_young; return; } v = n; }
     if (s.min && String(v).length < s.min){ note.textContent = 'A touch more, so I can get a feel for you.'; return; }
     ans[s.k] = v; saveDraft(); si++; applyFlow();
+  };
+}
+/* Applicants outside South Florida: thank them, take a city and an email for the list, and stop here. */
+function notHereYet(){
+  endVoice();
+  $app.innerHTML = `<section>
+    <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
+    <h2 class="q">We're not in your city yet, ${fill('{name}')}.</h2>
+    <p class="lede">Thank you for wanting in. Cozy is starting in South Florida: Miami, Fort Lauderdale and Palm Beach. We'd rather do a few places well than many places halfway.</p>
+    <p class="lede">Tell me where you are and we'll let you know when Cozy gets close.</p>
+    <form id="oform" novalidate>
+      <div class="field" style="display:grid;gap:12px">
+        <input class="input" id="o-city" type="text" placeholder="Your city" autocomplete="address-level2" aria-label="Your city">
+        <input class="input" id="o-email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="submit">Let me know</button>
+        <button class="link" type="button" id="o-back">Actually, I'm in South Florida</button>
+      </div>
+      <p class="note" id="note" role="alert"></p>
+    </form></section>`;
+  setTimeout(() => document.getElementById('o-city').focus(), 50);
+  document.getElementById('o-back').onclick = () => { delete ans.city; saveDraft(); applyFlow(); };
+  document.getElementById('oform').onsubmit = async e => {
+    e.preventDefault();
+    const note = document.getElementById('note'), btn = e.target.querySelector('.btn');
+    const city = document.getElementById('o-city').value.trim(), email = document.getElementById('o-email').value.trim();
+    if (!city){ note.textContent = 'Add your city so we know where to come next.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ note.textContent = 'That email looks off. Mind checking it?'; return; }
+    btn.disabled = true; note.textContent = '';
+    try { await rpc('cozy_waitlist_join', {p_email: email, p_city: city, p_source: 'app: outside South Florida'}); }
+    catch(err){ btn.disabled = false; note.textContent = "That didn't go through. Try again in a moment."; return; }
+    store.del('cozy_draft'); ans = {}; si = 0;
+    $app.innerHTML = `<section>
+      <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
+      <h2 class="q">You're on the list.</h2>
+      <p class="lede">When Cozy opens near ${esc(city)}, you'll be among the first to know. Thanks for thinking of us.</p>
+      <div class="actions"><a class="btn primary" href="/">Back to Cozy</a><a class="link" href="https://instagram.com/joincozy.club" target="_blank" rel="noopener">Follow along on Instagram</a></div>
+    </section>`;
   };
 }
 function wireBack(){
