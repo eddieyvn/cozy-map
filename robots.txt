@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /app
 Disallow: /members
+Disallow: /archive
 
 Sitemap: https://www.joincozy.club/sitemap.xml
