@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/matching",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/matching/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/join",
       "destination": "/",
       "permanent": true

@@ -53,23 +53,25 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
 
 <header class="hdr mono solid">
   <button class="menu" type="button" id="menu-open" aria-controls="menu" aria-expanded="false"><svg class="logo-mark" viewBox="0 0 479 254" aria-hidden="true" focusable="false"><use href="#cz-mark"/></svg>Menu</button>
-  <span class="clock" id="clock" aria-label="Time in Miami">Miami</span>
-  <nav class="toggle" aria-label="Cozy"><a href="/">Introductions</a><span aria-hidden="true">/</span><a href="/matchmadeIRL">IRL</a></nav>
+  <a class="clock" id="clock" href="/next" style="color:inherit;text-decoration:none">Starting in Miami</a>
+  <nav class="toggle" aria-label="Cozy"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/matchmadeIRL">IRL</a></nav>
   <a class="apply" href="/app#apply">Apply</a>
 </header>
 
 <div class="menu-panel" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="bar mono"><button type="button" id="menu-close"><svg class="logo-mark" viewBox="0 0 479 254" aria-hidden="true" focusable="false"><use href="#cz-mark"/></svg>Close</button><span>About</span></div>
   <nav aria-label="Menu">
+    <a href="/">Home</a>
     <a href="/#how">How it works</a>
     <a href="/#price">Price</a>
+    <a href="/spaces">Spaces</a>
+    <a href="/matchmadeIRL">IRL</a>
     <a href="/about" aria-current="page">About</a>
     <a href="/faq">Questions</a>
-    <a href="/matchmadeIRL">IRL</a>
-    <a href="/spaces/">Spaces</a>
+    <a href="/next">Where we go next</a>
     <a href="/app#apply">Talk to Ari</a>
   </nav>
-  <p class="mono mute" style="margin:0">Already a member? <a href="/app#signin" style="color:inherit">Sign in</a></p>
+  <p class="mono mute" style="margin:0">Already a member? <a href="/app#signin" style="color:inherit">Sign in</a> · <a href="/members/card" style="color:inherit">Membership card</a> · <a href="/members/rooms" style="color:inherit">Every room</a></p>
 </div>
 
 <main>
@@ -129,19 +131,17 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
     <span class="mono mute">About ten minutes · Free to apply</span>
   </div>
   <div class="cols mono">
-    <div><span class="mute">Introductions</span><a class="arrow" href="/#how">How it works</a><a class="arrow" href="/#price">Price</a><a class="arrow" href="/spaces/">Spaces</a><a class="arrow" href="/app#apply">Apply</a></div>
+    <div><span class="mute">Cozy</span><a class="arrow" href="/">Home</a><a class="arrow" href="/about">About</a><a class="arrow" href="/faq">Questions</a><a class="arrow" href="/code">The Cozy Code</a><a class="arrow" href="/next">Where we go next</a></div>
+    <div><span class="mute">Introductions</span><a class="arrow" href="/#how">How it works</a><a class="arrow" href="/#price">Price</a><a class="arrow" href="/spaces">Spaces</a><a class="arrow" href="/app#apply">Apply</a></div>
     <div><span class="mute">IRL</span><a class="arrow" href="/matchmadeIRL">Matchmade by Cozy</a><a class="arrow" href="/matchmadeIRL#night">The night</a></div>
-    <div><span class="mute">Members only</span><a class="arrow" href="/app#signin">Member sign in</a><a class="arrow" href="/code">The Cozy Code</a></div>
-    <div><span class="mute">Cozy</span><a class="arrow" href="/about">About</a><a class="arrow" href="/faq">Questions</a><a class="arrow" href="/code">The Cozy Code</a><a class="arrow" href="https://www.instagram.com/joincozy.club/" target="_blank" rel="noopener">Instagram</a><a class="arrow" href="mailto:hello@joincozy.club">Partners and press</a><a class="arrow" href="/legal/">Legal</a></div>
+    <div><span class="mute">Members</span><a class="arrow" href="/app#signin">Sign in</a><a class="arrow" href="/members/card">Membership card</a><a class="arrow" href="/members/rooms">Every room</a></div>
   </div>
-  <div class="legal mono mute"><span>© 2026 COZY Group, Inc. · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span><span>Partners and press: <a href="mailto:hello@joincozy.club">hello@joincozy.club</a> · From Florida with love</span></div>
+  <div class="legal mono mute"><span>© 2026 Solace Venture Group, LLC · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/legal">Legal</a></span><span><a href="https://www.instagram.com/joincozy.club/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:hello@joincozy.club">hello@joincozy.club</a></span></div>
 </footer>
 
 <script>
 (function(){
   const clock = document.getElementById('clock');
-  const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}) + ' Miami'; };
-  tick(); setInterval(tick, 15000);
   const tabs = [...document.querySelectorAll('.cities [role=tab]')];
   const pick = (t, focus) => { tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); try { history.replaceState(null, '', '#' + t.id.slice(4)); } catch (e) {} };
   tabs.forEach((b, i) => { b.onclick = () => pick(b); b.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); } }; });

@@ -48,24 +48,24 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
 <header class="hdr mono">
   <button class="menu" type="button" id="menu-open" aria-controls="menu" aria-expanded="false"><svg class="logo-mark" viewBox="0 0 479 254" aria-hidden="true" focusable="false"><use href="#cz-mark"/></svg>Menu</button>
   <a class="clock" id="clock" href="/next" style="color:inherit;text-decoration:none">Starting in Miami</a>
-  <nav class="toggle" aria-label="Cozy"><a href="/" aria-current="page">Introductions</a><span aria-hidden="true">/</span><a href="/matchmadeIRL">IRL</a></nav>
+  <nav class="toggle" aria-label="Cozy"><a href="/" aria-current="page">Home</a><span aria-hidden="true">/</span><a href="/matchmadeIRL">IRL</a></nav>
   <a class="apply" href="/app#apply">Apply</a>
 </header>
 
 <div class="menu-panel" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="bar mono"><button type="button" id="menu-close"><svg class="logo-mark" viewBox="0 0 479 254" aria-hidden="true" focusable="false"><use href="#cz-mark"/></svg>Close</button><span>Introduced, not swiped.</span></div>
   <nav aria-label="Menu">
+    <a href="/" aria-current="page">Home</a>
     <a href="#how" data-close>How it works</a>
-    <a href="/matching" data-close>How Ari matches</a>
     <a href="#price" data-close>Price</a>
+    <a href="/spaces">Spaces</a>
+    <a href="/matchmadeIRL">IRL</a>
     <a href="/about">About</a>
     <a href="/faq">Questions</a>
-    <a href="/matchmadeIRL">IRL</a>
-    <a href="/spaces">Spaces</a>
     <a href="/next">Where we go next</a>
     <a href="/app#apply">Talk to Ari</a>
   </nav>
-  <p class="mono mute" style="margin:0">Already a member? <a href="/app#signin" style="color:inherit">Sign in</a> · <a href="/members/card" style="color:inherit">Your card</a> · <a href="/members/rooms" style="color:inherit">Every room</a></p>
+  <p class="mono mute" style="margin:0">Already a member? <a href="/app#signin" style="color:inherit">Sign in</a> · <a href="/members/card" style="color:inherit">Membership card</a> · <a href="/members/rooms" style="color:inherit">Every room</a></p>
 </div>
 
 <main>
@@ -107,21 +107,7 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
   </section>
 
 
-  <section class="sec pad" id="matching" aria-labelledby="matching-h">
-    <span class="lbl mono mute">How Ari matches</span>
-    <div>
-      <h2 id="matching-h">What Ari pays attention to.</h2>
-      <ol class="rows">
-        <li><span class="mono mute">01</span><span class="t">What you're looking for, and when.</span></li>
-        <li><span class="mono mute">02</span><span class="t">How you connect and show care.</span></li>
-        <li><span class="mono mute">03</span><span class="t">Your values and non-negotiables.<small>Never broken.</small></span></li>
-        <li><span class="mono mute">04</span><span class="t">Your rhythm.<small>Where you live, your week, your Sundays.</small></span></li>
-        <li><span class="mono mute">05</span><span class="t">The kind of date that feels like you.</span></li>
-      </ol>
-      <p class="lede" style="margin:20px 0 0">Every introduction tells you why Ari picked them, and our team checks each one before you see it.</p>
-      <a class="arrow" href="/matching" style="display:inline-block;margin-top:16px;font-size:20px">How Ari matches</a>
-    </div>
-  </section>
+
 
 
 
@@ -130,6 +116,7 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
     <span class="lbl mono mute">Why Cozy</span>
     <div>
       <h2 id="trust-h">People aren't short on “options.”<br>They're short on intention.</h2>
+      <p class="lede" style="margin-top:0">One conversation tells Ari what matters to you. Our team checks every introduction, and each one comes with a reason in plain words.</p>
       <div class="code4 three">
         <div><b>Everyone is ready</b><p>No browsers. Every member is looking for something real.</p></div>
         <div><b>Everyone is checked</b><p>Our team reads every application. No catfish, no surprises.</p></div>
@@ -176,6 +163,34 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
     </div>
   </section>
 
+  <section class="sec pad" id="card" aria-labelledby="card-h">
+    <span class="lbl mono mute">Membership card</span>
+    <div>
+      <h2 id="card-h">Show up well. Move up.</h2>
+      <p class="lede" style="margin-top:0">Every approved member gets a card, free. Points come from showing up: going on the date, being on time, replying and saying how it went. Founding members get Onyx.</p>
+      <style>
+      .mc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+      .mc{aspect-ratio:1.586;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.14)}
+      .mc .t{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+      .mc .t svg{height:13px;width:auto}
+      .mc b{font-weight:400;font-size:17px;letter-spacing:-.01em}
+      .mc small{display:block;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-top:3px}
+      .mc.v{background:radial-gradient(80% 90% at 15% 0%,rgba(255,255,255,.08),transparent 60%),linear-gradient(150deg,#2A2622,#141210);color:#CFC7BB}
+      .mc.c{background:radial-gradient(80% 90% at 15% 0%,rgba(242,177,132,.35),transparent 60%),linear-gradient(150deg,#6B3416,#1E0F07);color:#F2B184}
+      .mc.ch{background:radial-gradient(80% 90% at 15% 0%,rgba(250,236,195,.45),transparent 60%),linear-gradient(150deg,#8A7650,#2B2416);color:#FAECC3}
+      .mc.o{background:radial-gradient(70% 80% at 85% 10%,rgba(250,236,195,.12),transparent 60%),linear-gradient(160deg,#0B0B0B,#000);color:#FAECC3;border-color:rgba(250,236,195,.35)}
+      @media(max-width:760px){.mc-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      </style>
+      <div class="mc-row" role="list">
+        <div class="mc v" role="listitem"><span class="t"><svg viewBox="0 0 686 225" aria-hidden="true"><use href="#cz-word"/></svg>Velvet</span><span><b>Velvet</b><small>Start here</small></span></div>
+        <div class="mc c" role="listitem"><span class="t"><svg viewBox="0 0 686 225" aria-hidden="true"><use href="#cz-word"/></svg>Cognac</span><span><b>Cognac</b><small>1,000 points</small></span></div>
+        <div class="mc ch" role="listitem"><span class="t"><svg viewBox="0 0 686 225" aria-hidden="true"><use href="#cz-word"/></svg>Champagne</span><span><b>Champagne</b><small>4,000 points</small></span></div>
+        <div class="mc o" role="listitem"><span class="t"><svg viewBox="0 0 686 225" aria-hidden="true"><use href="#cz-word"/></svg>Onyx</span><span><b>Onyx</b><small>Founding members</small></span></div>
+      </div>
+      <a class="arrow" href="/members/card" style="display:inline-block;margin-top:24px;font-size:20px">See the membership card</a>
+    </div>
+  </section>
+
 
   <section class="sec pad faq" id="faq" aria-labelledby="faq-h">
     <span class="lbl mono mute" id="faq-h">Questions</span>
@@ -183,10 +198,12 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
       <details><summary>Who is Cozy for?</summary><p>Single professionals, 21 and over, who are ready for something real and would rather meet in person than in an inbox. Not for hookups, networking or anyone unsure they're single.</p></details>
       <details><summary>Is this a dating app?</summary><p>No. Cozy is a members-only club for intentional people, and we start with matchmaking. You talk to Ari once, and we send a few hand-picked introductions a week.</p></details>
       <details><summary>Is Cozy only for dating?</summary><p>For now. Dating is where we start. Friendship and community come next, for the same members and with the same care. Members are first in when they open.</p></details>
-      <details><summary>What does Ari ask about me?</summary><p>How you connect and show care, what you're looking for and when, your values and dealbreakers, and the kind of date you like. Faith and politics are optional and never shown to a match.</p></details>
+      <details><summary>What does Ari ask about me?</summary><p>What you're looking for, what matters to you in a relationship, and the kind of date you like. Faith and politics are optional and never shown to a match.</p></details>
+      <details><summary>Is AI picking my dates?</summary><p>No. Ari suggests, and our team decides. A person checks every introduction before you see it, and you always choose whether to say yes.</p></details>
+      <details><summary>What do matches see about me?</summary><p>Your first name, photos, age, work, area and a short note on why you fit. Never your last name, number or email. What you tell Ari stays between us.</p></details>
       <details><summary>Is it safe?</summary><p>Every member is reviewed by our team, first dates are in public rooms we picked, and numbers are shared only when a match is mutual.</p></details>
       <details><summary>What happens when I meet someone?</summary><p>That's the goal. You can pause introductions anytime, and Ari stays on as a coach for the early months: plans, check-ins and advice when you want it.</p></details>
-      <details><summary>Do I get a compatibility score?</summary><p>No. Every introduction comes with a reason in plain words, so you know exactly why you're meeting someone. <a href="/matching" style="color:inherit">How Ari matches</a></p></details>
+      <details><summary>Do I get a compatibility score?</summary><p>No. Every introduction comes with a reason in plain words, so you know exactly why you're meeting someone.</p></details>
       <details><summary>When and where?</summary><p>Introductions start in Miami. Our first night together is Matchmade, this February. Members hear the date first. Somewhere else? <a href="/next" style="color:inherit">Tell us where to go next</a>.</p></details>
       <a class="arrow" href="/faq" style="display:inline-block;margin-top:24px;font-size:20px">All questions</a>
     </div>
@@ -206,12 +223,12 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
     </form>
   </div>
   <div class="cols mono">
-    <div><span class="mute">Introductions</span><a class="arrow" href="#how">How it works</a><a class="arrow" href="/matching">How Ari matches</a><a class="arrow" href="#price">Price</a><a class="arrow" href="/spaces">Spaces</a><a class="arrow" href="/app#apply">Apply</a></div>
+    <div><span class="mute">Cozy</span><a class="arrow" href="/">Home</a><a class="arrow" href="/about">About</a><a class="arrow" href="/faq">Questions</a><a class="arrow" href="/code">The Cozy Code</a><a class="arrow" href="/next">Where we go next</a></div>
+    <div><span class="mute">Introductions</span><a class="arrow" href="/#how">How it works</a><a class="arrow" href="/#price">Price</a><a class="arrow" href="/spaces">Spaces</a><a class="arrow" href="/app#apply">Apply</a></div>
     <div><span class="mute">IRL</span><a class="arrow" href="/matchmadeIRL">Matchmade by Cozy</a><a class="arrow" href="/matchmadeIRL#night">The night</a></div>
-    <div><span class="mute">Members only</span><a class="arrow" href="/app#signin">Member sign in</a><a class="arrow" href="/members/card">Your card</a><a class="arrow" href="/members/rooms">Every room</a><a class="arrow" href="/code">The Cozy Code</a></div>
-    <div><span class="mute">Cozy</span><a class="arrow" href="/about">About</a><a class="arrow" href="/faq">Questions</a><a class="arrow" href="/code">The Cozy Code</a><a class="arrow" href="/next">Where we go next</a><a class="arrow" href="https://www.instagram.com/joincozy.club/" target="_blank" rel="noopener">Instagram</a><a class="arrow" href="mailto:hello@joincozy.club">Partners and press</a><a class="arrow" href="/legal/">Legal</a></div>
+    <div><span class="mute">Members</span><a class="arrow" href="/app#signin">Sign in</a><a class="arrow" href="/members/card">Membership card</a><a class="arrow" href="/members/rooms">Every room</a></div>
   </div>
-  <div class="legal mono mute"><span>© 2026 Solace Venture Group, LLC · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span><span>Partners and press: <a href="mailto:hello@joincozy.club">hello@joincozy.club</a></span></div>
+  <div class="legal mono mute"><span>© 2026 Solace Venture Group, LLC · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/legal">Legal</a></span><span><a href="https://www.instagram.com/joincozy.club/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:hello@joincozy.club">hello@joincozy.club</a></span></div>
 </footer>
 
 <script>
