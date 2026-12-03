@@ -1,0 +1,24 @@
+/* Cozy 3D + scroll layer. Everything here is decoration; reduced motion turns it off. */
+:root{--matte-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Matte Onyx: soft-touch black, no shine, debossed type */
+.mc.o,.cc.onyx{background:var(--matte-noise),linear-gradient(180deg,#141414,#0c0c0c)!important;background-size:160px 160px,auto!important;color:#8E887D!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),inset 0 -1px 0 rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.45)!important}
+.mc.o b,.mc.o .t,.cc.onyx .nm,.cc.onyx .lv,.cc.onyx .sub{color:#8E887D;text-shadow:0 1px 0 rgba(255,255,255,.05),0 -1px 0 rgba(0,0,0,.85)}
+.mc.o svg,.cc.onyx svg{color:#77726A;filter:drop-shadow(0 1px 0 rgba(255,255,255,.05)) drop-shadow(0 -1px 0 rgba(0,0,0,.8))}
+
+/* 3D stage */
+.c3d{perspective:1200px;perspective-origin:50% 30%}
+.c3d .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.motion .mc-row{perspective:1400px}
+.motion .mc-row .mc{transform-style:preserve-3d;will-change:transform}
+
+/* Route: one route, ari to the date (isometric floors that separate as you scroll) */
+.route{position:relative;height:420px;margin:30px 0 6px;perspective:1600px}
+.route .stack{position:absolute;left:50%;top:52%;width:min(440px,78vw);aspect-ratio:1.45;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-38deg)}
+.route .fl{position:absolute;inset:0;border:1px solid rgba(238,236,231,.28);border-radius:10px;background:linear-gradient(135deg,rgba(238,236,231,.07),rgba(238,236,231,.02));transform-style:preserve-3d;transition:transform .2s linear}
+.route .fl::after{content:"";position:absolute;inset:12%;border:1px dashed rgba(238,236,231,.16);border-radius:6px}
+.route .fl i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(238,236,231,.08)}
+.route .fl.f1{background:linear-gradient(135deg,rgba(201,115,62,.22),rgba(201,115,62,.05));border-color:rgba(242,177,132,.45)}
+.route .lab{position:absolute;left:calc(50% + min(260px,40vw));transform:translateY(-50%);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);white-space:nowrap;transition:opacity .3s}
+.route .lab b{display:block;color:var(--ink);font-weight:400;font-family:var(--sans);font-size:17px;text-transform:none;letter-spacing:-.01em;margin-top:2px}
+@media(max-width:760px){.route{height:auto;padding-top:310px;display:grid;gap:12px}.route .stack{top:175px;width:62vw}.route .lab{position:static;transform:none;opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.c3d .tilt,.route .fl{transition:none}}
