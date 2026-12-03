@@ -1,0 +1,20 @@
+.mnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:110px var(--gutr) 0 var(--gut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.mnav a{color:var(--mute);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.mnav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.mnav .who{margin-left:auto;color:var(--mute)}
+.gate{min-height:56vh;display:grid;align-content:center;gap:18px;max-width:640px}
+.gate h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.02em;line-height:1.02;margin:0;font-weight:400}
+.gate p{margin:0;color:var(--mute);font-size:18px;line-height:1.45}
+.btnl{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:999px;padding:12px 20px;font:inherit;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;width:max-content}
+.btnl.solid{background:var(--ink);color:#000}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps li .s{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--mute)}
+.steps li.on .s{color:var(--ink)}
+.steps li.done{color:var(--mute)}
+.pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;gap:4px;align-items:center;background:#161513;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 24px);overflow-x:auto}
+.pv button{all:unset;cursor:pointer;padding:6px 10px;border-radius:999px;color:var(--ink);white-space:nowrap}
+.pv button[aria-pressed=true]{background:var(--ink);color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
