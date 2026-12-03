@@ -13,16 +13,6 @@
       "permanent": true
     },
     {
-      "source": "/join",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/join/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/v2/:path*",
       "destination": "/",
       "permanent": true
