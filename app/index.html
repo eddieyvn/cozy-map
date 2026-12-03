@@ -263,6 +263,20 @@ label.f{color:var(--mu)}
 .seg2 button{font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.02em;padding:9px 14px;background:transparent;color:var(--mu);border:0;cursor:pointer}
 .seg2 button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
 @media (prefers-reduced-motion: reduce){.orb{transition:none}.orb[data-state="busy"]::after{animation:none}}
+.full{position:fixed;inset:0;z-index:60;background:#000 center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:24px max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow-y:auto}
+.full::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.35) 0%,rgba(10,9,8,.45) 40%,rgba(10,9,8,.88) 100%);pointer-events:none}
+.full>*{position:relative}
+.full .fx-top{position:absolute;top:max(18px,env(safe-area-inset-top));left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
+.full .fx-body{max-width:520px;width:100%;margin:0 auto;display:grid;gap:14px}
+.full h2{font-family:var(--display);font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.02;letter-spacing:-.02em;margin:0}
+.full p.lede{margin:0;color:var(--tx);opacity:.9;font-size:1.05rem;line-height:1.45}
+.full .fx-act{max-width:520px;width:100%;margin:28px auto 0;display:grid;gap:14px;justify-items:center}
+.full .pill{all:unset;box-sizing:border-box;cursor:pointer;width:100%;text-align:center;padding:18px 20px;border-radius:999px;background:var(--tx);color:var(--bg);font-size:1rem}
+.full .pill[disabled]{opacity:.6;cursor:default}
+.full .pill:focus-visible,.full .lnk:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+.full .lnk{all:unset;cursor:pointer;color:var(--tx);font-size:.95rem;text-decoration:underline;text-underline-offset:.2em}
+.full .input{background:rgba(10,9,8,.35)}
+.full .fine{color:var(--tx2);font-size:.8rem;text-align:center;margin:0}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.joincozy.club/app">
@@ -394,6 +408,7 @@ const STEPS = [
   {k:'identity', t:'choice', sec:'The basics', q:'How do you identify?', opts:['Woman','Man','Non-binary'], req:true, label:'Identifies as'},
   {k:'seeking', t:'choice', sec:'The basics', q:'Who are you hoping to meet?', opts:['Women','Men','Everyone'], req:true, label:'Hoping to meet'},
   {k:'age_range', t:'agerange', sec:'The basics', q:'What ages are you open to?', help:'Youngest and oldest. 21 and up.', req:true, label:'Open to ages'},
+  {t:'locate', sec:'The basics'},
   {k:'city', t:'choice', sec:'The basics', q:'Where do you call home?', help:'Boca and Delray count as Palm Beach. Hollywood and Pompano count as Fort Lauderdale.', opts:['Miami','Fort Lauderdale','Palm Beach','Somewhere else'], req:true, label:'Based in'},
   {k:'neighborhood', t:'text', sec:'The basics', q:'Which neighborhood?', help:'Brickell, Wynwood, Las Olas, Boca... Helps me keep dates close.', ph:'Neighborhood', req:false, label:'Neighborhood'},
   {k:'distance', t:'choice', sec:'The basics', q:'How far would you go for a great date?', opts:['15 minutes','30 minutes','An hour','Anywhere'], req:true, label:'Will travel'},
@@ -486,6 +501,7 @@ function applyFlow(){
   const head = `<div class="row" style="justify-content:space-between"><button class="link" id="back">${si===0?'Cancel':'Back'}</button><span class="small muted">${esc(s.sec)} · ${secIdx+1} of ${SECTIONS.length}</span></div>
     <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
   if (s.t === 'voice') return voiceStep(head);
+  if (s.t === 'locate') return locateStep();
   if (s.t === 'say' && si === 0){
     $app.innerHTML = `<section>${head}
       <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
@@ -574,30 +590,62 @@ function applyFlow(){
     ans[s.k] = v; saveDraft(); si++; applyFlow();
   };
 }
+/* Location check: ask the phone where they are, in the browser only. Coordinates are never sent or saved. */
+function sfCity(lat, lng){
+  if (lat < 25.1 || lat > 27.05 || lng < -80.95 || lng > -79.95) return null;
+  return lat < 25.97 ? 'Miami' : lat < 26.33 ? 'Fort Lauderdale' : 'Palm Beach';
+}
+function locateStep(){
+  endVoice();
+  $app.innerHTML = `<section class="full" style="background-image:url('/assets/ph-beach.jpg')">
+    <div class="fx-top"><button class="link" id="back" style="color:var(--tx)">Back</button></div>
+    <div class="fx-body">
+      <h2>Let us know where you are.</h2>
+      <p class="lede">Cozy is starting in South Florida and growing on purpose. Confirm your location to see if we're in your area.</p>
+    </div>
+    <div class="fx-act">
+      <button class="pill" id="loc-go">Use my location</button>
+      <button class="lnk" id="loc-pick">Choose my city instead</button>
+      <p class="fine" id="loc-note" role="status">We only use it to check your area. It's never saved.</p>
+    </div></section>`;
+  wireBack();
+  const go = document.getElementById('loc-go'), note = document.getElementById('loc-note');
+  const toCity = () => { si++; applyFlow(); };
+  document.getElementById('loc-pick').onclick = toCity;
+  go.focus();
+  go.onclick = () => {
+    if (!navigator.geolocation) return toCity();
+    go.disabled = true; go.textContent = 'Checking…';
+    navigator.geolocation.getCurrentPosition(p => {
+      const c = sfCity(p.coords.latitude, p.coords.longitude);
+      if (!c){ ans.city = 'Somewhere else'; saveDraft(); return notHereYet(); }
+      ans.city = c; saveDraft();
+      si++; const F = flow(); if (F[si] && F[si].k === 'city') si++;
+      applyFlow();
+    }, () => { go.disabled = false; go.textContent = 'Use my location'; note.textContent = "No problem. Pick your city instead."; setTimeout(toCity, 900); },
+    {timeout: 10000, maximumAge: 600000});
+  };
+}
 /* Applicants outside South Florida: thank them, take a city and an email for the list, and stop here. */
 function notHereYet(){
   endVoice();
-  $app.innerHTML = `<section>
-    <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
-    <h2 class="q">We're not in your city yet, ${fill('{name}')}.</h2>
-    <p class="lede">Thank you for wanting in. Cozy is starting in South Florida: Miami, Fort Lauderdale and Palm Beach. We'd rather do a few places well than many places halfway.</p>
-    <p class="lede">Tell me where you are and we'll let you know when Cozy gets close.</p>
-    <form id="oform" novalidate>
-      <div class="field" style="display:grid;gap:12px">
-        <input class="input" id="o-city" type="text" placeholder="Your city" autocomplete="address-level2" aria-label="Your city">
-        <input class="input" id="o-email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+  $app.innerHTML = `<section class="full" style="background-image:url('/assets/couple-bw.jpg')">
+    <form class="fx-body" id="oform" novalidate>
+      <h2>We're not in your area just yet.</h2>
+      <p class="lede">Cozy is starting in Miami, Fort Lauderdale and Palm Beach. We're growing thoughtfully, so every introduction is worth it. Want us to tell you when we're close?</p>
+      <input class="input" id="o-city" type="text" placeholder="Your city" autocomplete="address-level2" aria-label="Your city">
+      <input class="input" id="o-email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+      <p class="note" id="note" role="alert" style="margin:0"></p>
+      <div class="fx-act" style="margin-top:12px">
+        <button class="pill" type="submit">Yes, notify me</button>
+        <button class="lnk" type="button" id="o-back">In South Florida? Choose your city</button>
       </div>
-      <div class="actions">
-        <button class="btn primary" type="submit">Let me know</button>
-        <button class="link" type="button" id="o-back">Actually, I'm in South Florida</button>
-      </div>
-      <p class="note" id="note" role="alert"></p>
     </form></section>`;
   setTimeout(() => document.getElementById('o-city').focus(), 50);
-  document.getElementById('o-back').onclick = () => { delete ans.city; saveDraft(); applyFlow(); };
+  document.getElementById('o-back').onclick = () => { delete ans.city; saveDraft(); si = flow().findIndex(x => x.k === 'city'); applyFlow(); };
   document.getElementById('oform').onsubmit = async e => {
     e.preventDefault();
-    const note = document.getElementById('note'), btn = e.target.querySelector('.btn');
+    const note = document.getElementById('note'), btn = e.target.querySelector('.pill');
     const city = document.getElementById('o-city').value.trim(), email = document.getElementById('o-email').value.trim();
     if (!city){ note.textContent = 'Add your city so we know where to come next.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ note.textContent = 'That email looks off. Mind checking it?'; return; }
@@ -605,12 +653,15 @@ function notHereYet(){
     try { await rpc('cozy_waitlist_join', {p_email: email, p_city: city, p_source: 'app: outside South Florida'}); }
     catch(err){ btn.disabled = false; note.textContent = "That didn't go through. Try again in a moment."; return; }
     store.del('cozy_draft'); ans = {}; si = 0;
-    $app.innerHTML = `<section>
-      <div class="ari"><span class="ari-dot" aria-hidden="true">A</span><span class="small muted">Ari · Cozy's matchmaker voice</span></div>
-      <h2 class="q">You're on the list.</h2>
-      <p class="lede">When Cozy opens near ${esc(city)}, you'll be among the first to know. Thanks for thinking of us.</p>
-      <div class="actions"><a class="btn primary" href="/">Back to Cozy</a><a class="link" href="https://instagram.com/joincozy.club" target="_blank" rel="noopener">Follow along on Instagram</a></div>
-    </section>`;
+    $app.innerHTML = `<section class="full" style="background-image:url('/assets/couple-bw.jpg')">
+      <div class="fx-body">
+        <h2>You're on the list.</h2>
+        <p class="lede">When Cozy opens near ${esc(city)}, you'll be among the first to know. Thanks for thinking of us.</p>
+      </div>
+      <div class="fx-act">
+        <a class="pill" href="/">Back to Cozy</a>
+        <a class="lnk" href="https://instagram.com/joincozy.club" target="_blank" rel="noopener">Follow along on Instagram</a>
+      </div></section>`;
   };
 }
 function wireBack(){
