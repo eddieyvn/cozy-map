@@ -203,6 +203,7 @@ body.locked{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.drift path,.hero .in>*,.hero .meta,.hdr,.btn.solid::before{animation:none}.hm:hover svg{animation:none}.btn:hover{transform:none}}
 @media(max-width:760px){.badge{bottom:auto;top:calc(76px + env(safe-area-inset-top))}.nav .hide{display:none}.nav{gap:14px}.btn{padding:10px 14px}.inv{grid-template-columns:1fr;gap:44px}.strip{grid-auto-columns:76vw}.sec{padding:90px var(--gr) 90px var(--g)}.hero .meta .r{display:none}}
 @media(prefers-reduced-motion:reduce){.hero .ph{animation:none}.rv{opacity:1;transform:none;transition:none}}
+.founder{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:44px;align-items:start}.founder img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:6px}.founder h3{margin:0;font-weight:400;font-size:clamp(1.8rem,3.2vw,2.6rem);letter-spacing:-.025em;line-height:1}.founder .bio{margin:26px 0 0;color:var(--mute);font-size:17px;line-height:1.55;max-width:52ch}@media(max-width:760px){.founder{grid-template-columns:1fr;gap:24px}.founder img{max-width:420px}}
 </style>
 <style>
 .atop{padding-top:calc(180px + env(safe-area-inset-top))}
@@ -266,7 +267,7 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
   <section class="sec atop">
     <span class="lbl rv">About</span>
     <h1 class="rv">Why Cozy exists.</h1>
-    <p class="big3 rv">Cozy connects intentional people, so real connection feels human again. We start with dating, in Miami.</p>
+    <p class="big3 rv">Cozy connects intentional people, so real connection feels human again. We start with dating, in South Florida.</p>
     <a class="btn solid rv" href="/join">Request an invitation</a>
   </section>
 
@@ -315,10 +316,17 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
 
   <section class="sec note" aria-labelledby="fn-h">
     <div class="rv"><span class="lbl" id="fn-h"><i>04</i>From the founder</span></div>
-    <figure class="rv" style="margin:0">
-      <blockquote>"I was tired of apps that keep you swiping and don't filter for intentional people. There's a lot of junk to sort through, and people join these platforms for many reasons, including selfish ones. So I built the platform I wanted to exist. I hope it creates a more emotionally intelligent and safe experience for all."</blockquote>
-      <figcaption class="sig mono">Eddie, founder of Cozy</figcaption>
-    </figure>
+    <div class="founder rv">
+      <img src="/assets/about/eddie-nau.jpg" alt="Eddie Nau, founder of Cozy, at a candlelit restaurant table" width="896" height="1200" loading="lazy">
+      <div>
+        <h3>Eddie Nau</h3>
+        <p class="mono mute" style="margin:6px 0 26px">Founder, Cozy</p>
+        <figure style="margin:0">
+          <blockquote>"I was tired of apps that keep you swiping and don't filter for intentional people. There's a lot of junk to sort through, and people join these platforms for many reasons, including selfish ones. So I built the platform I wanted to exist. I hope it creates a more emotionally intelligent and safe experience for all."</blockquote>
+        </figure>
+        <p class="bio">Eddie leads marketing operations at Intuit Mailchimp. Before that he worked at BCG, Paramount and CBS Sports, Kaplan and Informa Markets. He has spent his career helping brands reach people at scale. Cozy is about helping one person meet one other. He holds an MBA from Lynn University and lives in South Florida.</p>
+      </div>
+    </div>
   </section>
 
   <section class="sec cta" aria-labelledby="cta-h">
