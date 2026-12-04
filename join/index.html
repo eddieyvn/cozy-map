@@ -208,6 +208,10 @@ html.embed .q-bar{position:absolute}
   var f=document.getElementById('qf'), ok=document.getElementById('ok'), err=document.getElementById('err'), act=document.getElementById('act'), skip=document.getElementById('skip'), hint=document.getElementById('hint');
   var A={source:(new URLSearchParams(location.search).get('utm_source')||new URLSearchParams(location.search).get('src')||'join').slice(0,40)};
   var i=0, saved=false;
+  (function(){ var q=new URLSearchParams(location.search), e=(q.get('email')||'').trim().toLowerCase();
+    if(e && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length<=254){ f.elements.email.value=e; A.email=e; saved=true;
+      rpc('cozy_waitlist_join',{p_email:e,p_source:('join:'+A.source).slice(0,60)}).catch(function(){}); }
+    if(q.has('email')){ q.delete('email'); try{ history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash); }catch(_){} } })();
   var val=function(n){ var el=f.elements[n]; return el ? el.value.trim() : ''; };
   function digits(s){ return s.replace(/\D/g,''); }
   function check(k){
