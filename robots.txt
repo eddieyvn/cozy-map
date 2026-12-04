@@ -4,5 +4,6 @@ Disallow: /app
 Disallow: /members
 Disallow: /archive
 Disallow: /next
+Disallow: /preview
 
 Sitemap: https://www.joincozy.club/sitemap.xml
