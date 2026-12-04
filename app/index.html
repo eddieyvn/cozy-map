@@ -409,7 +409,7 @@ function intro(){
     <div class="fx-act">
       <a class="pill" href="#apply">Apply to Cozy</a>
       <a class="lnk" href="#signin">Already a member? Sign in</a>
-      <p class="fine">21 and over · Starting in Miami<br>By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="fine">21 and over · Miami, Fort Lauderdale, Palm Beach<br>By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
     </div>
   </section>`;
 }
@@ -621,7 +621,7 @@ function locateStep(){
     ${fxTop()}
     <div class="fx-body">
       <h2>Let us know where you are.</h2>
-      <p class="lede">Cozy is starting in Miami and growing on purpose. Confirm your location to see if we're in your area.</p>
+      <p class="lede">Cozy is starting in South Florida (Miami, Fort Lauderdale and Palm Beach) and growing on purpose. Confirm your location to see if we're in your area.</p>
     </div>
     <div class="fx-act">
       <button class="pill" id="loc-go">Use my location</button>
@@ -652,13 +652,13 @@ function notHereYet(){
   $app.innerHTML = `<section class="full" style="background-image:url('/assets/couple-bw.jpg')">
     <form class="fx-body" id="oform" novalidate>
       <h2>We're not in your area just yet.</h2>
-      <p class="lede">Cozy is starting in Miami. We're growing thoughtfully, so every introduction is worth it. Want us to tell you when we're close?</p>
+      <p class="lede">Cozy is starting in South Florida: Miami, Fort Lauderdale and Palm Beach. We're growing thoughtfully, so every introduction is worth it. Want us to tell you when we're close?</p>
       <input class="input" id="o-city" type="text" placeholder="Your city" autocomplete="address-level2" aria-label="Your city">
       <input class="input" id="o-email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
       <p class="note" id="note" role="alert" style="margin:0"></p>
       <div class="fx-act" style="margin-top:12px">
         <button class="pill" type="submit">Yes, notify me</button>
-        <button class="lnk" type="button" id="o-back">Close to Miami? Choose your city</button>
+        <button class="lnk" type="button" id="o-back">In South Florida? Choose your city</button>
       </div>
     </form></section>`;
   setTimeout(() => document.getElementById('o-city').focus(), 50);
