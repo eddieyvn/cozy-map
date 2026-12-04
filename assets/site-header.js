@@ -31,7 +31,7 @@
     '<div class="czh-mp" id="czh-mp" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">' +
       '<div class="czh-bar"><a href="/">' + MARK + 'Home</a><button class="czh-menu" type="button" id="czh-close">Close ✕</button></div>' +
       '<nav aria-label="Main"><a href="/faq">FAQ</a><a href="/matchmadeIRL">IRL <span class="tag">Our signature event</span></a><a href="/about">About</a></nav>' +
-      '<div class="czh-sub"><a href="/#how">Our approach</a><a href="/spaces">Places + Spaces</a><a href="/app#signin">Members sign in</a><a href="mailto:hello@joincozy.club">Contact</a><a href="/join" style="color:#EEECE7">Request an invitation →</a></div>' +
+      '<div class="czh-sub"><a href="/#how">Our approach</a><a href="/spaces">Places + Spaces</a><a href="/cozyverse">The Cozyverse</a><a href="/app#signin">Members sign in</a><a href="mailto:hello@joincozy.club">Contact</a><a href="/join" style="color:#EEECE7">Request an invitation →</a></div>' +
     '</div>';
   var st = document.createElement('style'); st.id = 'czh-style'; st.textContent = CSS; document.head.appendChild(st);
   var me = document.currentScript;
