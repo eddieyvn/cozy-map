@@ -65,7 +65,7 @@
     var max = function () { return document.documentElement.scrollHeight - innerHeight; };
     addEventListener('wheel', function (e) {
       if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (document.querySelector('.mp.open, .cm[aria-hidden="false"], .cm.open')) return;
+      if (document.querySelector(".mp.open, .czh-mp.open, .cm[aria-hidden=\"false\"], .cm.open")) return;
       var t = e.target; while (t && t !== document.body) { if (t.scrollHeight > t.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(t).overflowY)) return; t = t.parentElement; }
       e.preventDefault();
       if (!raf) { target = cur = scrollY; }
