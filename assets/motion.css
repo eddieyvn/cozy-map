@@ -1,0 +1,28 @@
+/* Cozy motion: page cross-fades, load line, word-by-word headlines, image settle. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: czm-out .18s ease-out both; }
+::view-transition-new(root) { animation: czm-in .28s ease-out both; }
+header.hdr, header.q-hdr { view-transition-name: cz-header; }
+::view-transition-group(cz-header) { animation: none; }
+::view-transition-old(cz-header), ::view-transition-new(cz-header) { animation: none; opacity: 1; }
+@keyframes czm-out { to { opacity: 0; } }
+@keyframes czm-in { from { opacity: 0; } }
+
+.czm-load { position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 10000; pointer-events: none;
+  background: #EEECE7; transform: scaleX(0); transform-origin: 0 50%; opacity: 0;
+  transition: transform .3s ease-out, opacity .15s ease-in-out; }
+.czm-load.go { opacity: 1; transform: scaleX(.7); transition: transform 6s cubic-bezier(.1,.5,.1,1), opacity .15s; }
+.czm-load.done { opacity: 0; transform: scaleX(1); transition: transform .12s ease-out, opacity .25s ease-out .1s; }
+
+.czm-w { opacity: .16; transition: opacity .45s ease; }
+.czm-w.on { opacity: 1; }
+
+.czm-img { clip-path: inset(8% 6% 8% 6% round 6px); transform: scale(1.06); transition: clip-path 1.1s cubic-bezier(.2,.7,.2,1), transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.czm-img.in { clip-path: inset(0 0 0 0 round 6px); transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .czm-load { display: none; }
+  .czm-w { opacity: 1; transition: none; }
+  .czm-img { clip-path: none; transform: none; transition: none; }
+}
