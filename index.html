@@ -232,6 +232,24 @@ body.locked{overflow:hidden}
 .prevbadge{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;background:#161513;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);white-space:nowrap}
 .prevbadge a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.diff.rv>*,.manifesto.rv>*{opacity:1;transform:none;transition:none}}
+
+/* Cozyverse */
+.verse{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.world{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;padding:150px 28px 28px;min-height:360px;display:flex;flex-direction:column;gap:12px;background:#0a0a0a}
+.world .orb{position:absolute;top:-70px;right:-70px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(238,236,231,.16);box-shadow:0 0 0 28px rgba(0,0,0,0),inset 0 0 0 28px #0a0a0a,inset 0 0 0 29px rgba(238,236,231,.10)}
+.world .orb::after{content:"";position:absolute;inset:66px;border-radius:50%;border:1px dashed rgba(238,236,231,.14)}
+.world.on .orb{border-color:rgba(238,236,231,.4)}
+.world.on .orb::after{border-style:solid;border-color:rgba(201,115,62,.7);background:radial-gradient(circle,rgba(201,115,62,.18),transparent 70%)}
+.world .wk{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.world .wk b{font-weight:400;color:var(--ink)}
+.world h3{margin:auto 0 0;font-weight:400;font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.03em;line-height:1}
+.world:not(.on) h3{color:var(--mute)}
+.world p{margin:0;color:var(--mute);font-size:16px;line-height:1.5}
+.verse.rv>*{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.verse.rv.on>*{opacity:1;transform:none}
+.verse.rv.on>*:nth-child(2){transition-delay:.14s}.verse.rv.on>*:nth-child(3){transition-delay:.28s}
+@media(max-width:900px){.verse{grid-template-columns:1fr}.world{min-height:0;padding-top:120px}}
+@media(prefers-reduced-motion:reduce){.verse.rv>*{opacity:1;transform:none;transition:none}}
 </style>
 <meta name="description" content="Curated introductions for intentional people. No swiping, just real connection. Starting in South Florida: Miami, Fort Lauderdale and Palm Beach.">
 <meta name="theme-color" content="#000000">
@@ -376,17 +394,17 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
 
   <section class="sec" id="people" style="padding-top:0" aria-labelledby="people-h">
     <div class="rv sep">
-      <span class="lbl"><i>06</i>The Mission</span>
-      <h2 class="big2" id="people-h">Find your person, then your people.</h2>
-      <p class="lede">Cozy connects intentional people with each other, so finding real connection feels human again. Dating is our first stop.</p>
+      <span class="lbl"><i>06</i>The Cozyverse</span>
+      <h2 class="big2" id="people-h">One club. Many worlds.</h2>
+      <p class="lede">Dating is the first world we're opening. Every world after it runs on the same rules: real people, chosen with care, checked by a person. Find your person, then your people.</p>
     </div>
-    <canvas class="wire wire-orbits" data-wire="orbits" role="img" aria-label="Three spheres: dating now, friendship next, community then"></canvas>
-    <ol class="rows" style="margin-top:8px">
-      <li><span class="mono mute">Now</span><span class="t">Dating<small>Introductions picked for you and checked by our team, a first date we book, and Matchmade, our signature event, where every guest is verified.</small></span></li>
-      <li><span class="mono mute">Next</span><span class="t">Friendship<small>The same care, for the friends you've been meaning to make. Introductions to people you'd actually call.</small></span></li>
-      <li><span class="mono mute">Then</span><span class="t">Community<small>Small rooms and members' nights, so the people you meet through Cozy become your people.</small></span></li>
+    <canvas class="wire wire-orbits" data-wire="orbits" role="img" aria-label="Three worlds in orbit: dating now, friendship next, community after"></canvas>
+    <ol class="verse rv">
+      <li class="world on"><span class="orb" aria-hidden="true"></span><span class="mono wk">World 01 · <b>Open now</b></span><h3>Dating</h3><p>Introductions picked for you and checked by our team, a first date we book, and Matchmade, our signature event, where every guest is verified.</p></li>
+      <li class="world"><span class="orb" aria-hidden="true"></span><span class="mono wk">World 02 · Charting</span><h3>Friendship</h3><p>The same care, for the friends you've been meaning to make. Introductions to people you'd actually call.</p></li>
+      <li class="world"><span class="orb" aria-hidden="true"></span><span class="mono wk">World 03 · Unexplored</span><h3>Community</h3><p>Small rooms and members' nights, so the people you meet through Cozy become your people.</p></li>
     </ol>
-    <p class="mono mute" style="margin:18px 0 0">Members are first in for everything we open next.</p>
+    <p class="mono mute" style="margin:18px 0 0">One membership, every world. Members cross over first.</p>
     <a class="sig-ev rv" href="/matchmadeIRL">
       <span class="lbl" style="margin:0">Our signature event</span>
       <span class="nm">Matchmade by Cozy</span>
