@@ -218,13 +218,13 @@ body.locked{overflow:hidden}
 .pause-line{position:relative;margin:0;font-size:clamp(2.2rem,6vw,5.4rem);letter-spacing:-.03em;line-height:1.02;max-width:16ch}
 .pause-line span{color:var(--mute)}
 .per{display:grid;gap:14px;margin-top:40px}
-.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:440px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0c0c0c}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:360px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0c0c0c}
 .pp.flip .pp-im{order:2}
 .pp-im{background:center/cover no-repeat;min-height:320px;filter:saturate(.9)}
 .pp-tx{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:clamp(24px,4vw,56px)}
 .pp-tx h3{margin:0;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.8rem);letter-spacing:-.025em;line-height:1.04}
 .pp-tx p{margin:0;color:var(--mute);font-size:17px;line-height:1.5;max-width:34ch}
-@media(max-width:760px){.pp{grid-template-columns:1fr;min-height:0}.pp.flip .pp-im{order:0}.pp-im{min-height:300px}}
+@media(max-width:760px){.pp{grid-template-columns:1fr;min-height:0}.pp.flip .pp-im{order:0}.pp-im{min-height:180px}.pp-tx{padding:22px;gap:10px}.pp-tx h3{font-size:1.6rem}.pp-tx p{font-size:16px}}
 /* staggered reveals */
 .diff.rv>*,.manifesto.rv>*{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 .diff.rv.on>*,.manifesto.rv.on>*{opacity:1;transform:none}
@@ -316,10 +316,9 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
       <h2 class="big2" id="for-h">Maybe this sounds like you.</h2>
     </div>
     <div class="per">
-      <article class="pp rv"><div class="pp-im" style="background-image:url(/assets/home/room-1.jpg)"></div><div class="pp-tx"><span class="mono mute">01</span><h3>The one who deleted the apps.</h3><p>You gave them years. You're done swiping, and you still want to meet someone. We'll do the looking.</p></div></article>
+      <article class="pp rv"><div class="pp-im" style="background-image:url(/assets/home/room-1.jpg)"></div><div class="pp-tx"><span class="mono mute">01</span><h3>The one who deleted the apps.</h3><p>You gave them years. You're done swiping, and you still want something real. We'll do the looking.</p></div></article>
       <article class="pp rv flip"><div class="pp-im" style="background-image:url(/assets/band-bw.jpg)"></div><div class="pp-tx"><span class="mono mute">02</span><h3>New in town, ready to meet people.</h3><p>South Florida is full of people who just got here. Skip the guesswork: one introduction, and a table we chose.</p></div></article>
       <article class="pp rv"><div class="pp-im" style="background-image:url(/assets/couple-bw.jpg)"></div><div class="pp-tx"><span class="mono mute">03</span><h3>The founder who's always working.</h3><p>No time for weeks of texting. Ten minutes with Ari, and we fit the date around your calendar.</p></div></article>
-      <article class="pp rv flip"><div class="pp-im" style="background-image:url(/assets/ph-garden.jpg)"></div><div class="pp-tx"><span class="mono mute">04</span><h3>Ready for something real.</h3><p>No games, no ghosting. Verified people with real intent, and you always hear back.</p></div></article>
     </div>
   </section>
   <section class="sec" id="how" aria-labelledby="how-h">
@@ -348,7 +347,6 @@ gtag('config','G-WRTWCTRRR7',{page_location:clean(location.href),page_referrer:c
 
   <section class="sec" style="padding-top:0" aria-labelledby="why-h">
     <div class="rv" style="border-top:1px solid var(--line);padding-top:120px">
-      <div class="hpq"><blockquote>&ldquo;Read at 11:40. Nothing since.&rdquo;</blockquote><blockquote>&ldquo;The photos were four years and one other person ago.&rdquo;</blockquote></div>
       <span class="lbl"><i>03</i>The difference</span>
       <h2 class="big2" id="why-h">Dating has a signal problem.</h2>
       <p class="lede">Too many profiles, too little intent, and no accountability. Cozy does the opposite: every member is verified, a person checks every introduction, and ghosting or no-shows earn a strike.</p>
@@ -684,5 +682,6 @@ if(hin&&y<h*1.2){var k=Math.min(y/(h*0.7),1);hin.style.transform='translate3d(0,
 if(mk){var max=Math.max(1,document.documentElement.scrollHeight-h);mk.style.transform='perspective(200px) rotateY('+((y/max)*720)+'deg)';}}
 addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(t)},{passive:true});t();})();
 </script>
+<script>(function(){var f=document.querySelector(".cap");f&&f.addEventListener("submit",function(){try{window.gtag&&gtag("event","hero_email_submit")}catch(e){}});})();</script>
 </body>
 </html>
