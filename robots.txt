@@ -3,5 +3,6 @@ Allow: /
 Disallow: /app
 Disallow: /members
 Disallow: /archive
+Disallow: /next
 
 Sitemap: https://www.joincozy.club/sitemap.xml
